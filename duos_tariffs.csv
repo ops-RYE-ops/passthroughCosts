@@ -1,0 +1,1260 @@
+dno_id,llfc,tariff_name,open_llfc_raw,pcs,red_p_kwh,amber_p_kwh,green_p_kwh,fixed_p_mpan_day,capacity_p_kva_day,exceeded_cap_p_kva_day,reactive_p_kvarh
+10,1,Domestic Aggregated or CT with Residual,1.0,"0, 1, 2",15.491,1.907,0.244,9.05,,,
+10,2,Domestic Aggregated (Related MPAN),2.0,2.0,15.491,1.907,0.244,,,,
+10,199,Non-Domestic Aggregated or CT No Residual,199.0,"0, 3, 4, 5-8",11.716,1.442,0.184,9.42,,,
+10,201,Non-Domestic Aggregated or CT Band 1,"201, N01","0, 3, 4, 5-8",11.716,1.442,0.184,9.65,,,
+10,N01,Non-Domestic Aggregated or CT Band 1,"201, N01","0, 3, 4, 5-8",11.716,1.442,0.184,9.65,,,
+10,202,Non-Domestic Aggregated or CT Band 2,"202, N02","0, 3, 4, 5-8",11.716,1.442,0.184,10.08,,,
+10,N02,Non-Domestic Aggregated or CT Band 2,"202, N02","0, 3, 4, 5-8",11.716,1.442,0.184,10.08,,,
+10,203,Non-Domestic Aggregated or CT Band 3,"203, N03","0, 3, 4, 5-8",11.716,1.442,0.184,10.82,,,
+10,N03,Non-Domestic Aggregated or CT Band 3,"203, N03","0, 3, 4, 5-8",11.716,1.442,0.184,10.82,,,
+10,204,Non-Domestic Aggregated or CT Band 4,"204, N04","0, 3, 4, 5-8",11.716,1.442,0.184,13.03,,,
+10,N04,Non-Domestic Aggregated or CT Band 4,"204, N04","0, 3, 4, 5-8",11.716,1.442,0.184,13.03,,,
+10,200,Non-Domestic Aggregated (related MPAN),200.0,4.0,11.716,1.442,0.184,,,,
+10,70,LV Site Specific No Residual,70.0,0.0,8.149,0.937,0.108,21.5,8.04,8.04,0.369
+10,71,LV Site Specific Band 1,71.0,0.0,8.149,0.937,0.108,28.67,8.04,8.04,0.369
+10,72,LV Site Specific Band 2,72.0,0.0,8.149,0.937,0.108,33.09,8.04,8.04,0.369
+10,73,LV Site Specific Band 3,73.0,0.0,8.149,0.937,0.108,37.45,8.04,8.04,0.369
+10,74,LV Site Specific Band 4,74.0,0.0,8.149,0.937,0.108,66.66,8.04,8.04,0.369
+10,80,LV Sub Site Specific No Residual,80.0,0.0,5.506,0.563,0.052,17.95,6.06,6.06,0.22
+10,81,LV Sub Site Specific Band 1,81.0,0.0,5.506,0.563,0.052,25.12,6.06,6.06,0.22
+10,82,LV Sub Site Specific Band 2,82.0,0.0,5.506,0.563,0.052,29.54,6.06,6.06,0.22
+10,83,LV Sub Site Specific Band 3,83.0,0.0,5.506,0.563,0.052,33.9,6.06,6.06,0.22
+10,84,LV Sub Site Specific Band 4,84.0,0.0,5.506,0.563,0.052,63.12,6.06,6.06,0.22
+10,90,HV Site Specific No Residual,90.0,0.0,4.837,0.457,0.038,181.7,5.31,5.31,0.183
+10,91,HV Site Specific Band 1,91.0,0.0,4.837,0.457,0.038,240.75,5.31,5.31,0.183
+10,92,HV Site Specific Band 2,92.0,0.0,4.837,0.457,0.038,305.47,5.31,5.31,0.183
+10,93,HV Site Specific Band 3,93.0,0.0,4.837,0.457,0.038,408.23,5.31,5.31,0.183
+10,94,HV Site Specific Band 4,94.0,0.0,4.837,0.457,0.038,855.53,5.31,5.31,0.183
+10,100,Unmetered Supplies,"100, 101, 102, 103, 350","0, 1 or 8",39.967,3.385,2.051,,,,
+10,101,Unmetered Supplies,"100, 101, 102, 103, 350","0, 1 or 8",39.967,3.385,2.051,,,,
+10,102,Unmetered Supplies,"100, 101, 102, 103, 350","0, 1 or 8",39.967,3.385,2.051,,,,
+10,103,Unmetered Supplies,"100, 101, 102, 103, 350","0, 1 or 8",39.967,3.385,2.051,,,,
+10,350,Unmetered Supplies,"100, 101, 102, 103, 350","0, 1 or 8",39.967,3.385,2.051,,,,
+10,932,LV Generation Aggregated,932.0,"0, 8",-9.135,-1.124,-0.144,0.0,,,
+10,,LV Sub Generation Aggregated,,0.0,-7.369,-0.865,-0.103,0.0,,,
+10,980,LV Generation Site Specific,980.0,0.0,-9.135,-1.124,-0.144,0.0,,,0.459
+10,981,LV Generation Site Specific no RP charge,981.0,0.0,-9.135,-1.124,-0.144,0.0,,,
+10,984,LV Sub Generation Site Specific,984.0,0.0,-7.369,-0.865,-0.103,0.0,,,0.328
+10,985,LV Sub Generation Site Specific no RP charge,985.0,0.0,-7.369,-0.865,-0.103,0.0,,,
+10,988,HV Generation Site Specific,988.0,0.0,-5.466,-0.559,-0.052,12.88,,,0.277
+10,989,HV Generation Site Specific no RP charge,989.0,0.0,-5.466,-0.559,-0.052,12.88,,,
+11,1,Domestic Aggregated or CT with Residual,"1, 3, 246, D01","0, 1, 2",11.88,1.538,0.092,8.51,0.0,0.0,0.0
+11,3,Domestic Aggregated or CT with Residual,"1, 3, 246, D01","0, 1, 2",11.88,1.538,0.092,8.51,0.0,0.0,0.0
+11,246,Domestic Aggregated or CT with Residual,"1, 3, 246, D01","0, 1, 2",11.88,1.538,0.092,8.51,0.0,0.0,0.0
+11,D01,Domestic Aggregated or CT with Residual,"1, 3, 246, D01","0, 1, 2",11.88,1.538,0.092,8.51,0.0,0.0,0.0
+11,11,Domestic Aggregated (Related MPAN),11.0,2,11.88,1.538,0.092,0.0,0.0,0.0,0.0
+11,N10,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",12.031,1.557,0.093,11.53,0.0,0.0,0.0
+11,N20,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",12.031,1.557,0.093,11.53,0.0,0.0,0.0
+11,N30,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",12.031,1.557,0.093,11.53,0.0,0.0,0.0
+11,X10,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",12.031,1.557,0.093,11.53,0.0,0.0,0.0
+11,X20,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",12.031,1.557,0.093,11.53,0.0,0.0,0.0
+11,X30,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",12.031,1.557,0.093,11.53,0.0,0.0,0.0
+11,13,Non-Domestic Aggregated or CT Band 1,"13, 37, 81, 80, 247, 90, X11, X21, X31","0, 3, 4, 5-8",12.031,1.557,0.093,12.6,0.0,0.0,0.0
+11,37,Non-Domestic Aggregated or CT Band 1,"13, 37, 81, 80, 247, 90, X11, X21, X31","0, 3, 4, 5-8",12.031,1.557,0.093,12.6,0.0,0.0,0.0
+11,81,Non-Domestic Aggregated or CT Band 1,"13, 37, 81, 80, 247, 90, X11, X21, X31","0, 3, 4, 5-8",12.031,1.557,0.093,12.6,0.0,0.0,0.0
+11,80,Non-Domestic Aggregated or CT Band 1,"13, 37, 81, 80, 247, 90, X11, X21, X31","0, 3, 4, 5-8",12.031,1.557,0.093,12.6,0.0,0.0,0.0
+11,247,Non-Domestic Aggregated or CT Band 1,"13, 37, 81, 80, 247, 90, X11, X21, X31","0, 3, 4, 5-8",12.031,1.557,0.093,12.6,0.0,0.0,0.0
+11,90,Non-Domestic Aggregated or CT Band 1,"13, 37, 81, 80, 247, 90, X11, X21, X31","0, 3, 4, 5-8",12.031,1.557,0.093,12.6,0.0,0.0,0.0
+11,X11,Non-Domestic Aggregated or CT Band 1,"13, 37, 81, 80, 247, 90, X11, X21, X31","0, 3, 4, 5-8",12.031,1.557,0.093,12.6,0.0,0.0,0.0
+11,X21,Non-Domestic Aggregated or CT Band 1,"13, 37, 81, 80, 247, 90, X11, X21, X31","0, 3, 4, 5-8",12.031,1.557,0.093,12.6,0.0,0.0,0.0
+11,X31,Non-Domestic Aggregated or CT Band 1,"13, 37, 81, 80, 247, 90, X11, X21, X31","0, 3, 4, 5-8",12.031,1.557,0.093,12.6,0.0,0.0,0.0
+11,N12,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",12.031,1.557,0.093,15.58,0.0,0.0,0.0
+11,N22,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",12.031,1.557,0.093,15.58,0.0,0.0,0.0
+11,N32,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",12.031,1.557,0.093,15.58,0.0,0.0,0.0
+11,X12,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",12.031,1.557,0.093,15.58,0.0,0.0,0.0
+11,X22,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",12.031,1.557,0.093,15.58,0.0,0.0,0.0
+11,X32,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",12.031,1.557,0.093,15.58,0.0,0.0,0.0
+11,N13,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",12.031,1.557,0.093,20.43,0.0,0.0,0.0
+11,N23,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",12.031,1.557,0.093,20.43,0.0,0.0,0.0
+11,N33,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",12.031,1.557,0.093,20.43,0.0,0.0,0.0
+11,X13,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",12.031,1.557,0.093,20.43,0.0,0.0,0.0
+11,X23,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",12.031,1.557,0.093,20.43,0.0,0.0,0.0
+11,X33,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",12.031,1.557,0.093,20.43,0.0,0.0,0.0
+11,N14,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",12.031,1.557,0.093,35.01,0.0,0.0,0.0
+11,N24,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",12.031,1.557,0.093,35.01,0.0,0.0,0.0
+11,N34,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",12.031,1.557,0.093,35.01,0.0,0.0,0.0
+11,X14,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",12.031,1.557,0.093,35.01,0.0,0.0,0.0
+11,X24,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",12.031,1.557,0.093,35.01,0.0,0.0,0.0
+11,X34,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",12.031,1.557,0.093,35.01,0.0,0.0,0.0
+11,901,Non-Domestic Aggregated (related MPAN),901.0,4,12.031,1.557,0.093,0.0,0.0,0.0,0.0
+11,L00,LV Site Specific No Residual,"L00, LST",0.0,7.777,0.958,0.054,13.64,7.68,7.68,0.244
+11,LST,LV Site Specific No Residual,"L00, LST",0.0,7.777,0.958,0.054,13.64,7.68,7.68,0.244
+11,58,LV Site Specific Band 1,"58, 990",0.0,7.777,0.958,0.054,55.73,7.68,7.68,0.244
+11,990,LV Site Specific Band 1,"58, 990",0.0,7.777,0.958,0.054,55.73,7.68,7.68,0.244
+11,L02,LV Site Specific Band 2,L02,0.0,7.777,0.958,0.054,85.08,7.68,7.68,0.244
+11,L03,LV Site Specific Band 3,L03,0.0,7.777,0.958,0.054,129.0,7.68,7.68,0.244
+11,L04,LV Site Specific Band 4,L04,0.0,7.777,0.958,0.054,239.73,7.68,7.68,0.244
+11,S00,LV Sub Site Specific No Residual,"S00, SST",0.0,5.147,0.56,0.027,10.65,7.4,7.4,0.155
+11,SST,LV Sub Site Specific No Residual,"S00, SST",0.0,5.147,0.56,0.027,10.65,7.4,7.4,0.155
+11,59,LV Sub Site Specific Band 1,59.0,0.0,5.147,0.56,0.027,52.73,7.4,7.4,0.155
+11,S02,LV Sub Site Specific Band 2,S02,0.0,5.147,0.56,0.027,82.09,7.4,7.4,0.155
+11,S03,LV Sub Site Specific Band 3,S03,0.0,5.147,0.56,0.027,126.01,7.4,7.4,0.155
+11,S04,LV Sub Site Specific Band 4,S04,0.0,5.147,0.56,0.027,236.74,7.4,7.4,0.155
+11,H00,HV Site Specific No Residual,"H00, HST",0.0,2.837,0.257,0.009,98.28,8.57,8.57,0.076
+11,HST,HV Site Specific No Residual,"H00, HST",0.0,2.837,0.257,0.009,98.28,8.57,8.57,0.076
+11,60,HV Site Specific Band 1,"60, 991",0.0,2.837,0.257,0.009,360.65,8.57,8.57,0.076
+11,991,HV Site Specific Band 1,"60, 991",0.0,2.837,0.257,0.009,360.65,8.57,8.57,0.076
+11,H02,HV Site Specific Band 2,H02,0.0,2.837,0.257,0.009,866.35,8.57,8.57,0.076
+11,H03,HV Site Specific Band 3,H03,0.0,2.837,0.257,0.009,1543.02,8.57,8.57,0.076
+11,H04,HV Site Specific Band 4,H04,0.0,2.837,0.257,0.009,3736.24,8.57,8.57,0.076
+11,800,Unmetered Supplies,"800, 801, 802, 803, 804","0, 1 or 8",32.874,3.018,1.229,0.0,0.0,0.0,0.0
+11,801,Unmetered Supplies,"800, 801, 802, 803, 804","0, 1 or 8",32.874,3.018,1.229,0.0,0.0,0.0,0.0
+11,802,Unmetered Supplies,"800, 801, 802, 803, 804","0, 1 or 8",32.874,3.018,1.229,0.0,0.0,0.0,0.0
+11,803,Unmetered Supplies,"800, 801, 802, 803, 804","0, 1 or 8",32.874,3.018,1.229,0.0,0.0,0.0,0.0
+11,804,Unmetered Supplies,"800, 801, 802, 803, 804","0, 1 or 8",32.874,3.018,1.229,0.0,0.0,0.0,0.0
+11,986,LV Generation Aggregated,986.0,0.0,-7.711,-0.998,-0.06,0.0,0.0,0.0,0.0
+11,970,LV Sub Generation Aggregated,970.0,0.0,-6.422,-0.805,-0.047,0.0,0.0,0.0,0.0
+11,971,LV Generation Site Specific,"971, 973",0.0,-7.711,-0.998,-0.06,0.0,0.0,0.0,0.279
+11,973,LV Generation Site Specific,"971, 973",0.0,-7.711,-0.998,-0.06,0.0,0.0,0.0,0.279
+11,141,LV Generation Site Specific no RP charge,"141, 142",0.0,-7.711,-0.998,-0.06,0.0,0.0,0.0,0.0
+11,142,LV Generation Site Specific no RP charge,"141, 142",0.0,-7.711,-0.998,-0.06,0.0,0.0,0.0,0.0
+11,972,LV Sub Generation Site Specific,"972, 974",0.0,-6.422,-0.805,-0.047,0.0,0.0,0.0,0.207
+11,974,LV Sub Generation Site Specific,"972, 974",0.0,-6.422,-0.805,-0.047,0.0,0.0,0.0,0.207
+11,143,LV Sub Generation Site Specific no RP charge,"143, 144",0.0,-6.422,-0.805,-0.047,0.0,0.0,0.0,0.0
+11,144,LV Sub Generation Site Specific no RP charge,"143, 144",0.0,-6.422,-0.805,-0.047,0.0,0.0,0.0,0.0
+11,975,HV Generation Site Specific,"975, 977",0.0,-3.958,-0.431,-0.021,61.51,0.0,0.0,0.172
+11,977,HV Generation Site Specific,"975, 977",0.0,-3.958,-0.431,-0.021,61.51,0.0,0.0,0.172
+11,145,HV Generation Site Specific no RP charge,"145, 146",0.0,-3.958,-0.431,-0.021,61.51,0.0,0.0,0.0
+11,146,HV Generation Site Specific no RP charge,"145, 146",0.0,-3.958,-0.431,-0.021,61.51,0.0,0.0,0.0
+12,1,Domestic Aggregated or CT with Residual,1.0,"0, 1, 2",10.892,0.489,0.0,0.0,,,
+12,2,Domestic Aggregated (Related MPAN),2.0,2.0,11.164,0.761,0.064,,,,
+12,199,Non-Domestic Aggregated or CT No Residual,199.0,"0, 3, 4, 5-8",9.881,0.673,0.057,5.87,,,
+12,201,Non-Domestic Aggregated or CT Band 1,"201, N01","0, 3, 4, 5-8",9.742,0.535,0.0,0.0,,,
+12,N01,Non-Domestic Aggregated or CT Band 1,"201, N01","0, 3, 4, 5-8",9.742,0.535,0.0,0.0,,,
+12,202,Non-Domestic Aggregated or CT Band 2,"202, N02","0, 3, 4, 5-8",8.516,0.0,0.0,0.0,,,
+12,N02,Non-Domestic Aggregated or CT Band 2,"202, N02","0, 3, 4, 5-8",8.516,0.0,0.0,0.0,,,
+12,203,Non-Domestic Aggregated or CT Band 3,"203, N03","0, 3, 4, 5-8",7.992,0.0,0.0,0.0,,,
+12,N03,Non-Domestic Aggregated or CT Band 3,"203, N03","0, 3, 4, 5-8",7.992,0.0,0.0,0.0,,,
+12,204,Non-Domestic Aggregated or CT Band 4,"204, N04","0, 3, 4, 5-8",7.635,0.0,0.0,0.0,,,
+12,N04,Non-Domestic Aggregated or CT Band 4,"204, N04","0, 3, 4, 5-8",7.635,0.0,0.0,0.0,,,
+12,200,Non-Domestic Aggregated (related MPAN),200.0,4.0,9.881,0.673,0.057,,,,
+12,70,LV Site Specific No Residual,70.0,0.0,7.414,0.524,0.035,14.26,7.23,7.23,0.522
+12,71,LV Site Specific Band 1,71.0,0.0,4.444,0.162,0.024,2.35,7.23,7.23,0.522
+12,72,LV Site Specific Band 2,72.0,0.0,4.388,0.162,0.024,2.35,7.23,7.23,0.522
+12,73,LV Site Specific Band 3,73.0,0.0,4.326,0.162,0.024,2.35,7.23,7.23,0.522
+12,74,LV Site Specific Band 4,74.0,0.0,4.257,0.162,0.024,2.35,7.23,7.23,0.522
+12,80,LV Sub Site Specific No Residual,80.0,0.0,4.737,0.362,0.012,11.91,8.95,8.95,0.323
+12,81,LV Sub Site Specific Band 1,81.0,0.0,1.767,0.0,0.0,0.0,8.95,8.95,0.323
+12,82,LV Sub Site Specific Band 2,82.0,0.0,1.711,0.0,0.0,0.0,8.95,8.95,0.323
+12,83,LV Sub Site Specific Band 3,83.0,0.0,1.649,0.0,0.0,0.0,8.95,8.95,0.323
+12,84,LV Sub Site Specific Band 4,84.0,0.0,1.58,0.0,0.0,0.0,8.95,8.95,0.323
+12,90,HV Site Specific No Residual,90.0,0.0,3.44,0.262,0.008,120.55,9.19,9.19,0.244
+12,91,HV Site Specific Band 1,91.0,0.0,0.23,0.0,0.0,0.0,9.19,9.19,0.244
+12,92,HV Site Specific Band 2,92.0,0.0,0.009,0.0,0.0,0.0,9.19,9.19,0.244
+12,93,HV Site Specific Band 3,93.0,0.0,0.104,0.0,0.0,0.0,9.19,9.19,0.244
+12,94,HV Site Specific Band 4,94.0,0.0,0.021,0.0,0.0,0.0,9.19,9.19,0.244
+12,350,Unmetered Supplies,"350, 420, 421, 422, 423","0, 1 or 8",41.914,2.677,0.444,,,,
+12,420,Unmetered Supplies,"350, 420, 421, 422, 423","0, 1 or 8",41.914,2.677,0.444,,,,
+12,421,Unmetered Supplies,"350, 420, 421, 422, 423","0, 1 or 8",41.914,2.677,0.444,,,,
+12,422,Unmetered Supplies,"350, 420, 421, 422, 423","0, 1 or 8",41.914,2.677,0.444,,,,
+12,423,Unmetered Supplies,"350, 420, 421, 422, 423","0, 1 or 8",41.914,2.677,0.444,,,,
+12,932,LV Generation Aggregated,932.0,"0, 8",-7.578,-0.516,-0.043,0.0,,,
+12,,LV Sub Generation Aggregated,,0.0,-6.263,-0.436,-0.032,0.0,,,
+12,980,LV Generation Site Specific,980.0,0.0,-7.578,-0.516,-0.043,0.0,,,0.48
+12,981,LV Generation Site Specific no RP charge,981.0,0.0,-7.578,-0.516,-0.043,0.0,,,
+12,984,LV Sub Generation Site Specific,984.0,0.0,-6.263,-0.436,-0.032,0.0,,,0.382
+12,985,LV Sub Generation Site Specific no RP charge,985.0,0.0,-6.263,-0.436,-0.032,0.0,,,
+12,988,HV Generation Site Specific,988.0,0.0,-4.094,-0.313,-0.01,8.55,,,0.338
+12,989,HV Generation Site Specific no RP charge,989.0,0.0,-4.094,-0.313,-0.01,8.55,,,
+13,101,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,102,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,103,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,105,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,111,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,112,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,113,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,114,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,115,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,116,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,117,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,118,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,119,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,120,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,131,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,132,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,133,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,134,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,147,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,148,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,149,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,150,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,180,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,T01,Domestic Aggregated or CT with Residual,"101, 102, 103, 105, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 131, 132, 133, 134, 147, 148, 149, 150, 180, T01","0, 1, 2",15.389,3.36,0.484,23.5,,,
+13,104,Domestic Aggregated (Related MPAN),"104, 106, 130, 153, 155",2,15.389,3.36,0.484,,,,
+13,106,Domestic Aggregated (Related MPAN),"104, 106, 130, 153, 155",2,15.389,3.36,0.484,,,,
+13,130,Domestic Aggregated (Related MPAN),"104, 106, 130, 153, 155",2,15.389,3.36,0.484,,,,
+13,153,Domestic Aggregated (Related MPAN),"104, 106, 130, 153, 155",2,15.389,3.36,0.484,,,,
+13,155,Domestic Aggregated (Related MPAN),"104, 106, 130, 153, 155",2,15.389,3.36,0.484,,,,
+13,D00,Non-Domestic Aggregated or CT No Residual,"D00, E00, U00, V00","0, 3, 4, 5-8",16.455,3.592,0.518,7.3,,,
+13,E00,Non-Domestic Aggregated or CT No Residual,"D00, E00, U00, V00","0, 3, 4, 5-8",16.455,3.592,0.518,7.3,,,
+13,U00,Non-Domestic Aggregated or CT No Residual,"D00, E00, U00, V00","0, 3, 4, 5-8",16.455,3.592,0.518,7.3,,,
+13,V00,Non-Domestic Aggregated or CT No Residual,"D00, E00, U00, V00","0, 3, 4, 5-8",16.455,3.592,0.518,7.3,,,
+13,D01,Non-Domestic Aggregated or CT Band 1,"D01, E01, U01, V01","0, 3, 4, 5-8",16.455,3.592,0.518,26.74,,,
+13,E01,Non-Domestic Aggregated or CT Band 1,"D01, E01, U01, V01","0, 3, 4, 5-8",16.455,3.592,0.518,26.74,,,
+13,U01,Non-Domestic Aggregated or CT Band 1,"D01, E01, U01, V01","0, 3, 4, 5-8",16.455,3.592,0.518,26.74,,,
+13,V01,Non-Domestic Aggregated or CT Band 1,"D01, E01, U01, V01","0, 3, 4, 5-8",16.455,3.592,0.518,26.74,,,
+13,D02,Non-Domestic Aggregated or CT Band 2,"D02, E02, U02, V02","0, 3, 4, 5-8",16.455,3.592,0.518,49.76,,,
+13,E02,Non-Domestic Aggregated or CT Band 2,"D02, E02, U02, V02","0, 3, 4, 5-8",16.455,3.592,0.518,49.76,,,
+13,U02,Non-Domestic Aggregated or CT Band 2,"D02, E02, U02, V02","0, 3, 4, 5-8",16.455,3.592,0.518,49.76,,,
+13,V02,Non-Domestic Aggregated or CT Band 2,"D02, E02, U02, V02","0, 3, 4, 5-8",16.455,3.592,0.518,49.76,,,
+13,D03,Non-Domestic Aggregated or CT Band 3,"D03, E03, U03, V03","0, 3, 4, 5-8",16.455,3.592,0.518,97.89,,,
+13,E03,Non-Domestic Aggregated or CT Band 3,"D03, E03, U03, V03","0, 3, 4, 5-8",16.455,3.592,0.518,97.89,,,
+13,U03,Non-Domestic Aggregated or CT Band 3,"D03, E03, U03, V03","0, 3, 4, 5-8",16.455,3.592,0.518,97.89,,,
+13,V03,Non-Domestic Aggregated or CT Band 3,"D03, E03, U03, V03","0, 3, 4, 5-8",16.455,3.592,0.518,97.89,,,
+13,D04,Non-Domestic Aggregated or CT Band 4,"D04, E04, U04, V04","0, 3, 4, 5-8",16.455,3.592,0.518,270.24,,,
+13,E04,Non-Domestic Aggregated or CT Band 4,"D04, E04, U04, V04","0, 3, 4, 5-8",16.455,3.592,0.518,270.24,,,
+13,U04,Non-Domestic Aggregated or CT Band 4,"D04, E04, U04, V04","0, 3, 4, 5-8",16.455,3.592,0.518,270.24,,,
+13,V04,Non-Domestic Aggregated or CT Band 4,"D04, E04, U04, V04","0, 3, 4, 5-8",16.455,3.592,0.518,270.24,,,
+13,212,Non-Domestic Aggregated (related MPAN),212.0,4,16.455,3.592,0.518,,,,
+13,G00,LV Site Specific No Residual,"G00, H00",0.0,11.785,2.301,0.315,24.41,6.87,6.87,0.628
+13,H00,LV Site Specific No Residual,"G00, H00",0.0,11.785,2.301,0.315,24.41,6.87,6.87,0.628
+13,G01,LV Site Specific Band 1,"G01, H01",0.0,11.785,2.301,0.315,547.49,6.87,6.87,0.628
+13,H01,LV Site Specific Band 1,"G01, H01",0.0,11.785,2.301,0.315,547.49,6.87,6.87,0.628
+13,G02,LV Site Specific Band 2,"G02, H02",0.0,11.785,2.301,0.315,1021.63,6.87,6.87,0.628
+13,H02,LV Site Specific Band 2,"G02, H02",0.0,11.785,2.301,0.315,1021.63,6.87,6.87,0.628
+13,G03,LV Site Specific Band 3,"G03, H03",0.0,11.785,2.301,0.315,1572.65,6.87,6.87,0.628
+13,H03,LV Site Specific Band 3,"G03, H03",0.0,11.785,2.301,0.315,1572.65,6.87,6.87,0.628
+13,G04,LV Site Specific Band 4,"G04, H04",0.0,11.785,2.301,0.315,3592.14,6.87,6.87,0.628
+13,H04,LV Site Specific Band 4,"G04, H04",0.0,11.785,2.301,0.315,3592.14,6.87,6.87,0.628
+13,K00,LV Sub Site Specific No Residual,"K00, L00",0.0,9.068,1.376,0.162,8.61,10.76,10.76,0.347
+13,L00,LV Sub Site Specific No Residual,"K00, L00",0.0,9.068,1.376,0.162,8.61,10.76,10.76,0.347
+13,K01,LV Sub Site Specific Band 1,"K01, L01",0.0,9.068,1.376,0.162,531.7,10.76,10.76,0.347
+13,L01,LV Sub Site Specific Band 1,"K01, L01",0.0,9.068,1.376,0.162,531.7,10.76,10.76,0.347
+13,K02,LV Sub Site Specific Band 2,"K02, L02",0.0,9.068,1.376,0.162,1005.83,10.76,10.76,0.347
+13,L02,LV Sub Site Specific Band 2,"K02, L02",0.0,9.068,1.376,0.162,1005.83,10.76,10.76,0.347
+13,K03,LV Sub Site Specific Band 3,"K03, L03",0.0,9.068,1.376,0.162,1556.86,10.76,10.76,0.347
+13,L03,LV Sub Site Specific Band 3,"K03, L03",0.0,9.068,1.376,0.162,1556.86,10.76,10.76,0.347
+13,K04,LV Sub Site Specific Band 4,"K04, L04",0.0,9.068,1.376,0.162,3576.35,10.76,10.76,0.347
+13,L04,LV Sub Site Specific Band 4,"K04, L04",0.0,9.068,1.376,0.162,3576.35,10.76,10.76,0.347
+13,M00,HV Site Specific No Residual,"M00, N00",0.0,7.151,0.974,0.102,130.43,10.0,10.0,0.241
+13,N00,HV Site Specific No Residual,"M00, N00",0.0,7.151,0.974,0.102,130.43,10.0,10.0,0.241
+13,M01,HV Site Specific Band 1,"M01, N01",0.0,7.151,0.974,0.102,2890.46,10.0,10.0,0.241
+13,N01,HV Site Specific Band 1,"M01, N01",0.0,7.151,0.974,0.102,2890.46,10.0,10.0,0.241
+13,M02,HV Site Specific Band 2,"M02, N02",0.0,7.151,0.974,0.102,8585.39,10.0,10.0,0.241
+13,N02,HV Site Specific Band 2,"M02, N02",0.0,7.151,0.974,0.102,8585.39,10.0,10.0,0.241
+13,M03,HV Site Specific Band 3,"M03, N03",0.0,7.151,0.974,0.102,18470.93,10.0,10.0,0.241
+13,N03,HV Site Specific Band 3,"M03, N03",0.0,7.151,0.974,0.102,18470.93,10.0,10.0,0.241
+13,M04,HV Site Specific Band 4,"M04, N04",0.0,7.151,0.974,0.102,33825.46,10.0,10.0,0.241
+13,N04,HV Site Specific Band 4,"M04, N04",0.0,7.151,0.974,0.102,33825.46,10.0,10.0,0.241
+13,900,Unmetered Supplies,"900, 901, 902, 903, 910","0, 1 or 8",34.246,5.168,2.857,,,,
+13,901,Unmetered Supplies,"900, 901, 902, 903, 910","0, 1 or 8",34.246,5.168,2.857,,,,
+13,902,Unmetered Supplies,"900, 901, 902, 903, 910","0, 1 or 8",34.246,5.168,2.857,,,,
+13,903,Unmetered Supplies,"900, 901, 902, 903, 910","0, 1 or 8",34.246,5.168,2.857,,,,
+13,910,Unmetered Supplies,"900, 901, 902, 903, 910","0, 1 or 8",34.246,5.168,2.857,,,,
+13,781,LV Generation Aggregated,"781, 782, 783, 784, 785",0.0,-10.986,-2.398,-0.346,0.0,,,
+13,782,LV Generation Aggregated,"781, 782, 783, 784, 785",0.0,-10.986,-2.398,-0.346,0.0,,,
+13,783,LV Generation Aggregated,"781, 782, 783, 784, 785",0.0,-10.986,-2.398,-0.346,0.0,,,
+13,784,LV Generation Aggregated,"781, 782, 783, 784, 785",0.0,-10.986,-2.398,-0.346,0.0,,,
+13,785,LV Generation Aggregated,"781, 782, 783, 784, 785",0.0,-10.986,-2.398,-0.346,0.0,,,
+13,780,LV Sub Generation Aggregated,780.0,0.0,-9.547,-1.945,-0.272,0.0,,,
+13,786,LV Generation Site Specific,"786, 787, 791, 795",0.0,-10.986,-2.398,-0.346,0.0,,,0.622
+13,787,LV Generation Site Specific,"786, 787, 791, 795",0.0,-10.986,-2.398,-0.346,0.0,,,0.622
+13,791,LV Generation Site Specific,"786, 787, 791, 795",0.0,-10.986,-2.398,-0.346,0.0,,,0.622
+13,795,LV Generation Site Specific,"786, 787, 791, 795",0.0,-10.986,-2.398,-0.346,0.0,,,0.622
+13,764,LV Generation Site Specific no RP charge,"764, 765",0.0,-10.986,-2.398,-0.346,0.0,,,
+13,765,LV Generation Site Specific no RP charge,"764, 765",0.0,-10.986,-2.398,-0.346,0.0,,,
+13,788,LV Sub Generation Site Specific,"788, 789, 792, 796",0.0,-9.547,-1.945,-0.272,0.0,,,0.539
+13,789,LV Sub Generation Site Specific,"788, 789, 792, 796",0.0,-9.547,-1.945,-0.272,0.0,,,0.539
+13,792,LV Sub Generation Site Specific,"788, 789, 792, 796",0.0,-9.547,-1.945,-0.272,0.0,,,0.539
+13,796,LV Sub Generation Site Specific,"788, 789, 792, 796",0.0,-9.547,-1.945,-0.272,0.0,,,0.539
+13,766,LV Sub Generation Site Specific no RP charge,"766, 767",0.0,-9.547,-1.945,-0.272,0.0,,,
+13,767,LV Sub Generation Site Specific no RP charge,"766, 767",0.0,-9.547,-1.945,-0.272,0.0,,,
+13,770,HV Generation Site Specific,"770, 771, 793, 797",0.0,-7.283,-1.105,-0.13,95.24,,,0.451
+13,771,HV Generation Site Specific,"770, 771, 793, 797",0.0,-7.283,-1.105,-0.13,95.24,,,0.451
+13,793,HV Generation Site Specific,"770, 771, 793, 797",0.0,-7.283,-1.105,-0.13,95.24,,,0.451
+13,797,HV Generation Site Specific,"770, 771, 793, 797",0.0,-7.283,-1.105,-0.13,95.24,,,0.451
+13,768,HV Generation Site Specific no RP charge,"768, 769",0.0,-7.283,-1.105,-0.13,95.24,,,
+13,769,HV Generation Site Specific no RP charge,"768, 769",0.0,-7.283,-1.105,-0.13,95.24,,,
+14,1,Domestic Aggregated or CT with Residual,"1, 4, 632, D01","0, 1, 2",11.064,1.418,0.194,13.84,0.0,0.0,0.0
+14,4,Domestic Aggregated or CT with Residual,"1, 4, 632, D01","0, 1, 2",11.064,1.418,0.194,13.84,0.0,0.0,0.0
+14,632,Domestic Aggregated or CT with Residual,"1, 4, 632, D01","0, 1, 2",11.064,1.418,0.194,13.84,0.0,0.0,0.0
+14,D01,Domestic Aggregated or CT with Residual,"1, 4, 632, D01","0, 1, 2",11.064,1.418,0.194,13.84,0.0,0.0,0.0
+14,34,Domestic Aggregated (Related MPAN),34.0,2,11.064,1.418,0.194,0.0,0.0,0.0,0.0
+14,N10,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",10.325,1.324,0.181,14.33,0.0,0.0,0.0
+14,N20,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",10.325,1.324,0.181,14.33,0.0,0.0,0.0
+14,N30,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",10.325,1.324,0.181,14.33,0.0,0.0,0.0
+14,X10,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",10.325,1.324,0.181,14.33,0.0,0.0,0.0
+14,X20,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",10.325,1.324,0.181,14.33,0.0,0.0,0.0
+14,X30,Non-Domestic Aggregated or CT No Residual,"N10, N20, N30, X10, X20, X30","0, 3, 4, 5-8",10.325,1.324,0.181,14.33,0.0,0.0,0.0
+14,7,Non-Domestic Aggregated or CT Band 1,"7, 10, 21, 19, 633, 322, 323, X11, X21, X31","0, 3, 4, 5-8",10.325,1.324,0.181,17.37,0.0,0.0,0.0
+14,10,Non-Domestic Aggregated or CT Band 1,"7, 10, 21, 19, 633, 322, 323, X11, X21, X31","0, 3, 4, 5-8",10.325,1.324,0.181,17.37,0.0,0.0,0.0
+14,21,Non-Domestic Aggregated or CT Band 1,"7, 10, 21, 19, 633, 322, 323, X11, X21, X31","0, 3, 4, 5-8",10.325,1.324,0.181,17.37,0.0,0.0,0.0
+14,19,Non-Domestic Aggregated or CT Band 1,"7, 10, 21, 19, 633, 322, 323, X11, X21, X31","0, 3, 4, 5-8",10.325,1.324,0.181,17.37,0.0,0.0,0.0
+14,633,Non-Domestic Aggregated or CT Band 1,"7, 10, 21, 19, 633, 322, 323, X11, X21, X31","0, 3, 4, 5-8",10.325,1.324,0.181,17.37,0.0,0.0,0.0
+14,322,Non-Domestic Aggregated or CT Band 1,"7, 10, 21, 19, 633, 322, 323, X11, X21, X31","0, 3, 4, 5-8",10.325,1.324,0.181,17.37,0.0,0.0,0.0
+14,323,Non-Domestic Aggregated or CT Band 1,"7, 10, 21, 19, 633, 322, 323, X11, X21, X31","0, 3, 4, 5-8",10.325,1.324,0.181,17.37,0.0,0.0,0.0
+14,X11,Non-Domestic Aggregated or CT Band 1,"7, 10, 21, 19, 633, 322, 323, X11, X21, X31","0, 3, 4, 5-8",10.325,1.324,0.181,17.37,0.0,0.0,0.0
+14,X21,Non-Domestic Aggregated or CT Band 1,"7, 10, 21, 19, 633, 322, 323, X11, X21, X31","0, 3, 4, 5-8",10.325,1.324,0.181,17.37,0.0,0.0,0.0
+14,X31,Non-Domestic Aggregated or CT Band 1,"7, 10, 21, 19, 633, 322, 323, X11, X21, X31","0, 3, 4, 5-8",10.325,1.324,0.181,17.37,0.0,0.0,0.0
+14,N12,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",10.325,1.324,0.181,26.13,0.0,0.0,0.0
+14,N22,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",10.325,1.324,0.181,26.13,0.0,0.0,0.0
+14,N32,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",10.325,1.324,0.181,26.13,0.0,0.0,0.0
+14,X12,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",10.325,1.324,0.181,26.13,0.0,0.0,0.0
+14,X22,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",10.325,1.324,0.181,26.13,0.0,0.0,0.0
+14,X32,Non-Domestic Aggregated or CT Band 2,"N12, N22, N32, X12, X22, X32","0, 3, 4, 5-8",10.325,1.324,0.181,26.13,0.0,0.0,0.0
+14,N13,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",10.325,1.324,0.181,39.75,0.0,0.0,0.0
+14,N23,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",10.325,1.324,0.181,39.75,0.0,0.0,0.0
+14,N33,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",10.325,1.324,0.181,39.75,0.0,0.0,0.0
+14,X13,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",10.325,1.324,0.181,39.75,0.0,0.0,0.0
+14,X23,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",10.325,1.324,0.181,39.75,0.0,0.0,0.0
+14,X33,Non-Domestic Aggregated or CT Band 3,"N13, N23, N33, X13, X23, X33","0, 3, 4, 5-8",10.325,1.324,0.181,39.75,0.0,0.0,0.0
+14,N14,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",10.325,1.324,0.181,80.45,0.0,0.0,0.0
+14,N24,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",10.325,1.324,0.181,80.45,0.0,0.0,0.0
+14,N34,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",10.325,1.324,0.181,80.45,0.0,0.0,0.0
+14,X14,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",10.325,1.324,0.181,80.45,0.0,0.0,0.0
+14,X24,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",10.325,1.324,0.181,80.45,0.0,0.0,0.0
+14,X34,Non-Domestic Aggregated or CT Band 4,"N14, N24, N34, X14, X24, X34","0, 3, 4, 5-8",10.325,1.324,0.181,80.45,0.0,0.0,0.0
+14,40,Non-Domestic Aggregated (related MPAN),40.0,4,10.325,1.324,0.181,0.0,0.0,0.0,0.0
+14,L00,LV Site Specific No Residual,"L00, LST",0.0,6.515,0.827,0.1,14.69,10.66,10.66,0.114
+14,LST,LV Site Specific No Residual,"L00, LST",0.0,6.515,0.827,0.1,14.69,10.66,10.66,0.114
+14,127,LV Site Specific Band 1,"127, 129",0.0,6.515,0.827,0.1,129.59,10.66,10.66,0.114
+14,129,LV Site Specific Band 1,"127, 129",0.0,6.515,0.827,0.1,129.59,10.66,10.66,0.114
+14,L02,LV Site Specific Band 2,L02,0.0,6.515,0.827,0.1,219.77,10.66,10.66,0.114
+14,L03,LV Site Specific Band 3,L03,0.0,6.515,0.827,0.1,338.91,10.66,10.66,0.114
+14,L04,LV Site Specific Band 4,L04,0.0,6.515,0.827,0.1,583.21,10.66,10.66,0.114
+14,S00,LV Sub Site Specific No Residual,"S00, SST",0.0,3.598,0.443,0.032,11.46,9.18,9.18,0.061
+14,SST,LV Sub Site Specific No Residual,"S00, SST",0.0,3.598,0.443,0.032,11.46,9.18,9.18,0.061
+14,128,LV Sub Site Specific Band 1,128.0,0.0,3.598,0.443,0.032,126.37,9.18,9.18,0.061
+14,S02,LV Sub Site Specific Band 2,S02,0.0,3.598,0.443,0.032,216.55,9.18,9.18,0.061
+14,S03,LV Sub Site Specific Band 3,S03,0.0,3.598,0.443,0.032,335.69,9.18,9.18,0.061
+14,S04,LV Sub Site Specific Band 4,S04,0.0,3.598,0.443,0.032,579.98,9.18,9.18,0.061
+14,H00,HV Site Specific No Residual,"H00, HST",0.0,1.764,0.205,0.011,105.84,9.26,9.26,0.027
+14,HST,HV Site Specific No Residual,"H00, HST",0.0,1.764,0.205,0.011,105.84,9.26,9.26,0.027
+14,365,HV Site Specific Band 1,"365, 367",0.0,1.764,0.205,0.011,824.91,9.26,9.26,0.027
+14,367,HV Site Specific Band 1,"365, 367",0.0,1.764,0.205,0.011,824.91,9.26,9.26,0.027
+14,H02,HV Site Specific Band 2,H02,0.0,1.764,0.205,0.011,2275.43,9.26,9.26,0.027
+14,H03,HV Site Specific Band 3,H03,0.0,1.764,0.205,0.011,4427.24,9.26,9.26,0.027
+14,H04,HV Site Specific Band 4,H04,0.0,1.764,0.205,0.011,9823.45,9.26,9.26,0.027
+14,95,Unmetered Supplies,"95, 96, 97, 98, 99","0, 1 or 8",40.137,3.071,1.764,0.0,0.0,0.0,0.0
+14,96,Unmetered Supplies,"95, 96, 97, 98, 99","0, 1 or 8",40.137,3.071,1.764,0.0,0.0,0.0,0.0
+14,97,Unmetered Supplies,"95, 96, 97, 98, 99","0, 1 or 8",40.137,3.071,1.764,0.0,0.0,0.0,0.0
+14,98,Unmetered Supplies,"95, 96, 97, 98, 99","0, 1 or 8",40.137,3.071,1.764,0.0,0.0,0.0,0.0
+14,99,Unmetered Supplies,"95, 96, 97, 98, 99","0, 1 or 8",40.137,3.071,1.764,0.0,0.0,0.0,0.0
+14,625,LV Generation Aggregated,625.0,0.0,-7.093,-0.909,-0.124,0.0,0.0,0.0,0.0
+14,570,LV Sub Generation Aggregated,570.0,0.0,-5.59,-0.712,-0.09,0.0,0.0,0.0,0.0
+14,571,LV Generation Site Specific,"571, 573",0.0,-7.093,-0.909,-0.124,0.0,0.0,0.0,0.158
+14,573,LV Generation Site Specific,"571, 573",0.0,-7.093,-0.909,-0.124,0.0,0.0,0.0,0.158
+14,141,LV Generation Site Specific no RP charge,"141, 142",0.0,-7.093,-0.909,-0.124,0.0,0.0,0.0,0.0
+14,142,LV Generation Site Specific no RP charge,"141, 142",0.0,-7.093,-0.909,-0.124,0.0,0.0,0.0,0.0
+14,572,LV Sub Generation Site Specific,"572, 574",0.0,-5.59,-0.712,-0.09,0.0,0.0,0.0,0.106
+14,574,LV Sub Generation Site Specific,"572, 574",0.0,-5.59,-0.712,-0.09,0.0,0.0,0.0,0.106
+14,143,LV Sub Generation Site Specific no RP charge,"143, 144",0.0,-5.59,-0.712,-0.09,0.0,0.0,0.0,0.0
+14,144,LV Sub Generation Site Specific no RP charge,"143, 144",0.0,-5.59,-0.712,-0.09,0.0,0.0,0.0,0.0
+14,575,HV Generation Site Specific,"575, 577",0.0,-2.752,-0.339,-0.024,66.24,0.0,0.0,0.083
+14,577,HV Generation Site Specific,"575, 577",0.0,-2.752,-0.339,-0.024,66.24,0.0,0.0,0.083
+14,145,HV Generation Site Specific no RP charge,"145, 146",0.0,-2.752,-0.339,-0.024,66.24,0.0,0.0,0.0
+14,146,HV Generation Site Specific no RP charge,"145, 146",0.0,-2.752,-0.339,-0.024,66.24,0.0,0.0,0.0
+15,1A,Domestic Aggregated or CT with Residual,"1A, 1AH, 1, 2, 249","0, 1, 2",11.239,1.702,0.24,17.97,0.0,0.0,0.0
+15,1AH,Domestic Aggregated or CT with Residual,"1A, 1AH, 1, 2, 249","0, 1, 2",11.239,1.702,0.24,17.97,0.0,0.0,0.0
+15,1,Domestic Aggregated or CT with Residual,"1A, 1AH, 1, 2, 249","0, 1, 2",11.239,1.702,0.24,17.97,0.0,0.0,0.0
+15,2,Domestic Aggregated or CT with Residual,"1A, 1AH, 1, 2, 249","0, 1, 2",11.239,1.702,0.24,17.97,0.0,0.0,0.0
+15,249,Domestic Aggregated or CT with Residual,"1A, 1AH, 1, 2, 249","0, 1, 2",11.239,1.702,0.24,17.97,0.0,0.0,0.0
+15,3A,Domestic Aggregated (Related MPAN),"3A, 12",2.0,11.239,1.702,0.24,0.0,0.0,0.0,0.0
+15,12,Domestic Aggregated (Related MPAN),"3A, 12",2.0,11.239,1.702,0.24,0.0,0.0,0.0,0.0
+15,2Z,Non-Domestic Aggregated or CT No Residual,"2Z, 2ZH","0, 3, 4, 5-8",12.823,1.942,0.273,14.71,0.0,0.0,0.0
+15,2ZH,Non-Domestic Aggregated or CT No Residual,"2Z, 2ZH","0, 3, 4, 5-8",12.823,1.942,0.273,14.71,0.0,0.0,0.0
+15,2A,Non-Domestic Aggregated or CT Band 1,"2A, 2AH","0, 3, 4, 5-8",12.823,1.942,0.273,16.73,0.0,0.0,0.0
+15,2AH,Non-Domestic Aggregated or CT Band 1,"2A, 2AH","0, 3, 4, 5-8",12.823,1.942,0.273,16.73,0.0,0.0,0.0
+15,2B,Non-Domestic Aggregated or CT Band 2,"2B, 2BH","0, 3, 4, 5-8",12.823,1.942,0.273,20.21,0.0,0.0,0.0
+15,2BH,Non-Domestic Aggregated or CT Band 2,"2B, 2BH","0, 3, 4, 5-8",12.823,1.942,0.273,20.21,0.0,0.0,0.0
+15,2C,Non-Domestic Aggregated or CT Band 3,"2C, 2CH","0, 3, 4, 5-8",12.823,1.942,0.273,26.54,0.0,0.0,0.0
+15,2CH,Non-Domestic Aggregated or CT Band 3,"2C, 2CH","0, 3, 4, 5-8",12.823,1.942,0.273,26.54,0.0,0.0,0.0
+15,2D,Non-Domestic Aggregated or CT Band 4,"2D, 2DH","0, 3, 4, 5-8",12.823,1.942,0.273,46.58,0.0,0.0,0.0
+15,2DH,Non-Domestic Aggregated or CT Band 4,"2D, 2DH","0, 3, 4, 5-8",12.823,1.942,0.273,46.58,0.0,0.0,0.0
+15,4A,Non-Domestic Aggregated (related MPAN),4A,4.0,12.823,1.942,0.273,0.0,0.0,0.0,0.0
+15,5Z,LV Site Specific No Residual,5Z,0.0,8.522,1.255,0.179,15.25,5.48,5.48,0.163
+15,5A,LV Site Specific Band 1,5A,0.0,8.522,1.255,0.179,68.39,5.48,5.48,0.163
+15,5B,LV Site Specific Band 2,5B,0.0,8.522,1.255,0.179,129.89,5.48,5.48,0.163
+15,5C,LV Site Specific Band 3,5C,0.0,8.522,1.255,0.179,194.74,5.48,5.48,0.163
+15,5D,LV Site Specific Band 4,5D,0.0,8.522,1.255,0.179,482.86,5.48,5.48,0.163
+15,6Z,LV Sub Site Specific No Residual,6Z,0.0,4.634,0.626,0.093,15.25,5.15,5.15,0.087
+15,6A,LV Sub Site Specific Band 1,6A,0.0,4.634,0.626,0.093,68.39,5.15,5.15,0.087
+15,6B,LV Sub Site Specific Band 2,6B,0.0,4.634,0.626,0.093,129.89,5.15,5.15,0.087
+15,6C,LV Sub Site Specific Band 3,6C,0.0,4.634,0.626,0.093,194.74,5.15,5.15,0.087
+15,6D,LV Sub Site Specific Band 4,6D,0.0,4.634,0.626,0.093,482.86,5.15,5.15,0.087
+15,7Z,HV Site Specific No Residual,7Z,0.0,3.403,0.427,0.066,316.66,5.6,5.6,0.063
+15,7A,HV Site Specific Band 1,7A,0.0,3.403,0.427,0.066,681.69,5.6,5.6,0.063
+15,7B,HV Site Specific Band 2,7B,0.0,3.403,0.427,0.066,1316.4,5.6,5.6,0.063
+15,7C,HV Site Specific Band 3,7C,0.0,3.403,0.427,0.066,2103.42,5.6,5.6,0.063
+15,7D,HV Site Specific Band 4,7D,0.0,3.403,0.427,0.066,5182.22,5.6,5.6,0.063
+15,8A,Unmetered Supplies,8A,"0, 1, 8",33.484,1.813,0.498,0.0,0.0,0.0,0.0
+15,774,LV Generation Aggregated,774,0.0,-7.736,-1.171,-0.165,0.0,0.0,0.0,0.0
+15,776,LV Sub Generation Aggregated,776,0.0,-6.518,-0.972,-0.138,0.0,0.0,0.0,0.0
+15,794,LV Generation Site Specific,"794, 792",0.0,-7.736,-1.171,-0.165,0.0,0.0,0.0,0.13
+15,792,LV Generation Site Specific,"794, 792",0.0,-7.736,-1.171,-0.165,0.0,0.0,0.0,0.13
+15,392,LV Generation Site Specific no RP charge,"392, 394",0.0,-7.736,-1.171,-0.165,0.0,0.0,0.0,0.0
+15,394,LV Generation Site Specific no RP charge,"392, 394",0.0,-7.736,-1.171,-0.165,0.0,0.0,0.0,0.0
+15,793,LV Sub Generation Site Specific,"793, 795",0.0,-6.518,-0.972,-0.138,0.0,0.0,0.0,0.122
+15,795,LV Sub Generation Site Specific,"793, 795",0.0,-6.518,-0.972,-0.138,0.0,0.0,0.0,0.122
+15,393,LV Sub Generation Site Specific no RP charge,"393, 395",0.0,-6.518,-0.972,-0.138,0.0,0.0,0.0,0.0
+15,395,LV Sub Generation Site Specific no RP charge,"393, 395",0.0,-6.518,-0.972,-0.138,0.0,0.0,0.0,0.0
+15,796,HV Generation Site Specific,"796, 798",0.0,-3.884,-0.525,-0.078,70.64,0.0,0.0,0.108
+15,798,HV Generation Site Specific,"796, 798",0.0,-3.884,-0.525,-0.078,70.64,0.0,0.0,0.108
+15,396,HV Generation Site Specific no RP charge,"396, 398",0.0,-3.884,-0.525,-0.078,70.64,0.0,0.0,0.0
+15,398,HV Generation Site Specific no RP charge,"396, 398",0.0,-3.884,-0.525,-0.078,70.64,0.0,0.0,0.0
+16,011,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,031,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,041,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,051,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,061,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,441,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,451,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,511,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,531,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,821,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,851,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,A11,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,A21,Domestic Aggregated or CT with Residual,"011, 031, 041, 051, 061, 441, 451, 511, 531, 821, 851, A11, A21","0, 1, 2",16.206,2.565,0.15,2.88,0.0,0.0,0.0
+16,081,Domestic Aggregated (Related MPAN),"081, 581, B11, B21",2,16.206,2.565,0.15,0.0,0.0,0.0,0.0
+16,581,Domestic Aggregated (Related MPAN),"081, 581, B11, B21",2,16.206,2.565,0.15,0.0,0.0,0.0,0.0
+16,B11,Domestic Aggregated (Related MPAN),"081, 581, B11, B21",2,16.206,2.565,0.15,0.0,0.0,0.0,0.0
+16,B21,Domestic Aggregated (Related MPAN),"081, 581, B11, B21",2,16.206,2.565,0.15,0.0,0.0,0.0,0.0
+16,314,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,364,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,244,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,254,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,333,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,334,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,362,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,363,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,372,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,434,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,444,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,454,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,464,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,C21,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,D21,Non-Domestic Aggregated or CT No Residual,"314, 364, 244, 254, 333, 334, 362, 363, 372, 434, 444, 454, 464, C21, D21","0, 3, 4, 5-8",15.538,2.459,0.144,9.01,0.0,0.0,0.0
+16,131,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,161,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,171,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,191,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,241,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,242,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,431,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,432,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,481,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,482,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,483,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,751,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,752,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,753,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,631,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,661,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,831,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,861,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,C31,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,D31,Non-Domestic Aggregated or CT Band 1,"131, 161, 171, 191, 241, 242, 431, 432, 481, 482, 483, 751, 752, 753, 631, 661, 831, 861, C31, D31","0, 3, 4, 5-8",15.538,2.459,0.143,0.0,0.0,0.0,0.0
+16,4,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,34,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,32,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,33,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,144,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,154,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,164,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,174,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,184,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,182,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,183,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,194,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,374,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,C41,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,D41,Non-Domestic Aggregated or CT Band 2,"4, 34, 32, 33, 144, 154, 164, 174, 184, 182, 183, 194, 374, C41, D41","0, 3, 4, 5-8",15.163,2.084,0.0,0.0,0.0,0.0,0.0
+16,14,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,44,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,42,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,43,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,204,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,214,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,224,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,234,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,344,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,342,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,343,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,264,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,414,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,C51,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,D51,Non-Domestic Aggregated or CT Band 3,"14, 44, 42, 43, 204, 214, 224, 234, 344, 342, 343, 264, 414, C51, D51","0, 3, 4, 5-8",14.678,1.599,0.0,0.0,0.0,0.0,0.0
+16,24,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,54,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,52,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,53,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,274,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,284,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,294,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,304,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,354,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,352,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,353,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,324,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,424,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,C61,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,D61,Non-Domestic Aggregated or CT Band 4,"24, 54, 52, 53, 274, 284, 294, 304, 354, 352, 353, 324, 424, C61, D61","0, 3, 4, 5-8",14.374,1.295,0.0,0.0,0.0,0.0,0.0
+16,091,Non-Domestic Aggregated (related MPAN),"091, 591, C11, D11",4,15.538,2.459,0.144,0.0,0.0,0.0,0.0
+16,591,Non-Domestic Aggregated (related MPAN),"091, 591, C11, D11",4,15.538,2.459,0.144,0.0,0.0,0.0,0.0
+16,C11,Non-Domestic Aggregated (related MPAN),"091, 591, C11, D11",4,15.538,2.459,0.144,0.0,0.0,0.0,0.0
+16,D11,Non-Domestic Aggregated (related MPAN),"091, 591, C11, D11",4,15.538,2.459,0.144,0.0,0.0,0.0,0.0
+16,461,LV Site Specific No Residual,"461, 471,64,104",0.0,9.417,1.393,0.083,31.71,6.92,6.92,0.173
+16,471,LV Site Specific No Residual,"461, 471,64,104",0.0,9.417,1.393,0.083,31.71,6.92,6.92,0.173
+16,64,LV Site Specific No Residual,"461, 471,64,104",0.0,9.417,1.393,0.083,31.71,6.92,6.92,0.173
+16,104,LV Site Specific No Residual,"461, 471,64,104",0.0,9.417,1.393,0.083,31.71,6.92,6.92,0.173
+16,801,LV Site Specific Band 1,"801, 841",0.0,7.832,0.425,0.024,0.0,6.92,6.92,0.173
+16,841,LV Site Specific Band 1,"801, 841",0.0,7.832,0.425,0.024,0.0,6.92,6.92,0.173
+16,74,LV Site Specific Band 2,"74, 114",0.0,7.317,0.425,0.024,0.0,6.92,6.92,0.173
+16,114,LV Site Specific Band 2,"74, 114",0.0,7.317,0.425,0.024,0.0,6.92,6.92,0.173
+16,84,LV Site Specific Band 3,"84, 124",0.0,6.892,0.425,0.024,0.0,6.92,6.92,0.173
+16,124,LV Site Specific Band 3,"84, 124",0.0,6.892,0.425,0.024,0.0,6.92,6.92,0.173
+16,94,LV Site Specific Band 4,"94, 134",0.0,6.539,0.425,0.024,0.0,6.92,6.92,0.173
+16,134,LV Site Specific Band 4,"94, 134",0.0,6.539,0.425,0.024,0.0,6.92,6.92,0.173
+16,462,LV Sub Site Specific No Residual,"462, 472,62,102",0.0,7.107,0.967,0.059,102.35,8.13,8.13,0.12
+16,472,LV Sub Site Specific No Residual,"462, 472,62,102",0.0,7.107,0.967,0.059,102.35,8.13,8.13,0.12
+16,62,LV Sub Site Specific No Residual,"462, 472,62,102",0.0,7.107,0.967,0.059,102.35,8.13,8.13,0.12
+16,102,LV Sub Site Specific No Residual,"462, 472,62,102",0.0,7.107,0.967,0.059,102.35,8.13,8.13,0.12
+16,802,LV Sub Site Specific Band 1,"802, 842",0.0,5.522,0.0,0.0,70.64,8.13,8.13,0.12
+16,842,LV Sub Site Specific Band 1,"802, 842",0.0,5.522,0.0,0.0,70.64,8.13,8.13,0.12
+16,72,LV Sub Site Specific Band 2,"72, 112",0.0,5.007,0.0,0.0,70.64,8.13,8.13,0.12
+16,112,LV Sub Site Specific Band 2,"72, 112",0.0,5.007,0.0,0.0,70.64,8.13,8.13,0.12
+16,82,LV Sub Site Specific Band 3,"82, 122",0.0,4.582,0.0,0.0,70.64,8.13,8.13,0.12
+16,122,LV Sub Site Specific Band 3,"82, 122",0.0,4.582,0.0,0.0,70.64,8.13,8.13,0.12
+16,92,LV Sub Site Specific Band 4,"92, 132",0.0,4.229,0.0,0.0,70.64,8.13,8.13,0.12
+16,132,LV Sub Site Specific Band 4,"92, 132",0.0,4.229,0.0,0.0,70.64,8.13,8.13,0.12
+16,463,HV Site Specific No Residual,"463, 473,63,103",0.0,4.919,0.587,0.038,225.05,7.79,7.79,0.072
+16,473,HV Site Specific No Residual,"463, 473,63,103",0.0,4.919,0.587,0.038,225.05,7.79,7.79,0.072
+16,63,HV Site Specific No Residual,"463, 473,63,103",0.0,4.919,0.587,0.038,225.05,7.79,7.79,0.072
+16,103,HV Site Specific No Residual,"463, 473,63,103",0.0,4.919,0.587,0.038,225.05,7.79,7.79,0.072
+16,803,HV Site Specific Band 1,"803, 843",0.0,1.998,0.0,0.0,0.0,7.79,7.79,0.072
+16,843,HV Site Specific Band 1,"803, 843",0.0,1.998,0.0,0.0,0.0,7.79,7.79,0.072
+16,73,HV Site Specific Band 2,"73, 113",0.0,0.64,0.0,0.0,0.0,7.79,7.79,0.072
+16,113,HV Site Specific Band 2,"73, 113",0.0,0.64,0.0,0.0,0.0,7.79,7.79,0.072
+16,83,HV Site Specific Band 3,"83, 123",0.0,0.363,0.0,0.0,0.0,7.79,7.79,0.072
+16,123,HV Site Specific Band 3,"83, 123",0.0,0.363,0.0,0.0,0.0,7.79,7.79,0.072
+16,93,HV Site Specific Band 4,"93, 133",0.0,0.0,0.0,0.0,0.0,7.79,7.79,0.072
+16,133,HV Site Specific Band 4,"93, 133",0.0,0.0,0.0,0.0,0.0,7.79,7.79,0.072
+16,761,Unmetered Supplies,"761, 771, 781, 791, 811","0, 1 or 8",48.399,5.308,3.344,0.0,0.0,0.0,0.0
+16,771,Unmetered Supplies,"761, 771, 781, 791, 811","0, 1 or 8",48.399,5.308,3.344,0.0,0.0,0.0,0.0
+16,781,Unmetered Supplies,"761, 771, 781, 791, 811","0, 1 or 8",48.399,5.308,3.344,0.0,0.0,0.0,0.0
+16,791,Unmetered Supplies,"761, 771, 781, 791, 811","0, 1 or 8",48.399,5.308,3.344,0.0,0.0,0.0,0.0
+16,811,Unmetered Supplies,"761, 771, 781, 791, 811","0, 1 or 8",48.399,5.308,3.344,0.0,0.0,0.0,0.0
+16,901,LV Generation Aggregated,"901, 961",0.0,-9.968,-1.578,-0.092,0.0,0.0,0.0,0.0
+16,961,LV Generation Aggregated,"901, 961",0.0,-9.968,-1.578,-0.092,0.0,0.0,0.0,0.0
+16,902,LV Sub Generation Aggregated,"902, 962",0.0,-7.897,-1.186,-0.07,0.0,0.0,0.0,0.0
+16,962,LV Sub Generation Aggregated,"902, 962",0.0,-7.897,-1.186,-0.07,0.0,0.0,0.0,0.0
+16,971,LV Generation Site Specific,"971, 981",0.0,-9.968,-1.578,-0.092,0.0,0.0,0.0,0.176
+16,981,LV Generation Site Specific,"971, 981",0.0,-9.968,-1.578,-0.092,0.0,0.0,0.0,0.176
+16,934,LV Generation Site Specific no RP charge,"934, 944",0.0,-9.968,-1.578,-0.092,0.0,0.0,0.0,0.0
+16,944,LV Generation Site Specific no RP charge,"934, 944",0.0,-9.968,-1.578,-0.092,0.0,0.0,0.0,0.0
+16,972,LV Sub Generation Site Specific,"972, 982",0.0,-7.897,-1.186,-0.07,0.0,0.0,0.0,0.153
+16,982,LV Sub Generation Site Specific,"972, 982",0.0,-7.897,-1.186,-0.07,0.0,0.0,0.0,0.153
+16,932,LV Sub Generation Site Specific no RP charge,"932, 942",0.0,-7.897,-1.186,-0.07,0.0,0.0,0.0,0.0
+16,942,LV Sub Generation Site Specific no RP charge,"932, 942",0.0,-7.897,-1.186,-0.07,0.0,0.0,0.0,0.0
+16,973,HV Generation Site Specific,"973, 983",0.0,-5.982,-0.814,-0.05,15.15,0.0,0.0,0.122
+16,983,HV Generation Site Specific,"973, 983",0.0,-5.982,-0.814,-0.05,15.15,0.0,0.0,0.122
+16,933,HV Generation Site Specific no RP charge,"933, 943",0.0,-5.982,-0.814,-0.05,15.15,0.0,0.0,0.0
+16,943,HV Generation Site Specific no RP charge,"933, 943",0.0,-5.982,-0.814,-0.05,15.15,0.0,0.0,0.0
+17,15,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,18,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,25,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,27,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,33,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,100,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,101,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,105,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,106,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,110,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,111,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,120,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,121,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,125,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,126,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,127,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,128,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,300,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,301,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,305,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,320,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,321,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,325,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,506,Domestic Aggregated or CT with Residual,"15, 18, 25, 27, 33, 100-101, 105-106, 110-111, 120-121, 125-128, 300-301, 305, 320-321, 325, 506","0, 1, 2",11.447,3.993,0.857,11.77,,,
+17,16,Domestic Aggregated (Related MPAN),"16, 19, 26, 28, 102, 122, 302, 322",2.0,11.447,3.993,0.857,,,,
+17,19,Domestic Aggregated (Related MPAN),"16, 19, 26, 28, 102, 122, 302, 322",2.0,11.447,3.993,0.857,,,,
+17,26,Domestic Aggregated (Related MPAN),"16, 19, 26, 28, 102, 122, 302, 322",2.0,11.447,3.993,0.857,,,,
+17,28,Domestic Aggregated (Related MPAN),"16, 19, 26, 28, 102, 122, 302, 322",2.0,11.447,3.993,0.857,,,,
+17,102,Domestic Aggregated (Related MPAN),"16, 19, 26, 28, 102, 122, 302, 322",2.0,11.447,3.993,0.857,,,,
+17,122,Domestic Aggregated (Related MPAN),"16, 19, 26, 28, 102, 122, 302, 322",2.0,11.447,3.993,0.857,,,,
+17,302,Domestic Aggregated (Related MPAN),"16, 19, 26, 28, 102, 122, 302, 322",2.0,11.447,3.993,0.857,,,,
+17,322,Domestic Aggregated (Related MPAN),"16, 19, 26, 28, 102, 122, 302, 322",2.0,11.447,3.993,0.857,,,,
+17,34,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P60,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P65,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P70,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P00,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R35,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R40,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P05,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P10,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P15,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P20,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P25,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P30,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P35,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P40,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R45,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P45,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P50,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P55,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R50,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,P75,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R55,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R60,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R65,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R70,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R75,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R80,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R85,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R90,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,R95,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,S05,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,S10,Non-Domestic Aggregated or CT No Residual,"34, P60, P65, P70, P00, R35, R40, P05, P10, P15, P20, P25, P30, P35, P40, R45, P45, P50, P55, R50, P75, R55, R60, R65, R70, R75, R80, R85, R90, R95, S05, S10","0, 3, 4, 5-8",13.842,4.829,1.037,27.65,,,
+17,35,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P61,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P66,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P71,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P01,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R36,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R41,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P06,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P11,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P16,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P21,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P26,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P31,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P36,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P41,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R46,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P46,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P51,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P56,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R51,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,P76,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R56,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R61,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R66,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R71,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R76,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R81,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R86,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R91,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,R96,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,S06,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,S11,Non-Domestic Aggregated or CT Band 1,"35, P61, P66, P71, P01, R36, R41, P06, P11, P16, P21, P26, P31, P36, P41, R46, P46, P51, P56, R51, P76, R56, R61, R66, R71, R76, R81, R86, R91, R96, S06, S11","0, 3, 4, 5-8",13.842,4.829,1.037,25.24,,,
+17,36,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P62,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P67,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P72,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P02,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R37,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R42,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P07,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P12,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P17,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P22,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P27,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P32,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P37,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P42,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R47,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P47,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P52,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P57,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R52,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,P77,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R57,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R62,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R67,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R72,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R77,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R82,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R87,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R92,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,R97,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,S07,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,S12,Non-Domestic Aggregated or CT Band 2,"36, P62, P67, P72, P02, R37, R42, P07, P12, P17, P22, P27, P32, P37, P42, R47, P47, P52, P57, R52, P77, R57, R62, R67, R72, R77, R82, R87, R92, R97, S07, S12","0, 3, 4, 5-8",13.842,4.829,1.037,13.62,,,
+17,37,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P63,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P68,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P73,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P03,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R38,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R43,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P08,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P13,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P18,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P23,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P28,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P33,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P38,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P43,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R48,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P48,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P53,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P58,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R53,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,P78,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R58,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R63,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R68,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R73,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R78,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R83,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R88,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R93,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,R98,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,S08,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,S13,Non-Domestic Aggregated or CT Band 3,"37, P63, P68, P73, P03, R38, R43, P08, P13, P18, P23, P28, P33, P38, P43, R48, P48, P53, P58, R53, P78, R58, R63, R68, R73, R78, R83, R88, R93, R98, S08, S13","0, 3, 4, 5-8",13.763,4.749,0.957,0.0,,,
+17,38,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P64,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P69,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P74,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P04,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R39,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R44,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P09,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P14,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P19,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P24,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P29,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P34,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P39,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P44,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R49,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P49,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P54,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P59,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R54,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,P79,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R59,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R64,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R69,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R74,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R79,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R84,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R89,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R94,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,R99,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,S09,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,S14,Non-Domestic Aggregated or CT Band 4,"38, P64, P69, P74, P04, R39, R44, P09, P14, P19, P24, P29, P34, P39, P44, R49, P49, P54, P59, R54, P79, R59, R64, R69, R74, R79, R84, R89, R94, R99, S09, S14","0, 3, 4, 5-8",13.389,4.375,0.583,0.0,,,
+17,22,Non-Domestic Aggregated (related MPAN),"22, 24, 30, 152, 172, 352, 372",4.0,13.842,4.829,1.037,,,,
+17,24,Non-Domestic Aggregated (related MPAN),"22, 24, 30, 152, 172, 352, 372",4.0,13.842,4.829,1.037,,,,
+17,30,Non-Domestic Aggregated (related MPAN),"22, 24, 30, 152, 172, 352, 372",4.0,13.842,4.829,1.037,,,,
+17,152,Non-Domestic Aggregated (related MPAN),"22, 24, 30, 152, 172, 352, 372",4.0,13.842,4.829,1.037,,,,
+17,172,Non-Domestic Aggregated (related MPAN),"22, 24, 30, 152, 172, 352, 372",4.0,13.842,4.829,1.037,,,,
+17,352,Non-Domestic Aggregated (related MPAN),"22, 24, 30, 152, 172, 352, 372",4.0,13.842,4.829,1.037,,,,
+17,372,Non-Domestic Aggregated (related MPAN),"22, 24, 30, 152, 172, 352, 372",4.0,13.842,4.829,1.037,,,,
+17,P80,LV Site Specific No Residual,P80,0.0,8.56,2.832,0.683,73.17,13.83,13.83,0.442
+17,P81,LV Site Specific Band 1,P81,0.0,8.223,2.496,0.346,0.0,13.83,13.83,0.442
+17,P82,LV Site Specific Band 2,P82,0.0,8.049,2.321,0.299,0.0,13.83,13.83,0.442
+17,P83,LV Site Specific Band 3,P83,0.0,7.948,2.221,0.299,0.0,13.83,13.83,0.442
+17,P84,LV Site Specific Band 4,P84,0.0,7.85,2.122,0.299,0.0,13.83,13.83,0.442
+17,P85,LV Sub Site Specific No Residual,P85,0.0,3.819,0.97,0.384,185.47,17.97,17.97,0.176
+17,P86,LV Sub Site Specific Band 1,P86,0.0,3.483,0.634,0.047,112.3,17.97,17.97,0.176
+17,P87,LV Sub Site Specific Band 2,P87,0.0,3.309,0.46,0.0,112.3,17.97,17.97,0.176
+17,P88,LV Sub Site Specific Band 3,P88,0.0,3.208,0.359,0.0,112.3,17.97,17.97,0.176
+17,P89,LV Sub Site Specific Band 4,P89,0.0,3.109,0.26,0.0,112.3,17.97,17.97,0.176
+17,P90,HV Site Specific No Residual,P90,0.0,1.97,0.525,0.323,821.93,20.1,20.1,0.103
+17,P91,HV Site Specific Band 1,P91,0.0,1.97,0.525,0.323,111.58,20.1,20.1,0.103
+17,P92,HV Site Specific Band 2,P92,0.0,1.463,0.018,0.0,0.0,20.1,20.1,0.103
+17,P93,HV Site Specific Band 3,P93,0.0,0.657,0.0,0.0,0.0,20.1,20.1,0.103
+17,P94,HV Site Specific Band 4,P94,0.0,0.0,0.0,0.0,0.0,20.1,20.1,0.103
+17,800,Unmetered Supplies,800-805,"0, 1 or 8",27.663,8.97,6.846,,,,
+17,801,Unmetered Supplies,800-805,"0, 1 or 8",27.663,8.97,6.846,,,,
+17,802,Unmetered Supplies,800-805,"0, 1 or 8",27.663,8.97,6.846,,,,
+17,803,Unmetered Supplies,800-805,"0, 1 or 8",27.663,8.97,6.846,,,,
+17,804,Unmetered Supplies,800-805,"0, 1 or 8",27.663,8.97,6.846,,,,
+17,805,Unmetered Supplies,800-805,"0, 1 or 8",27.663,8.97,6.846,,,,
+17,951,LV Generation Aggregated,951.0,0 or 8,-8.397,-2.929,-0.629,0.0,,,
+17,952,LV Sub Generation Aggregated,952.0,0 or 8,-7.268,-2.471,-0.562,0.0,,,
+17,1,LV Generation Site Specific,"1-2, 909",0.0,-8.397,-2.929,-0.629,0.0,,,0.502
+17,2,LV Generation Site Specific,"1-2, 909",0.0,-8.397,-2.929,-0.629,0.0,,,0.502
+17,909,LV Generation Site Specific,"1-2, 909",0.0,-8.397,-2.929,-0.629,0.0,,,0.502
+17,9,LV Generation Site Specific no RP charge,9-10,0.0,-8.397,-2.929,-0.629,0.0,,,
+17,10,LV Generation Site Specific no RP charge,9-10,0.0,-8.397,-2.929,-0.629,0.0,,,
+17,3,LV Sub Generation Site Specific,3-4,0.0,-7.268,-2.471,-0.562,0.0,,,0.384
+17,4,LV Sub Generation Site Specific,3-4,0.0,-7.268,-2.471,-0.562,0.0,,,0.384
+17,11,LV Sub Generation Site Specific no RP charge,11-12,0.0,-7.268,-2.471,-0.562,0.0,,,
+17,12,LV Sub Generation Site Specific no RP charge,11-12,0.0,-7.268,-2.471,-0.562,0.0,,,
+17,5,HV Generation Site Specific,"5-6, 910",0.0,-3.372,-0.857,-0.339,1073.07,,,0.329
+17,6,HV Generation Site Specific,"5-6, 910",0.0,-3.372,-0.857,-0.339,1073.07,,,0.329
+17,910,HV Generation Site Specific,"5-6, 910",0.0,-3.372,-0.857,-0.339,1073.07,,,0.329
+17,13,HV Generation Site Specific no RP charge,13-14,0.0,-3.372,-0.857,-0.339,1073.07,,,
+17,14,HV Generation Site Specific no RP charge,13-14,0.0,-3.372,-0.857,-0.339,1073.07,,,
+18,100,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,101,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,110,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,111,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,114,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,115,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,118,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,119,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,120,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,121,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,160,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,161,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,162,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,163,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,180,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,T01,Domestic Aggregated or CT with Residual,"100, 101, 110, 111, 114, 115, 118, 119, 120, 121, 160, 161, 162, 163, 180, T01","0, 1, 2",13.091,1.423,0.036,17.61,,,
+18,112,Domestic Aggregated (Related MPAN),"112, 113, 116, 117, 132, 133, 136, 137, 164, 165, 166",2,13.091,1.423,0.036,,,,
+18,113,Domestic Aggregated (Related MPAN),"112, 113, 116, 117, 132, 133, 136, 137, 164, 165, 166",2,13.091,1.423,0.036,,,,
+18,116,Domestic Aggregated (Related MPAN),"112, 113, 116, 117, 132, 133, 136, 137, 164, 165, 166",2,13.091,1.423,0.036,,,,
+18,117,Domestic Aggregated (Related MPAN),"112, 113, 116, 117, 132, 133, 136, 137, 164, 165, 166",2,13.091,1.423,0.036,,,,
+18,132,Domestic Aggregated (Related MPAN),"112, 113, 116, 117, 132, 133, 136, 137, 164, 165, 166",2,13.091,1.423,0.036,,,,
+18,133,Domestic Aggregated (Related MPAN),"112, 113, 116, 117, 132, 133, 136, 137, 164, 165, 166",2,13.091,1.423,0.036,,,,
+18,136,Domestic Aggregated (Related MPAN),"112, 113, 116, 117, 132, 133, 136, 137, 164, 165, 166",2,13.091,1.423,0.036,,,,
+18,137,Domestic Aggregated (Related MPAN),"112, 113, 116, 117, 132, 133, 136, 137, 164, 165, 166",2,13.091,1.423,0.036,,,,
+18,164,Domestic Aggregated (Related MPAN),"112, 113, 116, 117, 132, 133, 136, 137, 164, 165, 166",2,13.091,1.423,0.036,,,,
+18,165,Domestic Aggregated (Related MPAN),"112, 113, 116, 117, 132, 133, 136, 137, 164, 165, 166",2,13.091,1.423,0.036,,,,
+18,166,Domestic Aggregated (Related MPAN),"112, 113, 116, 117, 132, 133, 136, 137, 164, 165, 166",2,13.091,1.423,0.036,,,,
+18,D00,Non-Domestic Aggregated or CT No Residual,"D00, F00, U00","0, 3, 4, 5-8",14.103,1.533,0.039,8.78,,,
+18,F00,Non-Domestic Aggregated or CT No Residual,"D00, F00, U00","0, 3, 4, 5-8",14.103,1.533,0.039,8.78,,,
+18,U00,Non-Domestic Aggregated or CT No Residual,"D00, F00, U00","0, 3, 4, 5-8",14.103,1.533,0.039,8.78,,,
+18,D01,Non-Domestic Aggregated or CT Band 1,"D01, F01, U01","0, 3, 4, 5-8",14.103,1.533,0.039,21.0,,,
+18,F01,Non-Domestic Aggregated or CT Band 1,"D01, F01, U01","0, 3, 4, 5-8",14.103,1.533,0.039,21.0,,,
+18,U01,Non-Domestic Aggregated or CT Band 1,"D01, F01, U01","0, 3, 4, 5-8",14.103,1.533,0.039,21.0,,,
+18,D02,Non-Domestic Aggregated or CT Band 2,"D02,F02, U02","0, 3, 4, 5-8",14.103,1.533,0.039,36.05,,,
+18,F02,Non-Domestic Aggregated or CT Band 2,"D02,F02, U02","0, 3, 4, 5-8",14.103,1.533,0.039,36.05,,,
+18,U02,Non-Domestic Aggregated or CT Band 2,"D02,F02, U02","0, 3, 4, 5-8",14.103,1.533,0.039,36.05,,,
+18,D03,Non-Domestic Aggregated or CT Band 3,"D03, F03, U03","0, 3, 4, 5-8",14.103,1.533,0.039,65.48,,,
+18,F03,Non-Domestic Aggregated or CT Band 3,"D03, F03, U03","0, 3, 4, 5-8",14.103,1.533,0.039,65.48,,,
+18,U03,Non-Domestic Aggregated or CT Band 3,"D03, F03, U03","0, 3, 4, 5-8",14.103,1.533,0.039,65.48,,,
+18,D04,Non-Domestic Aggregated or CT Band 4,"D04, F04, U04","0, 3, 4, 5-8",14.103,1.533,0.039,168.99,,,
+18,F04,Non-Domestic Aggregated or CT Band 4,"D04, F04, U04","0, 3, 4, 5-8",14.103,1.533,0.039,168.99,,,
+18,U04,Non-Domestic Aggregated or CT Band 4,"D04, F04, U04","0, 3, 4, 5-8",14.103,1.533,0.039,168.99,,,
+18,225,Non-Domestic Aggregated (related MPAN),"225, 240, 241, 301",4,14.103,1.533,0.039,,,,
+18,240,Non-Domestic Aggregated (related MPAN),"225, 240, 241, 301",4,14.103,1.533,0.039,,,,
+18,241,Non-Domestic Aggregated (related MPAN),"225, 240, 241, 301",4,14.103,1.533,0.039,,,,
+18,301,Non-Domestic Aggregated (related MPAN),"225, 240, 241, 301",4,14.103,1.533,0.039,,,,
+18,G00,LV Site Specific No Residual,"G00, H00",0.0,10.798,1.103,0.029,29.9,5.34,5.34,0.237
+18,H00,LV Site Specific No Residual,"G00, H00",0.0,10.798,1.103,0.029,29.9,5.34,5.34,0.237
+18,G01,LV Site Specific Band 1,"G01, H01",0.0,10.798,1.103,0.029,376.44,5.34,5.34,0.237
+18,H01,LV Site Specific Band 1,"G01, H01",0.0,10.798,1.103,0.029,376.44,5.34,5.34,0.237
+18,G02,LV Site Specific Band 2,"G02, H02",0.0,10.798,1.103,0.029,608.0,5.34,5.34,0.237
+18,H02,LV Site Specific Band 2,"G02, H02",0.0,10.798,1.103,0.029,608.0,5.34,5.34,0.237
+18,G03,LV Site Specific Band 3,"G03, H03",0.0,10.798,1.103,0.029,1008.94,5.34,5.34,0.237
+18,H03,LV Site Specific Band 3,"G03, H03",0.0,10.798,1.103,0.029,1008.94,5.34,5.34,0.237
+18,G04,LV Site Specific Band 4,"G04, H04",0.0,10.798,1.103,0.029,2096.78,5.34,5.34,0.237
+18,H04,LV Site Specific Band 4,"G04, H04",0.0,10.798,1.103,0.029,2096.78,5.34,5.34,0.237
+18,K00,LV Sub Site Specific No Residual,"K00, L00",0.0,6.092,0.504,0.015,10.55,7.56,7.56,0.123
+18,L00,LV Sub Site Specific No Residual,"K00, L00",0.0,6.092,0.504,0.015,10.55,7.56,7.56,0.123
+18,K01,LV Sub Site Specific Band 1,"K01, L01",0.0,6.092,0.504,0.015,357.09,7.56,7.56,0.123
+18,L01,LV Sub Site Specific Band 1,"K01, L01",0.0,6.092,0.504,0.015,357.09,7.56,7.56,0.123
+18,K02,LV Sub Site Specific Band 2,"K02, L02",0.0,6.092,0.504,0.015,588.65,7.56,7.56,0.123
+18,L02,LV Sub Site Specific Band 2,"K02, L02",0.0,6.092,0.504,0.015,588.65,7.56,7.56,0.123
+18,K03,LV Sub Site Specific Band 3,"K03, L03",0.0,6.092,0.504,0.015,989.6,7.56,7.56,0.123
+18,L03,LV Sub Site Specific Band 3,"K03, L03",0.0,6.092,0.504,0.015,989.6,7.56,7.56,0.123
+18,K04,LV Sub Site Specific Band 4,"K04, L04",0.0,6.092,0.504,0.015,2077.43,7.56,7.56,0.123
+18,L04,LV Sub Site Specific Band 4,"K04, L04",0.0,6.092,0.504,0.015,2077.43,7.56,7.56,0.123
+18,M00,HV Site Specific No Residual,"M00, N00",0.0,4.377,0.322,0.01,159.79,8.99,8.99,0.083
+18,N00,HV Site Specific No Residual,"M00, N00",0.0,4.377,0.322,0.01,159.79,8.99,8.99,0.083
+18,M01,HV Site Specific Band 1,"M01, N01",0.0,4.377,0.322,0.01,1809.84,8.99,8.99,0.083
+18,N01,HV Site Specific Band 1,"M01, N01",0.0,4.377,0.322,0.01,1809.84,8.99,8.99,0.083
+18,M02,HV Site Specific Band 2,"M02, N02",0.0,4.377,0.322,0.01,5424.49,8.99,8.99,0.083
+18,N02,HV Site Specific Band 2,"M02, N02",0.0,4.377,0.322,0.01,5424.49,8.99,8.99,0.083
+18,M03,HV Site Specific Band 3,"M03, N03",0.0,4.377,0.322,0.01,10544.78,8.99,8.99,0.083
+18,N03,HV Site Specific Band 3,"M03, N03",0.0,4.377,0.322,0.01,10544.78,8.99,8.99,0.083
+18,M04,HV Site Specific Band 4,"M04, N04",0.0,4.377,0.322,0.01,27740.35,8.99,8.99,0.083
+18,N04,HV Site Specific Band 4,"M04, N04",0.0,4.377,0.322,0.01,27740.35,8.99,8.99,0.083
+18,900,Unmetered Supplies,"900, 901, 902, 903, 910","0, 1 or 8",35.824,3.06,1.836,,,,
+18,901,Unmetered Supplies,"900, 901, 902, 903, 910","0, 1 or 8",35.824,3.06,1.836,,,,
+18,902,Unmetered Supplies,"900, 901, 902, 903, 910","0, 1 or 8",35.824,3.06,1.836,,,,
+18,903,Unmetered Supplies,"900, 901, 902, 903, 910","0, 1 or 8",35.824,3.06,1.836,,,,
+18,910,Unmetered Supplies,"900, 901, 902, 903, 910","0, 1 or 8",35.824,3.06,1.836,,,,
+18,781,LV Generation Aggregated,"781, 782, 783, 784, 785",0.0,-9.415,-1.024,-0.026,0.0,,,
+18,782,LV Generation Aggregated,"781, 782, 783, 784, 785",0.0,-9.415,-1.024,-0.026,0.0,,,
+18,783,LV Generation Aggregated,"781, 782, 783, 784, 785",0.0,-9.415,-1.024,-0.026,0.0,,,
+18,784,LV Generation Aggregated,"781, 782, 783, 784, 785",0.0,-9.415,-1.024,-0.026,0.0,,,
+18,785,LV Generation Aggregated,"781, 782, 783, 784, 785",0.0,-9.415,-1.024,-0.026,0.0,,,
+18,602,LV Sub Generation Aggregated,602.0,0.0,-8.103,-0.853,-0.022,0.0,,,
+18,603,LV Generation Site Specific,"603, 604, 607, 608",0.0,-9.415,-1.024,-0.026,0.0,,,0.22
+18,604,LV Generation Site Specific,"603, 604, 607, 608",0.0,-9.415,-1.024,-0.026,0.0,,,0.22
+18,607,LV Generation Site Specific,"603, 604, 607, 608",0.0,-9.415,-1.024,-0.026,0.0,,,0.22
+18,608,LV Generation Site Specific,"603, 604, 607, 608",0.0,-9.415,-1.024,-0.026,0.0,,,0.22
+18,794,LV Generation Site Specific no RP charge,"794, 795",0.0,-9.415,-1.024,-0.026,0.0,,,
+18,795,LV Generation Site Specific no RP charge,"794, 795",0.0,-9.415,-1.024,-0.026,0.0,,,
+18,609,LV Sub Generation Site Specific,"609, 610",0.0,-8.103,-0.853,-0.022,0.0,,,0.179
+18,610,LV Sub Generation Site Specific,"609, 610",0.0,-8.103,-0.853,-0.022,0.0,,,0.179
+18,796,LV Sub Generation Site Specific no RP charge,"796, 797",0.0,-8.103,-0.853,-0.022,0.0,,,
+18,797,LV Sub Generation Site Specific no RP charge,"796, 797",0.0,-8.103,-0.853,-0.022,0.0,,,
+18,605,HV Generation Site Specific,"605, 606, 611, 612",0.0,-5.194,-0.43,-0.013,116.68,,,0.16
+18,606,HV Generation Site Specific,"605, 606, 611, 612",0.0,-5.194,-0.43,-0.013,116.68,,,0.16
+18,611,HV Generation Site Specific,"605, 606, 611, 612",0.0,-5.194,-0.43,-0.013,116.68,,,0.16
+18,612,HV Generation Site Specific,"605, 606, 611, 612",0.0,-5.194,-0.43,-0.013,116.68,,,0.16
+18,798,HV Generation Site Specific no RP charge,"798, 799",0.0,-5.194,-0.43,-0.013,116.68,,,
+18,799,HV Generation Site Specific no RP charge,"798, 799",0.0,-5.194,-0.43,-0.013,116.68,,,
+19,1,Domestic Aggregated or CT with Residual,1.0,"0, 1, 2",21.23,0.768,0.238,9.56,,,
+19,2,Domestic Aggregated (Related MPAN),2.0,2.0,21.23,0.768,0.238,,,,
+19,199,Non-Domestic Aggregated or CT No Residual,199.0,"0, 3, 4, 5-8",15.864,0.574,0.178,9.3,,,
+19,201,Non-Domestic Aggregated or CT Band 1,"201, N01","0, 3, 4, 5-8",15.864,0.574,0.178,10.04,,,
+19,N01,Non-Domestic Aggregated or CT Band 1,"201, N01","0, 3, 4, 5-8",15.864,0.574,0.178,10.04,,,
+19,202,Non-Domestic Aggregated or CT Band 2,"202, N02","0, 3, 4, 5-8",15.864,0.574,0.178,11.5,,,
+19,N02,Non-Domestic Aggregated or CT Band 2,"202, N02","0, 3, 4, 5-8",15.864,0.574,0.178,11.5,,,
+19,203,Non-Domestic Aggregated or CT Band 3,"203, N03","0, 3, 4, 5-8",15.864,0.574,0.178,13.91,,,
+19,N03,Non-Domestic Aggregated or CT Band 3,"203, N03","0, 3, 4, 5-8",15.864,0.574,0.178,13.91,,,
+19,204,Non-Domestic Aggregated or CT Band 4,"204, N04","0, 3, 4, 5-8",15.864,0.574,0.178,22.2,,,
+19,N04,Non-Domestic Aggregated or CT Band 4,"204, N04","0, 3, 4, 5-8",15.864,0.574,0.178,22.2,,,
+19,200,Non-Domestic Aggregated (related MPAN),200.0,4.0,15.864,0.574,0.178,,,,
+19,70,LV Site Specific No Residual,70.0,0.0,11.311,0.389,0.121,20.81,8.57,8.57,0.361
+19,71,LV Site Specific Band 1,71.0,0.0,11.311,0.389,0.121,46.56,8.57,8.57,0.361
+19,72,LV Site Specific Band 2,72.0,0.0,11.311,0.389,0.121,65.81,8.57,8.57,0.361
+19,73,LV Site Specific Band 3,73.0,0.0,11.311,0.389,0.121,89.87,8.57,8.57,0.361
+19,74,LV Site Specific Band 4,74.0,0.0,11.311,0.389,0.121,182.28,8.57,8.57,0.361
+19,80,LV Sub Site Specific No Residual,80.0,0.0,6.923,0.215,0.068,17.37,7.39,7.39,0.214
+19,81,LV Sub Site Specific Band 1,81.0,0.0,6.923,0.215,0.068,43.13,7.39,7.39,0.214
+19,82,LV Sub Site Specific Band 2,82.0,0.0,6.923,0.215,0.068,62.38,7.39,7.39,0.214
+19,83,LV Sub Site Specific Band 3,83.0,0.0,6.923,0.215,0.068,86.44,7.39,7.39,0.214
+19,84,LV Sub Site Specific Band 4,84.0,0.0,6.923,0.215,0.068,178.84,7.39,7.39,0.214
+19,90,HV Site Specific No Residual,90.0,0.0,6.01,0.177,0.056,175.83,6.66,6.66,0.186
+19,91,HV Site Specific Band 1,91.0,0.0,6.01,0.177,0.056,360.69,6.66,6.66,0.186
+19,92,HV Site Specific Band 2,92.0,0.0,6.01,0.177,0.056,636.85,6.66,6.66,0.186
+19,93,HV Site Specific Band 3,93.0,0.0,6.01,0.177,0.056,832.37,6.66,6.66,0.186
+19,94,HV Site Specific Band 4,94.0,0.0,6.01,0.177,0.056,2071.8,6.66,6.66,0.186
+19,350,Unmetered Supplies,"350, 351, 352, 353, 354","0, 1 or 8",57.601,2.566,2.041,,,,
+19,351,Unmetered Supplies,"350, 351, 352, 353, 354","0, 1 or 8",57.601,2.566,2.041,,,,
+19,352,Unmetered Supplies,"350, 351, 352, 353, 354","0, 1 or 8",57.601,2.566,2.041,,,,
+19,353,Unmetered Supplies,"350, 351, 352, 353, 354","0, 1 or 8",57.601,2.566,2.041,,,,
+19,354,Unmetered Supplies,"350, 351, 352, 353, 354","0, 1 or 8",57.601,2.566,2.041,,,,
+19,932,LV Generation Aggregated,932.0,"0, 8",-12.382,-0.448,-0.139,0.0,,,
+19,,LV Sub Generation Aggregated,,0.0,-10.024,-0.35,-0.109,0.0,,,
+19,980,LV Generation Site Specific,980.0,0.0,-12.382,-0.448,-0.139,0.0,,,0.412
+19,981,LV Generation Site Specific no RP charge,981.0,0.0,-12.382,-0.448,-0.139,0.0,,,
+19,984,LV Sub Generation Site Specific,984.0,0.0,-10.024,-0.35,-0.109,0.0,,,0.312
+19,985,LV Sub Generation Site Specific no RP charge,985.0,0.0,-10.024,-0.35,-0.109,0.0,,,
+19,988,HV Generation Site Specific,988.0,0.0,-7.007,-0.218,-0.069,12.47,,,0.271
+19,989,HV Generation Site Specific no RP charge,989.0,0.0,-7.007,-0.218,-0.069,12.47,,,
+20,100,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,101,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,102,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,103,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,104,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,105,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,106,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,107,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,108,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,109,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,110,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,111,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,154,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,155,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,156,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,157,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,160,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,161,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,456,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,Q55,Domestic Aggregated or CT with Residual,"100-111, 154-157, 160-161, 456, Q55","0, 1, 2",14.017,1.866,0.095,5.28,,,
+20,115,Domestic Aggregated (Related MPAN),"115, 121, 150-153",2.0,14.017,1.866,0.095,,,,
+20,121,Domestic Aggregated (Related MPAN),"115, 121, 150-153",2.0,14.017,1.866,0.095,,,,
+20,150,Domestic Aggregated (Related MPAN),"115, 121, 150-153",2.0,14.017,1.866,0.095,,,,
+20,151,Domestic Aggregated (Related MPAN),"115, 121, 150-153",2.0,14.017,1.866,0.095,,,,
+20,152,Domestic Aggregated (Related MPAN),"115, 121, 150-153",2.0,14.017,1.866,0.095,,,,
+20,153,Domestic Aggregated (Related MPAN),"115, 121, 150-153",2.0,14.017,1.866,0.095,,,,
+20,H00,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H05,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H10,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H15,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H20,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H25,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H30,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H35,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H40,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H45,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H50,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H55,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H60,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H70,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H75,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H80,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,Q00,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,Q56,Non-Domestic Aggregated or CT No Residual,"H00, H05, H10, H15, H20, H25, H30, H35, H40, H45, H50, H55, H60, H70, H75, H80, Q00, Q56","0, 3, 4, 5-8",12.061,1.606,0.082,15.47,,,
+20,H01,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H06,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H11,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H16,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H21,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H26,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H31,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H36,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H41,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H46,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H51,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H56,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H61,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H71,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H76,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H81,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,Q01,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,Q57,Non-Domestic Aggregated or CT Band 1,"H01, H06, H11, H16, H21, H26, H31, H36, H41, H46, H51, H56, H61, H71, H76, H81, Q01, Q57","0, 3, 4, 5-8",12.061,1.606,0.082,13.57,,,
+20,H02,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H07,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H12,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H17,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H22,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H27,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H32,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H37,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H42,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H47,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H52,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H57,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H62,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H72,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H77,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H82,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,Q02,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,Q58,Non-Domestic Aggregated or CT Band 2,"H02, H07, H12, H17, H22, H27, H32, H37, H42, H47, H52, H57, H62, H72, H77, H82, Q02, Q58","0, 3, 4, 5-8",12.061,1.606,0.082,3.71,,,
+20,H03,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H08,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H13,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H18,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H23,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H28,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H33,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H38,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H43,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H48,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H53,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H58,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H63,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H73,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H78,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H83,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,Q03,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,Q59,Non-Domestic Aggregated or CT Band 3,"H03, H08, H13, H18, H23, H28, H33, H38, H43, H48, H53, H58, H63, H73, H78, H83, Q03, Q59","0, 3, 4, 5-8",11.706,1.25,0.0,0.0,,,
+20,H04,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H09,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H14,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H19,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H24,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H29,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H34,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H39,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H44,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H49,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H54,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H59,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H64,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H74,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H79,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,H84,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,Q04,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,Q60,Non-Domestic Aggregated or CT Band 4,"H04, H09, H14, H19, H24, H29, H34, H39, H44, H49, H54, H59, H64, H74, H79, H84, Q04, Q60","0, 3, 4, 5-8",11.422,0.966,0.0,0.0,,,
+20,140,Non-Domestic Aggregated (related MPAN),"140, 144",4.0,12.061,1.606,0.082,,,,
+20,144,Non-Domestic Aggregated (related MPAN),"140, 144",4.0,12.061,1.606,0.082,,,,
+20,H85,LV Site Specific No Residual,H85,0.0,8.53,0.956,0.047,28.2,10.63,10.63,0.251
+20,H86,LV Site Specific Band 1,H86,0.0,6.589,0.509,0.028,0.0,10.63,10.63,0.251
+20,H87,LV Site Specific Band 2,H87,0.0,6.243,0.509,0.028,0.0,10.63,10.63,0.251
+20,H88,LV Site Specific Band 3,H88,0.0,5.912,0.509,0.028,0.0,10.63,10.63,0.251
+20,H89,LV Site Specific Band 4,H89,0.0,5.471,0.509,0.028,0.0,10.63,10.63,0.251
+20,H90,LV Sub Site Specific No Residual,H90,0.0,5.804,0.447,0.019,63.52,10.35,10.35,0.138
+20,H91,LV Sub Site Specific Band 1,H91,0.0,3.863,0.0,0.0,35.32,10.35,10.35,0.138
+20,H92,LV Sub Site Specific Band 2,H92,0.0,3.516,0.0,0.0,35.32,10.35,10.35,0.138
+20,H93,LV Sub Site Specific Band 3,H93,0.0,3.186,0.0,0.0,35.32,10.35,10.35,0.138
+20,H94,LV Sub Site Specific Band 4,H94,0.0,2.745,0.0,0.0,35.32,10.35,10.35,0.138
+20,Q45,HV Site Specific No Residual,Q45,0.0,4.198,0.288,0.012,243.69,10.06,10.06,0.098
+20,Q46,HV Site Specific Band 1,Q46,0.0,1.266,0.0,0.0,0.0,10.06,10.06,0.098
+20,Q47,HV Site Specific Band 2,Q47,0.0,0.377,0.0,0.0,0.0,10.06,10.06,0.098
+20,Q48,HV Site Specific Band 3,Q48,0.0,0.191,0.0,0.0,0.0,10.06,10.06,0.098
+20,Q49,HV Site Specific Band 4,Q49,0.0,0.0,0.0,0.0,0.0,10.06,10.06,0.098
+20,500,Unmetered Supplies,"500-503, 520","0, 1 or 8",28.182,4.731,3.287,,,,
+20,501,Unmetered Supplies,"500-503, 520","0, 1 or 8",28.182,4.731,3.287,,,,
+20,502,Unmetered Supplies,"500-503, 520","0, 1 or 8",28.182,4.731,3.287,,,,
+20,503,Unmetered Supplies,"500-503, 520","0, 1 or 8",28.182,4.731,3.287,,,,
+20,520,Unmetered Supplies,"500-503, 520","0, 1 or 8",28.182,4.731,3.287,,,,
+20,931,LV Generation Aggregated,931.0,0 or 8,-8.447,-1.124,-0.057,0.0,,,
+20,932,LV Sub Generation Aggregated,932.0,0 or 8,-7.262,-0.861,-0.043,0.0,,,
+20,1,LV Generation Site Specific,"1-2, 909",0.0,-8.447,-1.124,-0.057,0.0,,,0.313
+20,2,LV Generation Site Specific,"1-2, 909",0.0,-8.447,-1.124,-0.057,0.0,,,0.313
+20,909,LV Generation Site Specific,"1-2, 909",0.0,-8.447,-1.124,-0.057,0.0,,,0.313
+20,7,LV Generation Site Specific no RP charge,7-8,0.0,-8.447,-1.124,-0.057,0.0,,,
+20,8,LV Generation Site Specific no RP charge,7-8,0.0,-8.447,-1.124,-0.057,0.0,,,
+20,3,LV Sub Generation Site Specific,3-4,0.0,-7.262,-0.861,-0.043,0.0,,,0.23
+20,4,LV Sub Generation Site Specific,3-4,0.0,-7.262,-0.861,-0.043,0.0,,,0.23
+20,146,LV Sub Generation Site Specific no RP charge,146-147,0.0,-7.262,-0.861,-0.043,0.0,,,
+20,147,LV Sub Generation Site Specific no RP charge,146-147,0.0,-7.262,-0.861,-0.043,0.0,,,
+20,5,HV Generation Site Specific,"5-6, 910",0.0,-5.239,-0.404,-0.017,471.07,,,0.187
+20,6,HV Generation Site Specific,"5-6, 910",0.0,-5.239,-0.404,-0.017,471.07,,,0.187
+20,910,HV Generation Site Specific,"5-6, 910",0.0,-5.239,-0.404,-0.017,471.07,,,0.187
+20,148,HV Generation Site Specific no RP charge,148-149,0.0,-5.239,-0.404,-0.017,471.07,,,
+20,149,HV Generation Site Specific no RP charge,148-149,0.0,-5.239,-0.404,-0.017,471.07,,,
+22,10,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,20,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,30,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,40,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,202,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,L21,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,L22,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,L23,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,L24,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,D01,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,A21,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,A22,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,A23,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,A24,Domestic Aggregated or CT with Residual,"10,20,30,40,202, L21,L22,L23,L24,D01, A21,A22,A23,A24","0, 1, 2",22.754,1.814,0.198,12.57,0.0,0.0,0.0
+22,430,Domestic Aggregated (Related MPAN),430.0,2,22.754,1.814,0.198,0.0,0.0,0.0,0.0
+22,N10,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,N20,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,N30,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,L50,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,L60,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,L70,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,L80,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,X10,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,X20,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,X30,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,A50,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,A60,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,A70,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,A80,Non-Domestic Aggregated or CT No Residual,"N10,N20,N30,L50,L60,L70,L80,X10,X20,X30,A50,A60,A70,A80","0, 3, 4, 5-8",24.204,1.93,0.211,17.41,0.0,0.0,0.0
+22,1,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,2,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,3,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,110,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,203,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,210,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,L41,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,L42,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,L43,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,L44,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,X11,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,X21,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,X31,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,A51,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,A61,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,A71,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,A81,Non-Domestic Aggregated or CT Band 1,"1,2,3,110,203,210,L41,L42,L43,L44,X11,X21,X31,A51,A61,A71,A81","0, 3, 4, 5-8",24.204,1.93,0.211,18.02,0.0,0.0,0.0
+22,N12,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,N22,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,N32,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,L52,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,L62,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,L72,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,L82,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,X12,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,X22,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,X32,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,A52,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,A62,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,A72,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,A82,Non-Domestic Aggregated or CT Band 2,"N12,N22,N32,L52,L62,L72,L82,X12,X22,X32,A52,A62,A72,A82","0, 3, 4, 5-8",24.204,1.93,0.211,19.92,0.0,0.0,0.0
+22,N13,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,N23,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,N33,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,L53,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,L63,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,L73,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,L83,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,X13,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,X23,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,X33,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,A53,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,A63,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,A73,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,A83,Non-Domestic Aggregated or CT Band 3,"N13,N23,N33,L53,L63,L73,L83,X13,X23,X33,A53,A63,A73,A83","0, 3, 4, 5-8",24.204,1.93,0.211,22.46,0.0,0.0,0.0
+22,N14,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,N24,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,N34,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,L54,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,L64,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,L74,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,L84,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,X14,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,X24,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,X34,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,A54,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,A64,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,A74,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,A84,Non-Domestic Aggregated or CT Band 4,"N14,N24,N34,L54,L64,L74,L84,X14,X24,X34,A54,A64,A74,A84","0, 3, 4, 5-8",24.204,1.93,0.211,29.69,0.0,0.0,0.0
+22,251,Non-Domestic Aggregated (related MPAN),251.0,4,24.204,1.93,0.211,0.0,0.0,0.0,0.0
+22,L00,LV Site Specific No Residual,"L00, LST",0.0,14.833,1.065,0.114,17.31,12.18,12.18,0.216
+22,LST,LV Site Specific No Residual,"L00, LST",0.0,14.833,1.065,0.114,17.31,12.18,12.18,0.216
+22,570,LV Site Specific Band 1,570.0,0.0,14.833,1.065,0.114,41.51,12.18,12.18,0.216
+22,L02,LV Site Specific Band 2,L02,0.0,14.833,1.065,0.114,60.79,12.18,12.18,0.216
+22,L03,LV Site Specific Band 3,L03,0.0,14.833,1.065,0.114,86.84,12.18,12.18,0.216
+22,L04,LV Site Specific Band 4,L04,0.0,14.833,1.065,0.114,171.29,12.18,12.18,0.216
+22,S00,LV Sub Site Specific No Residual,"S00, SST",0.0,9.374,0.496,0.049,13.51,10.47,10.47,0.118
+22,SST,LV Sub Site Specific No Residual,"S00, SST",0.0,9.374,0.496,0.049,13.51,10.47,10.47,0.118
+22,540,LV Sub Site Specific Band 1,540.0,0.0,9.374,0.496,0.049,37.71,10.47,10.47,0.118
+22,S02,LV Sub Site Specific Band 2,S02,0.0,9.374,0.496,0.049,56.99,10.47,10.47,0.118
+22,S03,LV Sub Site Specific Band 3,S03,0.0,9.374,0.496,0.049,83.04,10.47,10.47,0.118
+22,S04,LV Sub Site Specific Band 4,S04,0.0,9.374,0.496,0.049,167.5,10.47,10.47,0.118
+22,H00,HV Site Specific No Residual,"H00, HST",0.0,7.242,0.302,0.028,124.75,10.06,10.06,0.082
+22,HST,HV Site Specific No Residual,"H00, HST",0.0,7.242,0.302,0.028,124.75,10.06,10.06,0.082
+22,510,HV Site Specific Band 1,510.0,0.0,7.242,0.302,0.028,298.61,10.06,10.06,0.082
+22,H02,HV Site Specific Band 2,H02,0.0,7.242,0.302,0.028,525.1,10.06,10.06,0.082
+22,H03,HV Site Specific Band 3,H03,0.0,7.242,0.302,0.028,1016.12,10.06,10.06,0.082
+22,H04,HV Site Specific Band 4,H04,0.0,7.242,0.302,0.028,1908.16,10.06,10.06,0.082
+22,977,Unmetered Supplies,"977, 980, 978, 979, 970","0, 1 or 8",68.251,3.538,1.535,0.0,0.0,0.0,0.0
+22,980,Unmetered Supplies,"977, 980, 978, 979, 970","0, 1 or 8",68.251,3.538,1.535,0.0,0.0,0.0,0.0
+22,978,Unmetered Supplies,"977, 980, 978, 979, 970","0, 1 or 8",68.251,3.538,1.535,0.0,0.0,0.0,0.0
+22,979,Unmetered Supplies,"977, 980, 978, 979, 970","0, 1 or 8",68.251,3.538,1.535,0.0,0.0,0.0,0.0
+22,970,Unmetered Supplies,"977, 980, 978, 979, 970","0, 1 or 8",68.251,3.538,1.535,0.0,0.0,0.0,0.0
+22,581,LV Generation Aggregated,581.0,0.0,-14.503,-1.156,-0.126,0.0,0.0,0.0,0.0
+22,551,LV Sub Generation Aggregated,551.0,0.0,-12.444,-0.931,-0.101,0.0,0.0,0.0,0.0
+22,581,LV Generation Site Specific,"581, 527",0.0,-14.503,-1.156,-0.126,0.0,0.0,0.0,0.264
+22,527,LV Generation Site Specific,"581, 527",0.0,-14.503,-1.156,-0.126,0.0,0.0,0.0,0.264
+22,91,LV Generation Site Specific no RP charge,"91, 92",0.0,-14.503,-1.156,-0.126,0.0,0.0,0.0,0.0
+22,92,LV Generation Site Specific no RP charge,"91, 92",0.0,-14.503,-1.156,-0.126,0.0,0.0,0.0,0.0
+22,551,LV Sub Generation Site Specific,"551, 526",0.0,-12.444,-0.931,-0.101,0.0,0.0,0.0,0.189
+22,526,LV Sub Generation Site Specific,"551, 526",0.0,-12.444,-0.931,-0.101,0.0,0.0,0.0,0.189
+22,93,LV Sub Generation Site Specific no RP charge,"93, 94",0.0,-12.444,-0.931,-0.101,0.0,0.0,0.0,0.0
+22,94,LV Sub Generation Site Specific no RP charge,"93, 94",0.0,-12.444,-0.931,-0.101,0.0,0.0,0.0,0.0
+22,521,HV Generation Site Specific,"521, 524",0.0,-7.786,-0.412,-0.041,78.08,0.0,0.0,0.159
+22,524,HV Generation Site Specific,"521, 524",0.0,-7.786,-0.412,-0.041,78.08,0.0,0.0,0.159
+22,95,HV Generation Site Specific no RP charge,"95, 96",0.0,-7.786,-0.412,-0.041,78.08,0.0,0.0,0.0
+22,96,HV Generation Site Specific no RP charge,"95, 96",0.0,-7.786,-0.412,-0.041,78.08,0.0,0.0,0.0
+23,1A,Domestic Aggregated or CT with Residual,"1A, 1AH, 100, 120, 279","0, 1, 2",6.786,1.819,0.212,18.03,0.0,0.0,0.0
+23,1AH,Domestic Aggregated or CT with Residual,"1A, 1AH, 100, 120, 279","0, 1, 2",6.786,1.819,0.212,18.03,0.0,0.0,0.0
+23,100,Domestic Aggregated or CT with Residual,"1A, 1AH, 100, 120, 279","0, 1, 2",6.786,1.819,0.212,18.03,0.0,0.0,0.0
+23,120,Domestic Aggregated or CT with Residual,"1A, 1AH, 100, 120, 279","0, 1, 2",6.786,1.819,0.212,18.03,0.0,0.0,0.0
+23,279,Domestic Aggregated or CT with Residual,"1A, 1AH, 100, 120, 279","0, 1, 2",6.786,1.819,0.212,18.03,0.0,0.0,0.0
+23,3A,Domestic Aggregated (Related MPAN),"3A, 111",2.0,6.786,1.819,0.212,0.0,0.0,0.0,0.0
+23,111,Domestic Aggregated (Related MPAN),"3A, 111",2.0,6.786,1.819,0.212,0.0,0.0,0.0,0.0
+23,2Z,Non-Domestic Aggregated or CT No Residual,"2Z, 2ZH","0, 3, 4, 5-8",8.165,2.188,0.255,12.11,0.0,0.0,0.0
+23,2ZH,Non-Domestic Aggregated or CT No Residual,"2Z, 2ZH","0, 3, 4, 5-8",8.165,2.188,0.255,12.11,0.0,0.0,0.0
+23,2A,Non-Domestic Aggregated or CT Band 1,"2A, 2AH","0, 3, 4, 5-8",8.165,2.188,0.255,17.83,0.0,0.0,0.0
+23,2AH,Non-Domestic Aggregated or CT Band 1,"2A, 2AH","0, 3, 4, 5-8",8.165,2.188,0.255,17.83,0.0,0.0,0.0
+23,2B,Non-Domestic Aggregated or CT Band 2,"2B, 2BH","0, 3, 4, 5-8",8.165,2.188,0.255,26.38,0.0,0.0,0.0
+23,2BH,Non-Domestic Aggregated or CT Band 2,"2B, 2BH","0, 3, 4, 5-8",8.165,2.188,0.255,26.38,0.0,0.0,0.0
+23,2C,Non-Domestic Aggregated or CT Band 3,"2C, 2CH","0, 3, 4, 5-8",8.165,2.188,0.255,41.96,0.0,0.0,0.0
+23,2CH,Non-Domestic Aggregated or CT Band 3,"2C, 2CH","0, 3, 4, 5-8",8.165,2.188,0.255,41.96,0.0,0.0,0.0
+23,2D,Non-Domestic Aggregated or CT Band 4,"2D, 2DH","0, 3, 4, 5-8",8.165,2.188,0.255,95.09,0.0,0.0,0.0
+23,2DH,Non-Domestic Aggregated or CT Band 4,"2D, 2DH","0, 3, 4, 5-8",8.165,2.188,0.255,95.09,0.0,0.0,0.0
+23,4A,Non-Domestic Aggregated (related MPAN),4A,4.0,8.165,2.188,0.255,0.0,0.0,0.0,0.0
+23,5Z,LV Site Specific No Residual,5Z,0.0,5.829,1.528,0.172,16.1,3.82,3.82,0.118
+23,5A,LV Site Specific Band 1,5A,0.0,5.829,1.528,0.172,154.8,3.82,3.82,0.118
+23,5B,LV Site Specific Band 2,5B,0.0,5.829,1.528,0.172,293.65,3.82,3.82,0.118
+23,5C,LV Site Specific Band 3,5C,0.0,5.829,1.528,0.172,433.95,3.82,3.82,0.118
+23,5D,LV Site Specific Band 4,5D,0.0,5.829,1.528,0.172,886.25,3.82,3.82,0.118
+23,6Z,LV Sub Site Specific No Residual,6Z,0.0,3.714,0.923,0.094,16.1,3.07,3.07,0.068
+23,6A,LV Sub Site Specific Band 1,6A,0.0,3.714,0.923,0.094,154.8,3.07,3.07,0.068
+23,6B,LV Sub Site Specific Band 2,6B,0.0,3.714,0.923,0.094,293.65,3.07,3.07,0.068
+23,6C,LV Sub Site Specific Band 3,6C,0.0,3.714,0.923,0.094,433.95,3.07,3.07,0.068
+23,6D,LV Sub Site Specific Band 4,6D,0.0,3.714,0.923,0.094,886.25,3.07,3.07,0.068
+23,7Z,HV Site Specific No Residual,7Z,0.0,2.514,0.588,0.052,421.64,3.78,3.78,0.041
+23,7A,HV Site Specific Band 1,7A,0.0,2.514,0.588,0.052,1251.41,3.78,3.78,0.041
+23,7B,HV Site Specific Band 2,7B,0.0,2.514,0.588,0.052,2908.28,3.78,3.78,0.041
+23,7C,HV Site Specific Band 3,7C,0.0,2.514,0.588,0.052,5506.52,3.78,3.78,0.041
+23,7D,HV Site Specific Band 4,7D,0.0,2.514,0.588,0.052,12820.57,3.78,3.78,0.041
+23,8A,Unmetered Supplies,8A,"0, 1, 8",20.504,2.393,0.89,0.0,0.0,0.0,0.0
+23,20,LV Generation Aggregated,20,0.0,-4.895,-1.312,-0.153,0.0,0.0,0.0,0.0
+23,30,LV Sub Generation Aggregated,30,0.0,-4.046,-1.07,-0.122,0.0,0.0,0.0,0.0
+23,24,LV Generation Site Specific,"24, 22",0.0,-4.895,-1.312,-0.153,0.0,0.0,0.0,0.091
+23,22,LV Generation Site Specific,"24, 22",0.0,-4.895,-1.312,-0.153,0.0,0.0,0.0,0.091
+23,222,LV Generation Site Specific no RP charge,"222, 224",0.0,-4.895,-1.312,-0.153,0.0,0.0,0.0,0.0
+23,224,LV Generation Site Specific no RP charge,"222, 224",0.0,-4.895,-1.312,-0.153,0.0,0.0,0.0,0.0
+23,23,LV Sub Generation Site Specific,"23, 25",0.0,-4.046,-1.07,-0.122,0.0,0.0,0.0,0.083
+23,25,LV Sub Generation Site Specific,"23, 25",0.0,-4.046,-1.07,-0.122,0.0,0.0,0.0,0.083
+23,223,LV Sub Generation Site Specific no RP charge,"223, 225",0.0,-4.046,-1.07,-0.122,0.0,0.0,0.0,0.0
+23,225,LV Sub Generation Site Specific no RP charge,"223, 225",0.0,-4.046,-1.07,-0.122,0.0,0.0,0.0,0.0
+23,26,HV Generation Site Specific,"26, 28",0.0,-2.826,-0.702,-0.071,93.7,0.0,0.0,0.073
+23,28,HV Generation Site Specific,"26, 28",0.0,-2.826,-0.702,-0.071,93.7,0.0,0.0,0.073
+23,226,HV Generation Site Specific no RP charge,"226, 228",0.0,-2.826,-0.702,-0.071,93.7,0.0,0.0,0.0
+23,228,HV Generation Site Specific no RP charge,"226, 228",0.0,-2.826,-0.702,-0.071,93.7,0.0,0.0,0.0

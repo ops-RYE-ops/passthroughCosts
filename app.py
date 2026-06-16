@@ -1,0 +1,244 @@
+"""
+app.py  —  PPA Non-Commodity Modeller (Streamlit front-end)
+================================================================
+A browser UI over the SAME Python engine (ppa_modeller.py). All numbers
+are computed by the engine functions — Streamlit only handles upload,
+display and download. The calculations are identical to running the CLI.
+
+Run locally:
+    pip install -r requirements.txt
+    streamlit run app.py
+================================================================
+"""
+
+import io
+import pandas as pd
+import numpy as np
+import streamlit as st
+
+import dno_rates as R
+from ppa_modeller import (
+    load_duos_tariffs, process_site_df, build_tariff_structures,
+    suitability_hint, _norm_llfc, _to_float,
+)
+
+# ----------------------------------------------------------------------
+# Page + RYE dark theme
+# ----------------------------------------------------------------------
+st.set_page_config(page_title="RYE · PPA Non-Commodity Modeller",
+                   page_icon="⚡", layout="wide")
+
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap');
+:root { --green:#0cce6b; --amber:#f5a623; --red:#ee0000; }
+.stApp { background:#000; color:#ededed;
+    font-family:'Geist',ui-sans-serif,system-ui,sans-serif; }
+h1,h2,h3 { letter-spacing:-0.02em; font-weight:600; }
+[data-testid="stMetricValue"] { font-family:'Geist Mono',monospace;
+    font-variant-numeric:tabular-nums; letter-spacing:-0.035em; }
+.stDataFrame, .stDataEditor { font-family:'Geist Mono',monospace; }
+section[data-testid="stSidebar"] { background:#0a0a0a; border-right:1px solid #1f1f1f; }
+.block-container { padding-top:2rem; }
+.rye-label { font-family:'Geist Mono',monospace; font-size:10px; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.05em; color:#7a7a7a; }
+.rye-card { background:#0a0a0a; border:1px solid #1f1f1f; border-radius:8px;
+    padding:16px 18px; }
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown("# ⚡ PPA Non-Commodity Modeller")
+st.markdown("<span class='rye-label'>RYE · sleeved baseline PPA · DUoS + non-commodity cost engine</span>",
+            unsafe_allow_html=True)
+st.write("")
+
+# ----------------------------------------------------------------------
+# Load the verbatim DUoS tariff table (cached)
+# ----------------------------------------------------------------------
+@st.cache_data
+def _tariffs():
+    return load_duos_tariffs()
+
+tariffs = _tariffs()
+if not tariffs:
+    st.error("duos_tariffs.csv not found. Run `python extract_duos_tariffs.py "
+             "\"<statement>.xlsx\"` to build it, then reload.")
+    st.stop()
+
+# ----------------------------------------------------------------------
+# Sidebar: commodity & GB component overrides for this run
+# ----------------------------------------------------------------------
+with st.sidebar:
+    st.markdown("### Run assumptions")
+    st.caption("These override dno_rates.py for this session only.")
+    R.COMMODITY_BASE_PENCE = st.number_input(
+        "Commodity baseload (p/kWh)", value=float(R.COMMODITY_BASE_PENCE), step=0.25)
+    st.markdown("**GB volumetric levies (p/kWh)**")
+    for name in ["Renewables Ob. (RO)", "CfD Levy", "FiT & Others",
+                 "BSUoS", "Capacity Market", "AAHEDC"]:
+        comp = R.GB_COMPONENTS[name]
+        cur = 0.0 if comp["rate"] is None else float(comp["rate"])
+        comp["rate"] = st.number_input(name, value=cur, step=0.01, key=f"gb_{name}")
+    st.markdown("**TNUoS (fixed, p/MPAN/day)**")
+    tn = R.GB_COMPONENTS["TNUoS"]
+    tn["rate"] = st.number_input("TNUoS", value=0.0 if tn["rate"] is None else float(tn["rate"]),
+                                 step=1.0, key="gb_tnuos")
+    st.caption("Leave a value at 0 if you don't want it included yet.")
+
+# ----------------------------------------------------------------------
+# Step 1: site register (editable)
+# ----------------------------------------------------------------------
+st.markdown("### 1 · Site register")
+st.caption("Edit inline or upload a sites.csv. site_id must match the HH filename "
+           "(without .csv). DNO id = MPAN distributor id (e.g. London = 12).")
+
+up_sites = st.file_uploader("Upload sites.csv (optional)", type=["csv"], key="sites_up")
+if up_sites is not None:
+    sites_df = pd.read_csv(up_sites, dtype=str)
+else:
+    try:
+        sites_df = pd.read_csv("sites.csv", dtype=str)
+    except FileNotFoundError:
+        sites_df = pd.DataFrame(columns=["site_id", "site_name", "postcode",
+                                         "dno_id", "llfc", "agreed_capacity_kVA"])
+
+sites_df = st.data_editor(sites_df, num_rows="dynamic", use_container_width=True,
+                          key="sites_editor")
+
+# build meta lookup from the (possibly edited) register
+def _meta_lookup(df):
+    out = {}
+    for _, row in df.iterrows():
+        sid = str(row.get("site_id", "")).strip()
+        if not sid or sid.lower() == "nan":
+            continue
+        out[sid] = {
+            "site_name": str(row.get("site_name", "") or "").strip(),
+            "postcode": str(row.get("postcode", "") or "").strip().upper(),
+            "dno_id": str(row.get("dno_id", "") or "").strip().replace(".0", ""),
+            "llfc": _norm_llfc(row.get("llfc", "")),
+            "agreed_capacity_kVA": _to_float(row.get("agreed_capacity_kVA")),
+        }
+    return out
+
+sites = _meta_lookup(sites_df)
+
+# ----------------------------------------------------------------------
+# Step 2: upload HH data
+# ----------------------------------------------------------------------
+st.markdown("### 2 · Half-hourly data")
+st.caption("Upload one CSV per site (columns: timestamp, load). "
+           "Filename (without .csv) must match a site_id above.")
+hh_files = st.file_uploader("Upload HH CSV exports", type=["csv"],
+                            accept_multiple_files=True, key="hh_up")
+
+if not hh_files:
+    st.info("Upload at least one HH file to run the model.")
+    st.stop()
+
+# ----------------------------------------------------------------------
+# Run the engine (identical functions to the CLI)
+# ----------------------------------------------------------------------
+results, warnings_log, port_rows = [], [], []
+import contextlib
+for f in hh_files:
+    site_id = f.name.rsplit(".", 1)[0]
+    df_raw = pd.read_csv(f)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        res = process_site_df(site_id, df_raw, sites.get(site_id), tariffs)
+    for line in buf.getvalue().splitlines():
+        if "⚠️" in line:
+            warnings_log.append(line.strip())
+    if res is None:
+        continue
+    results.append(res)
+    t = build_tariff_structures(res)
+    port_rows.append({
+        "site_id": res["site_id"], "site_name": res["site_name"],
+        "dno": res["dno_id"], "llfc": res["llfc"], "tariff": res["tariff_name"],
+        "eac_kWh": round(res["eac_kWh"], 0),
+        "red_%": round(res["red_pct"], 1), "amber_%": round(res["amber_pct"], 1),
+        "green_%": round(res["green_pct"], 1),
+        "base_unit_p_kWh": round(res["base_unit_rate_p_kWh"], 2),
+        "fixed_Flat": round(t["fixed"]["Flat"], 2),
+        "two_Peak": round(t["two_rate"]["Peak"], 2),
+        "two_Off": round(t["two_rate"]["Off-peak"], 2),
+        "tri_Red": round(t["tri_rate"]["Red"], 2),
+        "tri_Amber": round(t["tri_rate"]["Amber"], 2),
+        "tri_Green": round(t["tri_rate"]["Green"], 2),
+        "suggested": suitability_hint(res),
+    })
+
+if warnings_log:
+    with st.expander(f"⚠️ {len(warnings_log)} data/rate warning(s) — review", expanded=False):
+        for w in warnings_log:
+            st.markdown(f"<span style='color:#f5a623;font-family:Geist Mono;font-size:12px'>{w}</span>",
+                        unsafe_allow_html=True)
+
+if not results:
+    st.warning("No sites processed. Check that HH filenames match site_ids in the register.")
+    st.stop()
+
+# ----------------------------------------------------------------------
+# Step 3: results
+# ----------------------------------------------------------------------
+st.markdown("### 3 · Results")
+
+tab_names = [f"{r['site_id']} · {r['site_name'] or r['dno_name']}" for r in results]
+tabs = st.tabs(tab_names + ["📊 Portfolio"])
+
+BAND_COLORS = {"Red": "#ee0000", "Amber": "#f5a623", "Green": "#0cce6b"}
+
+for tab, res in zip(tabs[:-1], results):
+    with tab:
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("EAC", f"{res['eac_kWh']:,.0f} kWh")
+        c2.metric("Base unit rate", f"{res['base_unit_rate_p_kWh']:.2f} p/kWh")
+        c3.metric("Blended DUoS", f"{res['duos_blended_p_kWh']:.2f} p/kWh")
+        c4.metric("Days analysed", f"{res['days_analysed']}")
+
+        st.markdown(f"<span class='rye-label'>DNO {res['dno_id']} · {res['dno_name']} · "
+                    f"LLFC {res['llfc']} · {res['tariff_name']}</span>",
+                    unsafe_allow_html=True)
+        st.write("")
+
+        left, right = st.columns([1, 1])
+        with left:
+            st.markdown("**Volume by band**")
+            band_df = pd.DataFrame({
+                "Band": ["Red", "Amber", "Green"],
+                "%": [res["red_pct"], res["amber_pct"], res["green_pct"]],
+            })
+            st.bar_chart(band_df.set_index("Band"), color="#0070f3", height=220)
+        with right:
+            st.markdown("**Suggested intra-PPA structure**")
+            st.markdown(f"<div class='rye-card'>{suitability_hint(res)}</div>",
+                        unsafe_allow_html=True)
+            t = build_tariff_structures(res)
+            comp = pd.DataFrame({
+                "Structure": ["Fixed (flat)", "Two-rate peak", "Two-rate off",
+                              "Tri Red", "Tri Amber", "Tri Green"],
+                "p/kWh": [t["fixed"]["Flat"], t["two_rate"]["Peak"], t["two_rate"]["Off-peak"],
+                          t["tri_rate"]["Red"], t["tri_rate"]["Amber"], t["tri_rate"]["Green"]],
+            })
+            st.dataframe(comp, use_container_width=True, hide_index=True)
+
+        # downloads for client-report handoff
+        st.markdown("**Export**")
+        summary = pd.DataFrame([{k: v for k, v in res.items() if not k.startswith("_")}])
+        d1, d2 = st.columns(2)
+        d1.download_button("⬇ Site summary CSV", summary.to_csv(index=False),
+                           f"{res['site_id']}_summary.csv", "text/csv",
+                           key=f"sum_{res['site_id']}")
+        d2.download_button("⬇ Half-hourly detail CSV", res["_detail"].to_csv(index=False),
+                           f"{res['site_id']}_detail.csv", "text/csv",
+                           key=f"det_{res['site_id']}")
+
+with tabs[-1]:
+    port = pd.DataFrame(port_rows)
+    st.dataframe(port, use_container_width=True, hide_index=True)
+    st.download_button("⬇ Portfolio comparison CSV", port.to_csv(index=False),
+                       "portfolio_comparison.csv", "text/csv", key="port_dl")
+    st.caption("Hand this CSV (or a site summary) to Claude/Gemini to draft a "
+               "client-facing report from verified figures.")

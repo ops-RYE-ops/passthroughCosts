@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Engine outputs (regenerated each run)
+output/
+
+# Local HH data — client meter data should NOT be committed
+hh_data/*.csv
+!hh_data/_README.txt
+
+# Statement workbooks are large & source-of-record; keep out of git by default.
+# Comment the next line if you DO want to version the statement.
+*.xlsx
+
+# OS noise
+.DS_Store

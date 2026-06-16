@@ -1,0 +1,375 @@
+"""
+ppa_modeller.py  —  PPA NON-COMMODITY COST ENGINE
+================================================================
+Repeatable modeller for sleeved baseline PPA non-commodity costs.
+Now LLFC-driven: each site's DUoS tariff is looked up by its (DNO, LLFC)
+from duos_tariffs.csv, so there is no "which tariff class" judgement in code.
+
+INPUTS
+  hh_data/<site_id>.csv   HH exports. Columns: timestamp, load (kWh/HH).
+  sites.csv               site register: site_id, dno_id, llfc,
+                          agreed_capacity_kVA  (see template).
+  duos_tariffs.csv        DUoS rates extracted from the LC14 statement
+                          (run extract_duos_tariffs.py to (re)build it).
+  dno_rates.py            band windows, GB components, commodity block.
+
+RUN
+  python ppa_modeller.py
+
+OUTPUTS  (output/)
+  <site>_detail.csv         per-HH band & DUoS cost
+  <site>_summary.csv        full component breakdown for the site
+  portfolio_comparison.csv  all sites x 4 tariff structures + suggestion
+
+COSTS MODELLED
+  DUoS  : red/amber/green unit (p/kWh) by band   [volumetric]
+        + fixed charge (p/MPAN/day)               [fixed]
+        + capacity charge (p/kVA/day) x agreed kVA [fixed]
+  GB    : RO/CfD/FiT/BSUoS/CM/AAHEDC (volumetric) + TNUoS (fixed)
+  Commodity baseload (p/kWh)
+Fixed charges are annualised and expressed as equiv p/kWh on the EAC so
+they compare like-for-like with volumetric components.
+
+NEVER invents a rate: any missing rate/LLFC -> warning + NaN.
+================================================================
+"""
+
+import os
+import glob
+import csv
+import datetime as dt
+import pandas as pd
+import numpy as np
+
+import dno_rates as R
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+HH_DIR = os.path.join(BASE_DIR, "hh_data")
+OUT_DIR = os.path.join(BASE_DIR, "output")
+
+
+# ----------------------------------------------------------------------
+# England & Wales + Scotland bank holidays (statements treat these as
+# weekdays). Extend this set each year as needed. 2026 listed; add 2027+.
+# ----------------------------------------------------------------------
+BANK_HOLIDAYS = set()  # e.g. {dt.date(2026,1,1), ...}. Empty = treat all
+# weekdays normally. Bank holidays are charged AS weekdays per the
+# statement wording, so leaving this empty is already correct for banding;
+# it exists only if you later want to flag/handle them differently.
+
+
+def _warn(msg):
+    print(f"  ⚠️  {msg}")
+
+
+def _norm_llfc(v):
+    """Normalise an LLFC to a clean string. '70.0'->'70', '070'->'070',
+    'N01'->'N01'. Only strips a trailing '.0' from pure numbers; never
+    mangles codes (the old rstrip('.0') bug turned '70' into '7')."""
+    s = str(v).strip()
+    if s.endswith(".0") and s[:-2].isdigit():
+        s = s[:-2]
+    return s
+
+
+# ----------------------------------------------------------------------
+# Load reference data
+# ----------------------------------------------------------------------
+def load_sites():
+    path = os.path.join(BASE_DIR, R.SITES_CSV)
+    sites = {}
+    if not os.path.exists(path):
+        _warn(f"{R.SITES_CSV} not found — no site metadata. Create it from the template.")
+        return sites
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f):
+            sid = str(row["site_id"]).strip()
+            sites[sid] = {
+                "site_name": row.get("site_name", "").strip(),
+                "postcode": str(row.get("postcode", "")).strip().upper(),
+                "dno_id": str(row.get("dno_id", "")).strip(),
+                "llfc": _norm_llfc(row.get("llfc", "")),
+                "agreed_capacity_kVA": _to_float(row.get("agreed_capacity_kVA")),
+            }
+    return sites
+
+
+def load_duos_tariffs():
+    """Return {(dno_id, llfc): {rates...}} from duos_tariffs.csv."""
+    path = os.path.join(BASE_DIR, R.DUOS_TARIFFS_CSV)
+    table = {}
+    if not os.path.exists(path):
+        _warn(f"{R.DUOS_TARIFFS_CSV} not found — run extract_duos_tariffs.py first.")
+        return table
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f):
+            key = (str(row["dno_id"]).strip(), _norm_llfc(row["llfc"]))
+            table[key] = {
+                "tariff_name": row.get("tariff_name", ""),
+                "Red": _to_float(row.get("red_p_kwh")),
+                "Amber": _to_float(row.get("amber_p_kwh")),
+                "Green": _to_float(row.get("green_p_kwh")),
+                "fixed_p_day": _to_float(row.get("fixed_p_mpan_day")),
+                "capacity_p_kva_day": _to_float(row.get("capacity_p_kva_day")),
+            }
+    return table
+
+
+def _to_float(v):
+    if v is None:
+        return np.nan
+    s = str(v).strip()
+    if s == "":
+        return np.nan
+    try:
+        return float(s)
+    except ValueError:
+        return np.nan
+
+
+# ----------------------------------------------------------------------
+# Banding
+# ----------------------------------------------------------------------
+def assign_bands(df, band_windows):
+    df["DUoS_Band"] = "Green"
+    is_weekday = df["weekday"] < 5
+    for day_type, base in (("weekday", is_weekday), ("weekend", ~is_weekday)):
+        windows = band_windows.get(day_type, {})
+        for band in ("Amber", "Red"):   # Amber first so Red overrides overlaps
+            for (start, end) in windows.get(band, []):
+                m = base & (df["time_of_day"] >= start) & (df["time_of_day"] < end)
+                df.loc[m, "DUoS_Band"] = band
+    return df
+
+
+# ----------------------------------------------------------------------
+# Core per-site processing
+# ----------------------------------------------------------------------
+def process_site(filepath, sites, tariffs):
+    """Disk wrapper: read an HH CSV by path, resolve site_id from filename,
+    then hand off to process_site_df. Used by the CLI (main())."""
+    site_id = os.path.splitext(os.path.basename(filepath))[0]
+    df_raw = pd.read_csv(filepath)
+    return process_site_df(site_id, df_raw, sites.get(site_id), tariffs)
+
+
+def process_site_df(site_id, df_raw, meta, tariffs):
+    """
+    Core per-site computation. Takes a raw HH DataFrame + this site's meta
+    dict (or None) + the tariffs lookup. No disk access, so it's callable
+    from the CLI, Streamlit, or tests with identical results.
+    """
+    print(f"\n▶ {site_id}" + (f"  ({meta['site_name']})" if meta and meta.get('site_name') else ""))
+
+    if meta is None:
+        _warn(f"[{site_id}] not in {R.SITES_CSV} — cannot resolve DNO/LLFC. Skipped.")
+        return None
+    dno_id, llfc = meta["dno_id"], meta["llfc"]
+    if dno_id not in R.BAND_WINDOWS:
+        _warn(f"[{site_id}] DNO '{dno_id}' has no band windows defined. Skipped.")
+        return None
+
+    tariff = tariffs.get((dno_id, llfc))
+    if tariff is None:
+        _warn(f"[{site_id}] no DUoS tariff for (DNO {dno_id}, LLFC {llfc}) in "
+              f"{R.DUOS_TARIFFS_CSV}. Check the LLFC. DUoS reported as NaN.")
+        tariff = {"tariff_name": "(not found)", "Red": np.nan, "Amber": np.nan,
+                  "Green": np.nan, "fixed_p_day": np.nan, "capacity_p_kva_day": np.nan}
+
+    df = df_raw.copy()
+    if "timestamp" not in df.columns or "load" not in df.columns:
+        _warn(f"[{site_id}] missing 'timestamp'/'load' columns. Skipped.")
+        return None
+    df["timestamp"] = pd.to_datetime(df["timestamp"])
+    df = df.rename(columns={"load": "load_kWh"})
+    df["time_of_day"] = df["timestamp"].dt.hour + df["timestamp"].dt.minute / 60.0
+    df["weekday"] = df["timestamp"].dt.weekday
+    df = assign_bands(df, R.BAND_WINDOWS[dno_id])
+
+    total_vol = df["load_kWh"].sum()
+    unique_days = df["timestamp"].dt.date.nunique()
+    eac = (total_vol / unique_days) * 365 if unique_days else 0.0
+    band_vol = df.groupby("DUoS_Band")["load_kWh"].sum().reindex(
+        ["Red", "Amber", "Green"]).fillna(0.0)
+
+    # DUoS volumetric (by band)
+    band_rate = {b: tariff[b] for b in ("Red", "Amber", "Green")}
+    duos_cost_p = {b: band_vol[b] * band_rate[b] for b in band_rate}
+    duos_vol_cost_p = np.nansum(list(duos_cost_p.values()))
+    duos_blended_p_kwh = duos_vol_cost_p / total_vol if total_vol else np.nan
+
+    # GB volumetric
+    gb_vol_rate = 0.0
+    for name, comp in R.GB_COMPONENTS.items():
+        if comp["basis"] != "volumetric":
+            continue
+        if comp["rate"] is None:
+            _warn(f"[{site_id}] GB rate '{name}' unset — excluded (NaN).")
+            continue
+        gb_vol_rate += comp["rate"]
+
+    # Fixed daily charges: DUoS fixed + DUoS capacity*kVA + GB fixed (TNUoS)
+    duos_fixed = tariff["fixed_p_day"]
+    cap_rate = tariff["capacity_p_kva_day"]
+    kva = meta["agreed_capacity_kVA"]
+    duos_capacity_p_day = (cap_rate * kva) if (not np.isnan(cap_rate) and not np.isnan(kva)) else np.nan
+    if np.isnan(cap_rate):
+        pass  # no capacity charge on this tariff
+    elif np.isnan(kva):
+        _warn(f"[{site_id}] tariff has a capacity charge ({cap_rate} p/kVA/day) "
+              f"but agreed_capacity_kVA is blank in sites.csv — capacity cost = NaN.")
+
+    fixed_p_day = np.nansum([duos_fixed, duos_capacity_p_day])
+    for name, comp in R.GB_COMPONENTS.items():
+        if comp["basis"] != "fixed":
+            continue
+        if comp["rate"] is None:
+            _warn(f"[{site_id}] GB fixed '{name}' unset — excluded (NaN).")
+            continue
+        fixed_p_day = np.nansum([fixed_p_day, comp["rate"]])
+
+    fixed_equiv_p_kwh = (fixed_p_day * 365 / eac) if eac else np.nan
+
+    total_vol_noncomm = np.nansum([duos_blended_p_kwh, gb_vol_rate])
+    total_noncomm = np.nansum([total_vol_noncomm, fixed_equiv_p_kwh])
+    base_unit_rate = np.nansum([total_noncomm, R.COMMODITY_BASE_PENCE])
+
+    df["DUoS_rate_p_kWh"] = df["DUoS_Band"].map(band_rate)
+    df["DUoS_cost_pence"] = df["load_kWh"] * df["DUoS_rate_p_kWh"]
+
+    return {
+        "site_id": site_id,
+        "site_name": meta["site_name"],
+        "dno_id": dno_id,
+        "dno_name": R.DNO_NAMES.get(dno_id, dno_id),
+        "llfc": llfc,
+        "tariff_name": tariff["tariff_name"],
+        "agreed_capacity_kVA": kva,
+        "total_volume_kWh": total_vol,
+        "days_analysed": unique_days,
+        "eac_kWh": eac,
+        "red_pct": band_vol["Red"] / total_vol * 100 if total_vol else 0,
+        "amber_pct": band_vol["Amber"] / total_vol * 100 if total_vol else 0,
+        "green_pct": band_vol["Green"] / total_vol * 100 if total_vol else 0,
+        "duos_blended_p_kWh": duos_blended_p_kwh,
+        "duos_fixed_p_day": duos_fixed,
+        "duos_capacity_p_day": duos_capacity_p_day,
+        "gb_volumetric_p_kWh": gb_vol_rate,
+        "fixed_p_day_total": fixed_p_day,
+        "fixed_equiv_p_kWh": fixed_equiv_p_kwh,
+        "total_volumetric_noncomm_p_kWh": total_vol_noncomm,
+        "total_noncomm_inc_fixed_p_kWh": total_noncomm,
+        "commodity_base_p_kWh": R.COMMODITY_BASE_PENCE,
+        "base_unit_rate_p_kWh": base_unit_rate,
+        "_band_vol": band_vol,
+        "_band_rate": band_rate,
+        "_total_vol": total_vol,
+        "_gb_vol_rate": gb_vol_rate,
+        "_fixed_equiv": fixed_equiv_p_kwh,
+        "_detail": df[["timestamp", "load_kWh", "DUoS_Band",
+                       "DUoS_rate_p_kWh", "DUoS_cost_pence"]],
+    }
+
+
+# ----------------------------------------------------------------------
+# Tariff-structure comparison (same total cost, different shape exposure)
+# ----------------------------------------------------------------------
+def build_tariff_structures(res):
+    band_vol = res["_band_vol"]
+    band_rate = res["_band_rate"]
+    total_vol = res["_total_vol"]
+    adder = np.nansum([res["_gb_vol_rate"], res["_fixed_equiv"]])
+
+    duos_cost = {b: band_vol[b] * band_rate[b] for b in band_rate}
+    total_duos = np.nansum(list(duos_cost.values()))
+    peak_vol = band_vol["Red"] + band_vol["Amber"]
+    offpeak_vol = band_vol["Green"]
+
+    passthrough = {b: np.nansum([band_rate[b], adder]) for b in band_rate}
+    tri_rate = dict(passthrough)
+    peak_duos = (duos_cost["Red"] + duos_cost["Amber"]) / peak_vol if peak_vol else np.nan
+    offpeak_duos = duos_cost["Green"] / offpeak_vol if offpeak_vol else np.nan
+    two_rate = {"Peak": np.nansum([peak_duos, adder]),
+                "Off-peak": np.nansum([offpeak_duos, adder])}
+    blended = total_duos / total_vol if total_vol else np.nan
+    fixed = {"Flat": np.nansum([blended, adder])}
+    return {"full_passthrough": passthrough, "tri_rate": tri_rate,
+            "two_rate": two_rate, "fixed": fixed}
+
+
+def suitability_hint(res):
+    red, green = res["red_pct"], res["green_pct"]
+    if np.isnan(red):
+        return "n/a (rates incomplete)"
+    if red < 3 and green > 70:
+        return "Fixed — flat / off-peak-heavy; low shape risk"
+    if red > 12:
+        return "Tri-rate / passthrough — peaky; rewards demand shifting"
+    if green > 55:
+        return "Two-rate — off-peak skew without extreme peaks"
+    return "Two-rate or fixed — balanced profile"
+
+
+# ----------------------------------------------------------------------
+# Main
+# ----------------------------------------------------------------------
+def main():
+    os.makedirs(HH_DIR, exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)
+
+    sites = load_sites()
+    tariffs = load_duos_tariffs()
+    files = sorted(glob.glob(os.path.join(HH_DIR, "*.csv")))
+    files = [f for f in files if not os.path.basename(f).startswith("_")]
+    if not files:
+        print(f"No HH CSVs in {HH_DIR}. Drop exports there and re-run.")
+        return
+
+    print("=" * 64)
+    print(f"PPA NON-COMMODITY MODELLER — {len(files)} site(s), "
+          f"{len(tariffs)} DUoS tariffs loaded")
+    print("=" * 64)
+
+    rows = []
+    for fp in files:
+        res = process_site(fp, sites, tariffs)
+        if res is None:
+            continue
+        res["_detail"].to_csv(os.path.join(OUT_DIR, f"{res['site_id']}_detail.csv"), index=False)
+        pd.DataFrame([{k: v for k, v in res.items() if not k.startswith("_")}]).to_csv(
+            os.path.join(OUT_DIR, f"{res['site_id']}_summary.csv"), index=False)
+
+        t = build_tariff_structures(res)
+        rows.append({
+            "site_id": res["site_id"], "site_name": res["site_name"],
+            "dno": res["dno_id"], "llfc": res["llfc"],
+            "tariff": res["tariff_name"],
+            "eac_kWh": round(res["eac_kWh"], 0),
+            "red_%": round(res["red_pct"], 1), "amber_%": round(res["amber_pct"], 1),
+            "green_%": round(res["green_pct"], 1),
+            "base_unit_p_kWh": round(res["base_unit_rate_p_kWh"], 2),
+            "fixed_Flat": round(t["fixed"]["Flat"], 2),
+            "two_Peak": round(t["two_rate"]["Peak"], 2),
+            "two_Off": round(t["two_rate"]["Off-peak"], 2),
+            "tri_Red": round(t["tri_rate"]["Red"], 2),
+            "tri_Amber": round(t["tri_rate"]["Amber"], 2),
+            "tri_Green": round(t["tri_rate"]["Green"], 2),
+            "suggested": suitability_hint(res),
+        })
+        print(f"  DNO {res['dno_id']} {res['dno_name']} | LLFC {res['llfc']} "
+              f"| {res['tariff_name']}")
+        print(f"  EAC {res['eac_kWh']:,.0f} kWh  R/A/G "
+              f"{res['red_pct']:.0f}/{res['amber_pct']:.0f}/{res['green_pct']:.0f}%  "
+              f"base {res['base_unit_rate_p_kWh']:.2f} p/kWh")
+        print(f"  → {rows[-1]['suggested']}")
+
+    if rows:
+        port = pd.DataFrame(rows)
+        port.to_csv(os.path.join(OUT_DIR, "portfolio_comparison.csv"), index=False)
+        print("\n" + "=" * 64 + "\nPORTFOLIO COMPARISON\n" + "=" * 64)
+        print(port.to_string(index=False))
+        print(f"\nOutputs -> {OUT_DIR}")
+
+
+if __name__ == "__main__":
+    main()
