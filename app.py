@@ -73,17 +73,33 @@ with st.sidebar:
     st.caption("These override dno_rates.py for this session only.")
     R.COMMODITY_BASE_PENCE = st.number_input(
         "Commodity baseload (p/kWh)", value=float(R.COMMODITY_BASE_PENCE), step=0.25)
-    st.markdown("**GB volumetric levies (p/kWh)**")
-    for name in ["Renewables Ob. (RO)", "CfD Levy", "FiT & Others",
-                 "BSUoS", "Capacity Market", "AAHEDC"]:
+
+    st.markdown("**Flat levies (p/kWh)**")
+    for name in ["Renewables Ob. (RO)", "CfD Levy", "FiT & Others", "AAHEDC"]:
         comp = R.GB_COMPONENTS[name]
         cur = 0.0 if comp["rate"] is None else float(comp["rate"])
-        comp["rate"] = st.number_input(name, value=cur, step=0.01, key=f"gb_{name}")
-    st.markdown("**TNUoS (fixed, p/MPAN/day)**")
-    tn = R.GB_COMPONENTS["TNUoS"]
-    tn["rate"] = st.number_input("TNUoS", value=0.0 if tn["rate"] is None else float(tn["rate"]),
-                                 step=1.0, key="gb_tnuos")
-    st.caption("Leave a value at 0 if you don't want it included yet.")
+        comp["rate"] = st.number_input(name, value=cur, step=0.01, key=f"gb_{name}",
+                                       format="%.4f")
+
+    st.markdown("**BSUoS — seasonal (p/kWh)**")
+    R.BSUOS_CONFIG["summer_p_kwh"] = st.number_input(
+        "BSUoS summer (Apr–Sep)", value=float(R.BSUOS_CONFIG["summer_p_kwh"]),
+        step=0.01, format="%.4f")
+    R.BSUOS_CONFIG["winter_p_kwh"] = st.number_input(
+        "BSUoS winter (Oct–Mar)", value=float(R.BSUOS_CONFIG["winter_p_kwh"]),
+        step=0.01, format="%.4f")
+
+    st.markdown("**Capacity Market**")
+    st.caption("Levy rate is supplier-quoted (£/MWh). CM = peak (wkday 16–19, "
+               "Nov–Feb) × WAF × levy.")
+    cm_levy = st.number_input("CM levy rate (£/MWh)", value=0.0, step=1.0)
+    R.CM_CONFIG["levy_rate_per_mwh"] = cm_levy if cm_levy > 0 else None
+    R.CM_CONFIG["waf"] = st.number_input("CM WAF", value=float(R.CM_CONFIG["waf"]),
+                                         step=0.01, format="%.3f")
+
+    st.markdown("**TNUoS**")
+    st.caption("Location-specific. Wired in once tnuos_tariffs.csv exists "
+               "(TNUOS_CONFIG.enabled in dno_rates.py). Currently excluded.")
 
 # ----------------------------------------------------------------------
 # Step 1: site register (editable)

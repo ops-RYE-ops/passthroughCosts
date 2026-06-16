@@ -101,17 +101,57 @@ DNO_NAMES = {
 
 # ----------------------------------------------------------------------
 # GB-WIDE NON-COMMODITY COMPONENTS (not DNO-specific)
-# Each tagged `volumetric` (p/kWh, flexes with shape) or `fixed` (p/day).
+# These are NOT all simple flat adders — several have real mechanics:
+#   - "flat_volumetric": one p/kWh on every unit (RO, CfD, FiT, AAHEDC)
+#   - "seasonal_volumetric": p/kWh that differs summer vs winter (BSUoS)
+#   - "capacity_market": peak-window calc (see CM_CONFIG below)
+#   - TNUoS is location-specific, handled separately (see TNUOS_CONFIG).
 # None = not yet entered; the engine warns and reports NaN rather than guess.
 # ----------------------------------------------------------------------
 GB_COMPONENTS = {
-    "Renewables Ob. (RO)": {"rate": 2.55, "unit": "p/kWh", "basis": "volumetric"},
-    "CfD Levy":            {"rate": 1.12, "unit": "p/kWh", "basis": "volumetric"},
-    "FiT & Others":        {"rate": 2.09, "unit": "p/kWh", "basis": "volumetric"},
-    "TNUoS":           {"rate": None, "unit": "p/day", "basis": "fixed"},       # TODO
-    "BSUoS":           {"rate": None, "unit": "p/kWh", "basis": "volumetric"},  # TODO
-    "Capacity Market": {"rate": None, "unit": "p/kWh", "basis": "volumetric"},  # TODO
-    "AAHEDC":          {"rate": None, "unit": "p/kWh", "basis": "volumetric"},  # TODO
+    # Government levies — flat volumetric p/kWh
+    "Renewables Ob. (RO)": {"rate": 2.55,   "basis": "flat_volumetric"},
+    "CfD Levy":            {"rate": 1.12,   "basis": "flat_volumetric"},
+    "FiT & Others":        {"rate": 2.09,   "basis": "flat_volumetric"},
+    # AAHEDC 2026/27 forecast tariff
+    "AAHEDC":              {"rate": 0.0442, "basis": "flat_volumetric"},
+}
+
+# BSUoS — seasonal volumetric (p/kWh). 2026/27 final-draft rates.
+# ESO charging-year season convention: Summer = Apr–Sep, Winter = Oct–Mar.
+# Applied at HH granularity by the month of each half-hour.
+BSUOS_CONFIG = {
+    "summer_p_kwh": 1.42,   # ≈ £14.21/MWh
+    "winter_p_kwh": 1.19,   # ≈ £11.93/MWh
+    "summer_months": {4, 5, 6, 7, 8, 9},
+    "winter_months": {10, 11, 12, 1, 2, 3},
+}
+
+# Capacity Market — NOT a flat rate.
+#   CM_charge (£) = peak_consumption_MWh × WAF × levy_rate_£_per_MWh
+# Peak window = weekdays 16:00–19:00, 1 Nov – end Feb (see CM_PEAK_WINDOW).
+# WAF (Gross Demand Weighting Factor) ~1.01–1.02. Levy rate is supplier-quoted
+# and set per modelling run (sidebar / override below).
+CM_CONFIG = {
+    "levy_rate_per_mwh": None,   # £/MWh — set per run (supplier quote). None = excluded.
+    "waf": 1.01,                 # weighting factor
+}
+CM_PEAK_WINDOW = {
+    "months": {11, 12, 1, 2},    # Nov, Dec, Jan, Feb
+    "start_hour": 16.0,
+    "end_hour": 19.0,            # [16:00, 19:00)
+    "weekdays_only": True,
+}
+
+# TNUoS — location-specific, NOT GB-wide. Two parts per the DNO statements:
+#   locational (£/kW on agreed capacity, by transmission zone) and
+#   residual (£/day or £/kW by TCR band). To be populated from a
+#   tnuos_tariffs.csv extracted from the DNO statement TNUoS tabs (same
+#   pattern as duos_tariffs.csv). Until that file exists, TNUoS is excluded
+#   with a warning. Sites carry tnuos_zone + tcr_band in sites.csv.
+TNUOS_CONFIG = {
+    "tariffs_csv": "tnuos_tariffs.csv",   # TODO: build like the DUoS extractor
+    "enabled": False,                     # flip to True once the file exists
 }
 
 # The core PPA wholesale block (p/kWh). Set per modelling run.
@@ -120,5 +160,5 @@ COMMODITY_BASE_PENCE = 7.50
 # Path to the extracted DUoS rate table (produced by extract_duos_tariffs.py)
 DUOS_TARIFFS_CSV = "duos_tariffs.csv"
 
-# Path to your site register (site_id, dno_id, llfc, agreed_capacity_kVA)
+# Path to your site register
 SITES_CSV = "sites.csv"

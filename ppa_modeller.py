@@ -90,6 +90,8 @@ def load_sites():
                 "dno_id": str(row.get("dno_id", "")).strip(),
                 "llfc": _norm_llfc(row.get("llfc", "")),
                 "agreed_capacity_kVA": _to_float(row.get("agreed_capacity_kVA")),
+                "tnuos_zone": str(row.get("tnuos_zone", "") or "").strip(),
+                "tcr_band": str(row.get("tcr_band", "") or "").strip(),
             }
     return sites
 
@@ -140,6 +142,57 @@ def assign_bands(df, band_windows):
                 m = base & (df["time_of_day"] >= start) & (df["time_of_day"] < end)
                 df.loc[m, "DUoS_Band"] = band
     return df
+
+
+# ----------------------------------------------------------------------
+# Capacity Market — peak-window charge
+#   CM (£) = peak_consumption_MWh × WAF × levy_rate_£/MWh
+#   peak window = weekdays 16:00–19:00, Nov–Feb (CM_PEAK_WINDOW)
+# Expressed back as an equiv p/kWh on TOTAL annual volume so it slots into
+# the unit-rate stack alongside the other volumetric components.
+# ----------------------------------------------------------------------
+def compute_capacity_market(df, total_vol, site_id):
+    cfg = R.CM_CONFIG
+    win = R.CM_PEAK_WINDOW
+    levy = cfg.get("levy_rate_per_mwh")
+    waf = cfg.get("waf", 1.0)
+
+    mask = (df["month"].isin(win["months"]) &
+            (df["time_of_day"] >= win["start_hour"]) &
+            (df["time_of_day"] < win["end_hour"]))
+    if win.get("weekdays_only", True):
+        mask &= df["weekday"] < 5
+    peak_kwh = df.loc[mask, "load_kWh"].sum()
+
+    # Did the HH data actually span any of the Nov–Feb peak window?
+    observed_peak_months = set(df.loc[df["month"].isin(win["months"]), "month"].unique())
+    if not observed_peak_months:
+        _warn(f"[{site_id}] CM: HH data does not cover the Nov–Feb peak window — "
+              f"peak consumption observed = 0. CM will understate. Use a full year.")
+
+    if levy is None:
+        _warn(f"[{site_id}] CM levy rate not set (supplier-quoted) — CM excluded.")
+        return {"peak_kwh": peak_kwh, "cm_charge_gbp": np.nan, "cm_equiv_p_kwh": np.nan}
+
+    peak_mwh = peak_kwh / 1000.0
+    cm_charge_gbp = peak_mwh * waf * levy           # £
+    # equiv p/kWh on total volume:  £ -> pence (×100) / kWh
+    cm_equiv_p_kwh = (cm_charge_gbp * 100.0) / total_vol if total_vol else np.nan
+    return {"peak_kwh": peak_kwh, "cm_charge_gbp": cm_charge_gbp,
+            "cm_equiv_p_kwh": cm_equiv_p_kwh}
+
+
+# ----------------------------------------------------------------------
+# TNUoS — location-specific (placeholder until tnuos_tariffs.csv exists).
+# Structured as locational (£/kW on agreed capacity, by zone) + residual
+# (£/day by TCR band). Returns equiv p/kWh on EAC, or NaN if unavailable.
+# ----------------------------------------------------------------------
+def compute_tnuos(meta, eac, site_id):
+    # Intentionally not implemented until the extracted TNUoS file is supplied.
+    # When wired: look up (tnuos_zone -> £/kW) and (tcr_band -> £/day),
+    # cost = locational_£/kW × agreed_kW + residual_£/day × 365, then /eac.
+    _warn(f"[{site_id}] TNUoS enabled but compute_tnuos not yet populated — NaN.")
+    return np.nan
 
 
 # ----------------------------------------------------------------------
@@ -198,39 +251,53 @@ def process_site_df(site_id, df_raw, meta, tariffs):
     duos_vol_cost_p = np.nansum(list(duos_cost_p.values()))
     duos_blended_p_kwh = duos_vol_cost_p / total_vol if total_vol else np.nan
 
-    # GB volumetric
-    gb_vol_rate = 0.0
+    # --- GB flat volumetric levies (RO/CfD/FiT/AAHEDC) ---
+    gb_flat_rate = 0.0
     for name, comp in R.GB_COMPONENTS.items():
-        if comp["basis"] != "volumetric":
+        if comp["basis"] != "flat_volumetric":
             continue
         if comp["rate"] is None:
-            _warn(f"[{site_id}] GB rate '{name}' unset — excluded (NaN).")
+            _warn(f"[{site_id}] GB rate '{name}' unset — excluded.")
             continue
-        gb_vol_rate += comp["rate"]
+        gb_flat_rate += comp["rate"]
 
-    # Fixed daily charges: DUoS fixed + DUoS capacity*kVA + GB fixed (TNUoS)
+    # --- BSUoS: seasonal volumetric, applied per-HH by month, then blended ---
+    bs = R.BSUOS_CONFIG
+    df["month"] = df["timestamp"].dt.month
+    df["bsuos_rate"] = np.where(df["month"].isin(bs["winter_months"]),
+                                bs["winter_p_kwh"], bs["summer_p_kwh"])
+    bsuos_cost_p = (df["load_kWh"] * df["bsuos_rate"]).sum()
+    bsuos_blended_p_kwh = bsuos_cost_p / total_vol if total_vol else np.nan
+
+    # total flat-ish volumetric GB rate (levies + blended BSUoS)
+    gb_vol_rate = np.nansum([gb_flat_rate, bsuos_blended_p_kwh])
+
+    # --- Capacity Market: peak-window calc, expressed as equiv p/kWh ---
+    cm = compute_capacity_market(df, total_vol, site_id)
+    cm_equiv_p_kwh = cm["cm_equiv_p_kwh"]
+
+    # --- Fixed daily: DUoS fixed + DUoS capacity*kVA (+ TNUoS when enabled) ---
     duos_fixed = tariff["fixed_p_day"]
     cap_rate = tariff["capacity_p_kva_day"]
-    kva = meta["agreed_capacity_kVA"]
+    kva = meta.get("agreed_capacity_kVA", np.nan)
     duos_capacity_p_day = (cap_rate * kva) if (not np.isnan(cap_rate) and not np.isnan(kva)) else np.nan
-    if np.isnan(cap_rate):
-        pass  # no capacity charge on this tariff
-    elif np.isnan(kva):
+    if (not np.isnan(cap_rate)) and np.isnan(kva):
         _warn(f"[{site_id}] tariff has a capacity charge ({cap_rate} p/kVA/day) "
-              f"but agreed_capacity_kVA is blank in sites.csv — capacity cost = NaN.")
+              f"but agreed_capacity_kVA is blank — capacity cost = NaN.")
 
     fixed_p_day = np.nansum([duos_fixed, duos_capacity_p_day])
-    for name, comp in R.GB_COMPONENTS.items():
-        if comp["basis"] != "fixed":
-            continue
-        if comp["rate"] is None:
-            _warn(f"[{site_id}] GB fixed '{name}' unset — excluded (NaN).")
-            continue
-        fixed_p_day = np.nansum([fixed_p_day, comp["rate"]])
+    # TNUoS (location-specific) — only when the tnuos file is wired in.
+    tnuos_equiv_p_kwh = np.nan
+    if R.TNUOS_CONFIG.get("enabled"):
+        tnuos_equiv_p_kwh = compute_tnuos(meta, eac, site_id)
+    else:
+        _warn(f"[{site_id}] TNUoS not enabled (awaiting tnuos_tariffs.csv) — excluded.")
 
     fixed_equiv_p_kwh = (fixed_p_day * 365 / eac) if eac else np.nan
 
-    total_vol_noncomm = np.nansum([duos_blended_p_kwh, gb_vol_rate])
+    # --- totals ---
+    total_vol_noncomm = np.nansum([duos_blended_p_kwh, gb_vol_rate,
+                                   cm_equiv_p_kwh, tnuos_equiv_p_kwh])
     total_noncomm = np.nansum([total_vol_noncomm, fixed_equiv_p_kwh])
     base_unit_rate = np.nansum([total_noncomm, R.COMMODITY_BASE_PENCE])
 
@@ -254,7 +321,13 @@ def process_site_df(site_id, df_raw, meta, tariffs):
         "duos_blended_p_kWh": duos_blended_p_kwh,
         "duos_fixed_p_day": duos_fixed,
         "duos_capacity_p_day": duos_capacity_p_day,
+        "gb_levies_p_kWh": gb_flat_rate,
+        "bsuos_blended_p_kWh": bsuos_blended_p_kwh,
         "gb_volumetric_p_kWh": gb_vol_rate,
+        "cm_peak_kWh": cm["peak_kwh"],
+        "cm_charge_gbp": cm["cm_charge_gbp"],
+        "cm_equiv_p_kWh": cm_equiv_p_kwh,
+        "tnuos_equiv_p_kWh": tnuos_equiv_p_kwh,
         "fixed_p_day_total": fixed_p_day,
         "fixed_equiv_p_kWh": fixed_equiv_p_kwh,
         "total_volumetric_noncomm_p_kWh": total_vol_noncomm,
@@ -264,7 +337,7 @@ def process_site_df(site_id, df_raw, meta, tariffs):
         "_band_vol": band_vol,
         "_band_rate": band_rate,
         "_total_vol": total_vol,
-        "_gb_vol_rate": gb_vol_rate,
+        "_gb_vol_rate": np.nansum([gb_vol_rate, cm_equiv_p_kwh, tnuos_equiv_p_kwh]),
         "_fixed_equiv": fixed_equiv_p_kwh,
         "_detail": df[["timestamp", "load_kWh", "DUoS_Band",
                        "DUoS_rate_p_kWh", "DUoS_cost_pence"]],

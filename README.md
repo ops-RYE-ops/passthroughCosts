@@ -1,2 +1,128 @@
-# passthroughCosts
-Breaking down every line item of passthrough costings for clients.
+# PPA Non-Commodity Cost Modeller
+
+Understand non-commodity costs for sleeved, baseline PPA agreements — to pick the most
+cost-effective intra-PPA tariff (full passthrough / fixed / two-rate / tri-rate), project
+client costs, and see which clients suit which structure.
+
+Now driven by the **2026/27 LC14 Statement of Charges**: real DUoS rates and band windows,
+matched to each site by its **LLFC / DUoS Tariff ID** — so the "which tariff class" decision
+lives on the meter (in `sites.csv`), not hardcoded in the model.
+
+## Files
+
+| File | What it is | You edit? |
+|------|-----------|-----------|
+| `sites.csv` | **Your site register.** One row per site: `site_id, site_name, dno_id, llfc, agreed_capacity_kVA`. | **Yes** |
+| `dno_rates.py` | Band windows (authoritative, from the statement), GB-wide charges, commodity block. | Yes — for GB rates & commodity |
+| `duos_tariffs.csv` | Every DNO tariff row, extracted verbatim from the statement, keyed by DNO + LLFC. | No — regenerate via extractor |
+| `extract_duos_tariffs.py` | Rebuilds `duos_tariffs.csv` from a statement workbook. | Run when rates change |
+| `ppa_modeller.py` | The engine. | No |
+| `hh_data/` | Drop HH CSV exports here. | Add files |
+| `output/` | Generated each run. | No |
+
+## Run
+
+```bash
+python ppa_modeller.py
+```
+
+1. Add each site to `sites.csv` with its DNO id (MPAN distributor id, e.g. London = 12),
+   its LLFC, and agreed capacity in kVA.
+2. Drop the site's HH export in `hh_data/` named `<site_id>.csv` (columns `timestamp`, `load`).
+3. Run. Outputs land in `output/`:
+   - `<site>_detail.csv` — every half-hour with band & DUoS cost
+   - `<site>_summary.csv` — full component breakdown
+   - `portfolio_comparison.csv` — all sites × the four tariff structures + a suggested structure
+
+## How sites map to rates (the key design point)
+
+You raised the right concern: there's no one-size-fits-all tariff class. The model solves
+this without exploding in complexity by letting the **LLFC do the work**:
+
+- Each DNO sheet has ~30+ tariff rows. The extractor pulls them all into `duos_tariffs.csv`,
+  one row per `(DNO, LLFC)`, with red/amber/green units, fixed (p/MPAN/day), capacity
+  (p/kVA/day), exceeded-capacity and reactive charges — **taken verbatim** from the cells.
+- You declare each site's LLFC once in `sites.csv`. The engine looks up the exact tariff row.
+- No tariff-class judgement is baked into code. The LLFC *is* the decision, and it's a
+  property of the meter (on the supplier flows / HH header).
+
+If a site's `(DNO, LLFC)` isn't found, the engine **warns and reports DUoS as NaN** — it
+never guesses.
+
+## What's modelled
+
+**DUoS** — red/amber/green unit charges (p/kWh) by band; fixed charge (p/MPAN/day); capacity
+charge (p/kVA/day) × agreed kVA.
+
+**Flat levies** — RO, CfD, FiT, AAHEDC (2026/27 AAHEDC = 0.0442 p/kWh). Simple p/kWh on all units.
+
+**BSUoS** — *seasonal* volumetric, applied per-half-hour by month then blended:
+summer (Apr–Sep) and winter (Oct–Mar) rates set separately (2026/27 final-draft: 1.42 /
+1.19 p/kWh). Not a single flat number.
+
+**Capacity Market** — *not* a flat rate. Computed as
+`peak_consumption_MWh × WAF × levy_rate_£/MWh`, where peak = HH consumption on **weekdays
+16:00–19:00, 1 Nov – end Feb**. The engine sums that window directly from the HH data, so
+it's exact. The levy rate is supplier-quoted (set per run); WAF defaults to 1.01. Reported
+as both £ and equivalent p/kWh. **If the HH data doesn't span Nov–Feb, the engine warns that
+CM will understate** — use a full year of data for an accurate CM figure.
+
+**TNUoS** — location-specific (not GB-wide), so handled separately. Structured as locational
+(£/kW by transmission zone) + residual (£/day by TCR band), to be populated from a
+`tnuos_tariffs.csv` extracted from the DNO statements' TNUoS tabs (same pattern as DUoS).
+Currently excluded with a warning until that file is supplied and `TNUOS_CONFIG["enabled"]`
+is set. Sites carry `tnuos_zone` and `tcr_band` columns in `sites.csv` ready for it.
+
+**Commodity baseload** — the PPA wholesale block.
+
+Fixed charges are annualised and expressed as equivalent p/kWh on the EAC so they compare
+like-for-like with volumetric components. All rates can be overridden per-run from the
+Streamlit sidebar.
+
+## Band windows — authoritative, and they corrected the CSV
+
+Windows in `dno_rates.py` are transcribed from the statement and **supersede** the earlier
+`dno_rules.csv`. Notable corrections the statement revealed:
+
+- **London (12):** split Red — 11:00–14:00 *and* 16:00–19:00 (CSV had only 16–19).
+- **North Scotland (17):** single weekday Red 16:00–19:00 (CSV's midday peak was wrong),
+  plus weekend Amber 12:00–20:00.
+- **Southern (20):** weekend Amber 09:30–21:30 (CSV had none).
+- **North West (16):** weekend Amber 16:00–19:00 (CSV had 16:30–18:30).
+- All statements say "Monday to Friday **including Bank Holidays**" → bank holidays are
+  charged as weekdays.
+
+South Wales (21) is intentionally excluded — no customers there.
+
+## The four tariff structures
+
+All four recover the **same total non-commodity cost** on the analysed profile (verified to
+the penny). The spread of rates shows shape exposure: **tri-rate/passthrough** for peaky
+sites that can shift demand; **two-rate** for an off-peak skew; **fixed** for flat, low-risk
+profiles. `portfolio_comparison.csv` adds a `suggested` heuristic — tune the thresholds in
+`suitability_hint()` to your commercial appetite.
+
+## Updating rates next year
+
+Drop the new statement workbook in and run:
+
+```bash
+python extract_duos_tariffs.py "<new statement>.xlsx"
+```
+
+This regenerates `duos_tariffs.csv` and dumps each DNO's time-band text to
+`band_blocks_dump.txt` so you can eyeball and update the windows in `dno_rates.py` if a
+DNO changes its bands. Then update the GB component rates and commodity block for the new
+delivery year.
+
+## Known simplifications / next steps
+
+- **TNUoS:** awaiting a consolidated `tnuos_tariffs.csv` (built from the DNO statements'
+  TNUoS tabs, same way as DUoS). The structure and site columns are ready; flip
+  `TNUOS_CONFIG["enabled"]` and populate `compute_tnuos()` once the file exists.
+- **CM accuracy** depends on a full year of HH data (to observe the Nov–Feb peak window).
+  The engine warns when data is incomplete.
+- **Seasonal bands:** DUoS band windows are modelled year-round; if any DNO splits winter/
+  summer bands, the window structure supports adding a season key.
+- **Exceeded-capacity & reactive-power charges** are extracted into `duos_tariffs.csv` but
+  not yet costed (they need excess-kVA and kVArh data).
