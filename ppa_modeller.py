@@ -85,6 +85,7 @@ def load_sites():
         for row in csv.DictReader(f):
             sid = str(row["site_id"]).strip()
             sites[sid] = {
+                "organisation": str(row.get("organisation", "") or "").strip(),
                 "site_name": row.get("site_name", "").strip(),
                 "postcode": str(row.get("postcode", "")).strip().upper(),
                 "dno_id": str(row.get("dno_id", "")).strip(),
@@ -405,6 +406,7 @@ def process_site_df(site_id, df_raw, meta, tariffs):
 
     return {
         "site_id": site_id,
+        "organisation": meta.get("organisation", ""),
         "site_name": meta["site_name"],
         "dno_id": dno_id,
         "dno_name": R.DNO_NAMES.get(dno_id, dno_id),
@@ -517,6 +519,7 @@ def main():
 
         t = build_tariff_structures(res)
         rows.append({
+            "organisation": res.get("organisation", ""),
             "site_id": res["site_id"], "site_name": res["site_name"],
             "dno": res["dno_id"], "llfc": res["llfc"],
             "tariff": res["tariff_name"],

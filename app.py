@@ -131,6 +131,7 @@ def _meta_lookup(df):
         if not sid or sid.lower() == "nan":
             continue
         out[sid] = {
+            "organisation": str(row.get("organisation", "") or "").strip(),
             "site_name": str(row.get("site_name", "") or "").strip(),
             "postcode": str(row.get("postcode", "") or "").strip().upper(),
             "dno_id": str(row.get("dno_id", "") or "").strip().replace(".0", ""),
@@ -174,6 +175,7 @@ for f in hh_files:
     results.append(res)
     t = build_tariff_structures(res)
     port_rows.append({
+        "organisation": res.get("organisation", ""),
         "site_id": res["site_id"], "site_name": res["site_name"],
         "dno": res["dno_id"], "llfc": res["llfc"], "tariff": res["tariff_name"],
         "eac_kWh": round(res["eac_kWh"], 0),
@@ -204,7 +206,22 @@ if not results:
 # ----------------------------------------------------------------------
 st.markdown("### 3 · Results")
 
-tab_names = [f"{r['site_id']} · {r['site_name'] or r['dno_name']}" for r in results]
+# Organisation filter (only shown when >1 org present)
+orgs = sorted({(r.get("organisation") or "—") for r in results})
+if len(orgs) > 1:
+    chosen = st.multiselect("Filter by organisation", orgs, default=orgs)
+    results = [r for r in results if (r.get("organisation") or "—") in chosen]
+    port_rows = [p for p in port_rows if (p.get("organisation") or "—") in chosen]
+    if not results:
+        st.warning("No sites match the selected organisation(s).")
+        st.stop()
+
+def _tab_label(r):
+    org = r.get("organisation")
+    head = f"{org} · " if org else ""
+    return f"{head}{r['site_id']} · {r['site_name'] or r['dno_name']}"
+
+tab_names = [_tab_label(r) for r in results]
 tabs = st.tabs(tab_names + ["📊 Portfolio"])
 
 BAND_COLORS = {"Red": "#ee0000", "Amber": "#f5a623", "Green": "#0cce6b"}

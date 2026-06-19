@@ -12,7 +12,7 @@ lives on the meter (in `sites.csv`), not hardcoded in the model.
 
 | File | What it is | You edit? |
 |------|-----------|-----------|
-| `sites.csv` | **Your site register.** One row per site: `site_id, site_name, dno_id, llfc, agreed_capacity_kVA`. | **Yes** |
+| `sites.csv` | **Your site register.** One row per site: `site_id, organisation, site_name, postcode, dno_id, llfc, agreed_capacity_kVA, gsp_group`. | **Yes** |
 | `dno_rates.py` | Band windows (authoritative, from the statement), GB-wide charges, commodity block. | Yes — for GB rates & commodity |
 | `duos_tariffs.csv` | Every DNO tariff row, extracted verbatim from the statement, keyed by DNO + LLFC. | No — regenerate via extractor |
 | `extract_duos_tariffs.py` | Rebuilds `duos_tariffs.csv` from a statement workbook. | Run when rates change |
@@ -33,6 +33,14 @@ python ppa_modeller.py
    - `<site>_detail.csv` — every half-hour with band & DUoS cost
    - `<site>_summary.csv` — full component breakdown
    - `portfolio_comparison.csv` — all sites × the four tariff structures + a suggested structure
+
+## Organisations
+
+Each site carries an `organisation` so a multi-client register can't get muddled — the org
+is the leading column in the portfolio output and labels every per-site result. In the
+Streamlit app, when more than one organisation is present a filter appears to narrow the
+view to selected clients. (Sites are still keyed uniquely by `site_id`/MPAN, so org is for
+human readability and grouping, not matching.)
 
 ## How sites map to rates (the key design point)
 
