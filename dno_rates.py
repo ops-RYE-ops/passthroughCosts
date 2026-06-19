@@ -143,15 +143,31 @@ CM_PEAK_WINDOW = {
     "weekdays_only": True,
 }
 
-# TNUoS — location-specific, NOT GB-wide. Two parts per the DNO statements:
-#   locational (£/kW on agreed capacity, by transmission zone) and
-#   residual (£/day or £/kW by TCR band). To be populated from a
-#   tnuos_tariffs.csv extracted from the DNO statement TNUoS tabs (same
-#   pattern as duos_tariffs.csv). Until that file exists, TNUoS is excluded
-#   with a warning. Sites carry tnuos_zone + tcr_band in sites.csv.
+# TNUoS — location-specific, NOT GB-wide. Two parts:
+#   - LOCATIONAL: £/kW on agreed capacity (kW), by TRANSMISSION ZONE (1–14).
+#       Zones are NOT the same as DNO IDs. A site's zone is derived from its
+#       GSP group (supply with the site data). See GSP_TO_TNUOS_ZONE below.
+#   - RESIDUAL: £/site/annum by TCR band. The site's TCR band is derived
+#       automatically from its DUoS tariff name via tnuos_band_map.csv —
+#       no manual band entry needed. "Non-Final Demand" tariffs pay £0 residual.
+# Built by extract_tnuos.py from the LC14 TNUoS workbook.
 TNUOS_CONFIG = {
-    "tariffs_csv": "tnuos_tariffs.csv",   # TODO: build like the DUoS extractor
-    "enabled": False,                     # flip to True once the file exists
+    "locational_csv": "tnuos_locational.csv",
+    "residual_csv":   "tnuos_residual.csv",
+    "band_map_csv":   "tnuos_band_map.csv",
+    "enabled": True,
+}
+
+# GSP group -> TNUoS transmission zone (1–14).
+# IMPORTANT: this is the one mapping NOT in the LC14 file and it must be
+# correct — a wrong zone silently mis-prices the locational charge. It is
+# left EMPTY on purpose so the engine never guesses. Populate it from your
+# GSP-group reference (postcode/GSP lookup), confirm each row, then the
+# locational charge switches on per site. Sites whose GSP isn't mapped get a
+# warning and £0 locational (not a wrong number).
+# Keys are GSP group IDs (e.g. "_C"); values are zone integers 1–14.
+GSP_TO_TNUOS_ZONE = {
+    # "_C": 12,   # London  (example — confirm before relying on it)
 }
 
 # The core PPA wholesale block (p/kWh). Set per modelling run.

@@ -90,8 +90,7 @@ def load_sites():
                 "dno_id": str(row.get("dno_id", "")).strip(),
                 "llfc": _norm_llfc(row.get("llfc", "")),
                 "agreed_capacity_kVA": _to_float(row.get("agreed_capacity_kVA")),
-                "tnuos_zone": str(row.get("tnuos_zone", "") or "").strip(),
-                "tcr_band": str(row.get("tcr_band", "") or "").strip(),
+                "gsp_group": str(row.get("gsp_group", "") or "").strip(),
             }
     return sites
 
@@ -127,6 +126,41 @@ def _to_float(v):
         return float(s)
     except ValueError:
         return np.nan
+
+
+_TNUOS_CACHE = None
+
+
+def load_tnuos():
+    """Load and cache the three TNUoS tables. Returns a dict with:
+       locational: {zone:int -> £/kW}, residual: {TCR band -> £/annum},
+       band_map: {duos_tariff_name -> {'tcr_band','non_final'}}.
+    Returns None if TNUoS disabled or files missing."""
+    global _TNUOS_CACHE
+    if _TNUOS_CACHE is not None:
+        return _TNUOS_CACHE
+    cfg = R.TNUOS_CONFIG
+    if not cfg.get("enabled"):
+        return None
+    loc, res, bmap = {}, {}, {}
+    try:
+        with open(os.path.join(BASE_DIR, cfg["locational_csv"]), newline="") as f:
+            for row in csv.DictReader(f):
+                loc[int(float(row["zone"]))] = _to_float(row["hh_demand_gbp_per_kw"])
+        with open(os.path.join(BASE_DIR, cfg["residual_csv"]), newline="") as f:
+            for row in csv.DictReader(f):
+                res[str(row["tcr_band"]).strip().upper()] = _to_float(row["gbp_per_site_per_annum"])
+        with open(os.path.join(BASE_DIR, cfg["band_map_csv"]), newline="") as f:
+            for row in csv.DictReader(f):
+                bmap[str(row["duos_tariff_name"]).strip()] = {
+                    "tcr_band": str(row.get("tcr_band", "")).strip().upper(),
+                    "non_final": str(row.get("non_final_demand", "")).strip().lower() == "true",
+                }
+    except FileNotFoundError as e:
+        _warn(f"TNUoS file missing ({e.filename}) — TNUoS excluded. Run extract_tnuos.py.")
+        return None
+    _TNUOS_CACHE = {"locational": loc, "residual": res, "band_map": bmap}
+    return _TNUOS_CACHE
 
 
 # ----------------------------------------------------------------------
@@ -183,16 +217,66 @@ def compute_capacity_market(df, total_vol, site_id):
 
 
 # ----------------------------------------------------------------------
-# TNUoS — location-specific (placeholder until tnuos_tariffs.csv exists).
-# Structured as locational (£/kW on agreed capacity, by zone) + residual
-# (£/day by TCR band). Returns equiv p/kWh on EAC, or NaN if unavailable.
+# TNUoS — location-specific. Two parts, both returned as equiv p/kWh on EAC:
+#   RESIDUAL (£/site/annum): TCR band derived from the site's DUoS tariff
+#     name via band_map. "Non-Final Demand" tariffs pay £0 residual.
+#   LOCATIONAL (£/kW): zone derived from the site's GSP group via
+#     GSP_TO_TNUOS_ZONE; charged on agreed capacity (kW).
+# Each part is independent: a site can have residual but no mapped zone
+# (locational excluded with a warning) and vice-versa. Never guesses a zone.
 # ----------------------------------------------------------------------
-def compute_tnuos(meta, eac, site_id):
-    # Intentionally not implemented until the extracted TNUoS file is supplied.
-    # When wired: look up (tnuos_zone -> £/kW) and (tcr_band -> £/day),
-    # cost = locational_£/kW × agreed_kW + residual_£/day × 365, then /eac.
-    _warn(f"[{site_id}] TNUoS enabled but compute_tnuos not yet populated — NaN.")
-    return np.nan
+def compute_tnuos(meta, eac, site_id, tariff_name):
+    tn = load_tnuos()
+    if tn is None:
+        return {"residual_p_kwh": np.nan, "locational_p_kwh": np.nan,
+                "residual_gbp_annum": np.nan, "locational_gbp_annum": np.nan,
+                "tcr_band": "", "zone": None}
+
+    # --- residual ---
+    residual_gbp = np.nan
+    tcr_band = ""
+    bm = tn["band_map"].get(tariff_name)
+    if bm is None:
+        _warn(f"[{site_id}] TNUoS: DUoS tariff '{tariff_name}' not in band map — "
+              f"residual excluded.")
+    elif bm["non_final"]:
+        residual_gbp = 0.0   # Non-Final Demand Site: no residual TNUoS
+        tcr_band = "(non-final demand)"
+    else:
+        tcr_band = bm["tcr_band"]
+        residual_gbp = tn["residual"].get(tcr_band, np.nan)
+        if np.isnan(residual_gbp):
+            _warn(f"[{site_id}] TNUoS: TCR band '{tcr_band}' not in residual table.")
+
+    # --- locational ---
+    locational_gbp = np.nan
+    gsp = str(meta.get("gsp_group", "") or "").strip()
+    zone = R.GSP_TO_TNUOS_ZONE.get(gsp)
+    kw = meta.get("agreed_capacity_kVA", np.nan)  # treated as kW per config decision
+    if not gsp:
+        _warn(f"[{site_id}] TNUoS locational: no GSP group set — excluded "
+              f"(set gsp_group in sites.csv).")
+    elif zone is None:
+        _warn(f"[{site_id}] TNUoS locational: GSP '{gsp}' not in GSP_TO_TNUOS_ZONE "
+              f"map (dno_rates.py) — excluded, not guessed.")
+    elif np.isnan(kw):
+        _warn(f"[{site_id}] TNUoS locational: agreed capacity (kW) blank — excluded.")
+    else:
+        rate = tn["locational"].get(zone, np.nan)
+        locational_gbp = rate * kw if not np.isnan(rate) else np.nan
+
+    # convert £/annum -> equiv p/kWh on EAC
+    def _equiv(gbp):
+        return (gbp * 100.0 / eac) if (eac and not np.isnan(gbp)) else np.nan
+
+    return {
+        "residual_gbp_annum": residual_gbp,
+        "locational_gbp_annum": locational_gbp,
+        "residual_p_kwh": _equiv(residual_gbp),
+        "locational_p_kwh": _equiv(locational_gbp),
+        "tcr_band": tcr_band,
+        "zone": zone,
+    }
 
 
 # ----------------------------------------------------------------------
@@ -286,12 +370,16 @@ def process_site_df(site_id, df_raw, meta, tariffs):
               f"but agreed_capacity_kVA is blank — capacity cost = NaN.")
 
     fixed_p_day = np.nansum([duos_fixed, duos_capacity_p_day])
-    # TNUoS (location-specific) — only when the tnuos file is wired in.
+    # TNUoS (location-specific): residual (from DUoS tariff) + locational (from GSP zone)
     tnuos_equiv_p_kwh = np.nan
+    tn_res = {"residual_p_kwh": np.nan, "locational_p_kwh": np.nan,
+              "residual_gbp_annum": np.nan, "locational_gbp_annum": np.nan,
+              "tcr_band": "", "zone": None}
     if R.TNUOS_CONFIG.get("enabled"):
-        tnuos_equiv_p_kwh = compute_tnuos(meta, eac, site_id)
+        tn_res = compute_tnuos(meta, eac, site_id, tariff["tariff_name"])
+        tnuos_equiv_p_kwh = np.nansum([tn_res["residual_p_kwh"], tn_res["locational_p_kwh"]])
     else:
-        _warn(f"[{site_id}] TNUoS not enabled (awaiting tnuos_tariffs.csv) — excluded.")
+        _warn(f"[{site_id}] TNUoS not enabled — excluded.")
 
     fixed_equiv_p_kwh = (fixed_p_day * 365 / eac) if eac else np.nan
 
@@ -327,6 +415,10 @@ def process_site_df(site_id, df_raw, meta, tariffs):
         "cm_peak_kWh": cm["peak_kwh"],
         "cm_charge_gbp": cm["cm_charge_gbp"],
         "cm_equiv_p_kWh": cm_equiv_p_kwh,
+        "tnuos_residual_gbp_annum": tn_res["residual_gbp_annum"],
+        "tnuos_locational_gbp_annum": tn_res["locational_gbp_annum"],
+        "tnuos_tcr_band": tn_res["tcr_band"],
+        "tnuos_zone": tn_res["zone"],
         "tnuos_equiv_p_kWh": tnuos_equiv_p_kwh,
         "fixed_p_day_total": fixed_p_day,
         "fixed_equiv_p_kWh": fixed_equiv_p_kwh,

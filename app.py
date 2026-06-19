@@ -98,8 +98,10 @@ with st.sidebar:
                                          step=0.01, format="%.3f")
 
     st.markdown("**TNUoS**")
-    st.caption("Location-specific. Wired in once tnuos_tariffs.csv exists "
-               "(TNUOS_CONFIG.enabled in dno_rates.py). Currently excluded.")
+    st.caption("Residual auto-derived from each site's DUoS tariff (£/site/annum). "
+               "Locational (£/kW × agreed kW) needs the site's GSP group mapped to a "
+               "zone in GSP_TO_TNUOS_ZONE (dno_rates.py) — unmapped sites are excluded, "
+               "not guessed.")
 
 # ----------------------------------------------------------------------
 # Step 1: site register (editable)
@@ -134,6 +136,7 @@ def _meta_lookup(df):
             "dno_id": str(row.get("dno_id", "") or "").strip().replace(".0", ""),
             "llfc": _norm_llfc(row.get("llfc", "")),
             "agreed_capacity_kVA": _to_float(row.get("agreed_capacity_kVA")),
+            "gsp_group": str(row.get("gsp_group", "") or "").strip(),
         }
     return out
 

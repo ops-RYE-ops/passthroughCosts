@@ -1,2 +1,2 @@
-site_id,site_name,postcode,dno_id,llfc,agreed_capacity_kVA,tnuos_zone,tcr_band
-1200033395959,Blank Street (example),EC2A 4BX,12,70,150,,
+site_id,site_name,postcode,dno_id,llfc,agreed_capacity_kVA,gsp_group
+1200033395959,Blank Street (example),EC2A 4BX,12,70,150,_C

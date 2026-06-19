@@ -67,11 +67,20 @@ it's exact. The levy rate is supplier-quoted (set per run); WAF defaults to 1.01
 as both £ and equivalent p/kWh. **If the HH data doesn't span Nov–Feb, the engine warns that
 CM will understate** — use a full year of data for an accurate CM figure.
 
-**TNUoS** — location-specific (not GB-wide), so handled separately. Structured as locational
-(£/kW by transmission zone) + residual (£/day by TCR band), to be populated from a
-`tnuos_tariffs.csv` extracted from the DNO statements' TNUoS tabs (same pattern as DUoS).
-Currently excluded with a warning until that file is supplied and `TNUOS_CONFIG["enabled"]`
-is set. Sites carry `tnuos_zone` and `tcr_band` columns in `sites.csv` ready for it.
+**TNUoS** — location-specific (not GB-wide), two parts, both from the LC14 TNUoS workbook
+(extracted by `extract_tnuos.py` into three CSVs):
+
+- *Residual* (£/site/annum) — the site's TCR band is **auto-derived from its DUoS tariff
+  name** via the statement's mapping tab, so no manual band entry. "Non-Final Demand"
+  tariffs (e.g. "LV Site Specific No Residual") correctly pay **£0** residual.
+- *Locational* (£/kW × agreed kW) — keyed by **transmission zone (1–14)**. Zones are **not**
+  the same as DNO IDs, and nothing in the file maps a site to its zone. The site's zone is
+  resolved from its **GSP group** via `GSP_TO_TNUOS_ZONE` in `dno_rates.py`. That table ships
+  **empty on purpose** — populate and confirm it from your GSP reference; until a site's GSP
+  is mapped, the locational charge is **excluded with a warning, never guessed**. Supply the
+  GSP group per site (the `gsp_group` column in `sites.csv`).
+
+Agreed capacity is treated as **kW directly** (no kVA→kW conversion).
 
 **Commodity baseload** — the PPA wholesale block.
 
@@ -117,9 +126,9 @@ delivery year.
 
 ## Known simplifications / next steps
 
-- **TNUoS:** awaiting a consolidated `tnuos_tariffs.csv` (built from the DNO statements'
-  TNUoS tabs, same way as DUoS). The structure and site columns are ready; flip
-  `TNUOS_CONFIG["enabled"]` and populate `compute_tnuos()` once the file exists.
+- **TNUoS locational** is live but needs `GSP_TO_TNUOS_ZONE` populated (it ships empty so
+  nothing is guessed). Fill it from your GSP-group reference and confirm each row. Residual
+  is already fully automatic.
 - **CM accuracy** depends on a full year of HH data (to observe the Nov–Feb peak window).
   The engine warns when data is incomplete.
 - **Seasonal bands:** DUoS band windows are modelled year-round; if any DNO splits winter/
