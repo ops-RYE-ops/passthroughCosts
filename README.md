@@ -34,6 +34,22 @@ python ppa_modeller.py
    - `<site>_summary.csv` — full component breakdown
    - `portfolio_comparison.csv` — all sites × the four tariff structures + a suggested structure
 
+## HH data formats & auto-conversion
+
+The engine works in **long** format (one row per half-hour: `timestamp`, `load`). Supplier
+exports are often **wide** (one row per day, 48 period-ending columns, sometimes plus 48
+data-quality "Flag" columns). `hh_loader.py` is the single source of truth for detecting and
+converting formats:
+
+- **In the app:** just upload — the uploader accepts `.csv` and `.xlsx`, detects the format,
+  converts wide→long in memory, and shows an *Upload status* panel (detected format, days,
+  total kWh, plus warnings for fully-zero days and missing Nov–Feb CM coverage). A supplier
+  file containing multiple meters is split into one site per meter automatically.
+- **On the command line (batch):** `python convert_supplier_hh.py "<file>.xlsx" --out hh_data`
+  writes `<meter_id>.csv` ready for the script workflow. Same conversion logic as the app.
+- **Unknown layouts fail safely** — a clear error, never a silent mis-read. Add new supplier
+  formats in `hh_loader.py`.
+
 ## Organisations
 
 Each site carries an `organisation` so a multi-client register can't get muddled — the org

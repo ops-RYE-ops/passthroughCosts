@@ -147,9 +147,10 @@ sites = _meta_lookup(sites_df)
 # Step 2: upload HH data
 # ----------------------------------------------------------------------
 st.markdown("### 2 · Half-hourly data")
-st.caption("Upload one CSV per site (columns: timestamp, load). "
-           "Filename (without .csv) must match a site_id above.")
-hh_files = st.file_uploader("Upload HH CSV exports", type=["csv"],
+st.caption("Upload HH exports in any supported format — already-converted "
+           "(timestamp, load) **or** raw supplier 'wide' exports (.xlsx/.csv). "
+           "The app detects the format and converts automatically.")
+hh_files = st.file_uploader("Upload HH exports", type=["csv", "xlsx", "xls"],
                             accept_multiple_files=True, key="hh_up")
 
 if not hh_files:
@@ -157,13 +158,52 @@ if not hh_files:
     st.stop()
 
 # ----------------------------------------------------------------------
+# Detect format + convert each upload (via shared hh_loader), then run engine.
+# A status panel shows what was detected so conversion is transparent, not silent.
+# A single supplier file can contain multiple meters -> each becomes a site.
+# ----------------------------------------------------------------------
+import contextlib
+import hh_loader as H
+
+st.markdown("**Upload status**")
+site_inputs = []     # (site_id, long_df_for_site)
+for f in hh_files:
+    fname = f.name.rsplit(".", 1)[0]
+    try:
+        long_df, meta = H.load_hh(f)
+    except H.UnknownHHFormat as e:
+        st.error(f"**{f.name}** — unrecognised format, skipped. {e}")
+        continue
+
+    fmt = meta["source_format"]
+    meters = meta.get("meter_ids") or []
+    note = (f"✅ **{f.name}** — detected *{fmt}*, {meta['days']} days, "
+            f"{meta['total_kWh']:,.0f} kWh"
+            + (f", meter(s): {', '.join(meters)}" if meters else ""))
+    st.markdown(note)
+    if not meta["cm_covered"]:
+        st.markdown("&nbsp;&nbsp;⚠️ HH data doesn't span Nov–Feb — Capacity Market "
+                    "will understate (use a full year).")
+    if meta["zero_days"]:
+        st.markdown(f"&nbsp;&nbsp;⚠️ {len(meta['zero_days'])} fully-zero day(s) "
+                    f"(possible missing data): {', '.join(meta['zero_days'][:6])}"
+                    + (" …" if len(meta['zero_days']) > 6 else ""))
+
+    # Split by meter if the file carried a meter_id column; else use filename.
+    if "meter_id" in long_df.columns and meters:
+        for mid in meters:
+            sub = long_df[long_df["meter_id"] == mid][["timestamp", "load"]].copy()
+            site_inputs.append((mid, sub))
+    else:
+        site_inputs.append((fname, long_df[["timestamp", "load"]].copy()))
+
+st.divider()
+
+# ----------------------------------------------------------------------
 # Run the engine (identical functions to the CLI)
 # ----------------------------------------------------------------------
 results, warnings_log, port_rows = [], [], []
-import contextlib
-for f in hh_files:
-    site_id = f.name.rsplit(".", 1)[0]
-    df_raw = pd.read_csv(f)
+for site_id, df_raw in site_inputs:
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         res = process_site_df(site_id, df_raw, sites.get(site_id), tariffs)
