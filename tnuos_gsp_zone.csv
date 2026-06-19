@@ -1,0 +1,15 @@
+gsp_group,gsp_description,tnuos_zone,tnuos_zone_name,hh_demand_gbp_per_kw
+_A,Eastern,9,Eastern,0.063093
+_B,East Midlands,7,East Midlands,0.0
+_C,London,12,London,6.453239
+_D,Merseyside & North Wales,6,N Wales & Mersey,0.0
+_E,Midlands,8,Midlands,2.633945
+_F,Northern,3,Northern,0.0
+_G,North Western,4,North West,0.0
+_H,Southern,13,Southern,7.35415
+_J,South Eastern,11,South East,4.368073
+_K,South Wales,10,South Wales,5.969709
+_L,South Western,14,South Western,14.130209
+_M,Yorkshire,5,Yorkshire,0.0
+_N,South of Scotland,2,Southern Scotland,0.0
+_P,North of Scotland,1,Northern Scotland,0.0

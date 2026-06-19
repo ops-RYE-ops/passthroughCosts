@@ -159,7 +159,18 @@ def load_tnuos():
     except FileNotFoundError as e:
         _warn(f"TNUoS file missing ({e.filename}) — TNUoS excluded. Run extract_tnuos.py.")
         return None
-    _TNUOS_CACHE = {"locational": loc, "residual": res, "band_map": bmap}
+    # GSP group -> zone (optional; locational excluded if absent)
+    gsp_zone = {}
+    gz_path = os.path.join(BASE_DIR, cfg.get("gsp_zone_csv", ""))
+    if os.path.exists(gz_path):
+        with open(gz_path, newline="") as f:
+            for row in csv.DictReader(f):
+                gsp_zone[str(row["gsp_group"]).strip()] = int(float(row["tnuos_zone"]))
+    else:
+        _warn("tnuos_gsp_zone.csv not found — TNUoS locational excluded until built "
+              "(run extract_tnuos.py with the Elexon Zones-to-GSP file).")
+    _TNUOS_CACHE = {"locational": loc, "residual": res, "band_map": bmap,
+                    "gsp_zone": gsp_zone}
     return _TNUOS_CACHE
 
 
@@ -251,14 +262,14 @@ def compute_tnuos(meta, eac, site_id, tariff_name):
     # --- locational ---
     locational_gbp = np.nan
     gsp = str(meta.get("gsp_group", "") or "").strip()
-    zone = R.GSP_TO_TNUOS_ZONE.get(gsp)
+    zone = tn["gsp_zone"].get(gsp)
     kw = meta.get("agreed_capacity_kVA", np.nan)  # treated as kW per config decision
     if not gsp:
         _warn(f"[{site_id}] TNUoS locational: no GSP group set — excluded "
               f"(set gsp_group in sites.csv).")
     elif zone is None:
-        _warn(f"[{site_id}] TNUoS locational: GSP '{gsp}' not in GSP_TO_TNUOS_ZONE "
-              f"map (dno_rates.py) — excluded, not guessed.")
+        _warn(f"[{site_id}] TNUoS locational: GSP '{gsp}' not in tnuos_gsp_zone.csv "
+              f"— excluded, not guessed.")
     elif np.isnan(kw):
         _warn(f"[{site_id}] TNUoS locational: agreed capacity (kW) blank — excluded.")
     else:

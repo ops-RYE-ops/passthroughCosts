@@ -155,20 +155,15 @@ TNUOS_CONFIG = {
     "locational_csv": "tnuos_locational.csv",
     "residual_csv":   "tnuos_residual.csv",
     "band_map_csv":   "tnuos_band_map.csv",
+    "gsp_zone_csv":   "tnuos_gsp_zone.csv",   # GSP group -> TNUoS zone (built by extractor)
     "enabled": True,
 }
 
-# GSP group -> TNUoS transmission zone (1–14).
-# IMPORTANT: this is the one mapping NOT in the LC14 file and it must be
-# correct — a wrong zone silently mis-prices the locational charge. It is
-# left EMPTY on purpose so the engine never guesses. Populate it from your
-# GSP-group reference (postcode/GSP lookup), confirm each row, then the
-# locational charge switches on per site. Sites whose GSP isn't mapped get a
-# warning and £0 locational (not a wrong number).
-# Keys are GSP group IDs (e.g. "_C"); values are zone integers 1–14.
-GSP_TO_TNUOS_ZONE = {
-    # "_C": 12,   # London  (example — confirm before relying on it)
-}
+# GSP group -> TNUoS zone is read from gsp_zone_csv (built by extract_tnuos.py
+# by matching REGION NAME between the TNUoS charges file and Elexon's
+# Zones-to-GSP file — NOT by zone number, since the two sources number zones
+# differently). The engine loads it at runtime; if the file is missing, the
+# locational charge is excluded with a warning (never guessed).
 
 # The core PPA wholesale block (p/kWh). Set per modelling run.
 COMMODITY_BASE_PENCE = 7.50

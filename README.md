@@ -73,14 +73,21 @@ CM will understate** — use a full year of data for an accurate CM figure.
 - *Residual* (£/site/annum) — the site's TCR band is **auto-derived from its DUoS tariff
   name** via the statement's mapping tab, so no manual band entry. "Non-Final Demand"
   tariffs (e.g. "LV Site Specific No Residual") correctly pay **£0** residual.
-- *Locational* (£/kW × agreed kW) — keyed by **transmission zone (1–14)**. Zones are **not**
-  the same as DNO IDs, and nothing in the file maps a site to its zone. The site's zone is
-  resolved from its **GSP group** via `GSP_TO_TNUOS_ZONE` in `dno_rates.py`. That table ships
-  **empty on purpose** — populate and confirm it from your GSP reference; until a site's GSP
-  is mapped, the locational charge is **excluded with a warning, never guessed**. Supply the
-  GSP group per site (the `gsp_group` column in `sites.csv`).
+- *Locational* (£/kW × agreed kW) — keyed by **transmission zone (1–14)**. The site's zone is
+  resolved from its **GSP group** (the `gsp_group` column in `sites.csv`) via
+  `tnuos_gsp_zone.csv`. **Important:** the TNUoS charges file and Elexon's Zones-to-GSP file
+  use *different* zone numberings (Elexon Zone 3 = London; TNUoS charge Zone 12 = London), so
+  `extract_tnuos.py` builds the GSP→zone map by matching **region name**, not zone number.
+  All 14 groups matched cleanly. Sites whose GSP isn't in the map have locational **excluded
+  with a warning, never guessed**.
 
 Agreed capacity is treated as **kW directly** (no kVA→kW conversion).
+
+To (re)build all TNUoS tables including the GSP→zone map:
+
+```bash
+python extract_tnuos.py "2026_27 TNUoS charges (LC14).xlsx" "Zones to GSP Groups.csv"
+```
 
 **Commodity baseload** — the PPA wholesale block.
 
@@ -126,9 +133,8 @@ delivery year.
 
 ## Known simplifications / next steps
 
-- **TNUoS locational** is live but needs `GSP_TO_TNUOS_ZONE` populated (it ships empty so
-  nothing is guessed). Fill it from your GSP-group reference and confirm each row. Residual
-  is already fully automatic.
+- **TNUoS is fully live** — residual auto-derived from the DUoS tariff, locational from the
+  GSP→zone map. Both reconcile to source values.
 - **CM accuracy** depends on a full year of HH data (to observe the Nov–Feb peak window).
   The engine warns when data is incomplete.
 - **Seasonal bands:** DUoS band windows are modelled year-round; if any DNO splits winter/
