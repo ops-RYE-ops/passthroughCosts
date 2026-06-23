@@ -348,7 +348,10 @@ def process_site_df(site_id, df_raw, meta, tariffs):
     duos_blended_p_kwh = duos_vol_cost_p / total_vol if total_vol else np.nan
 
     # --- GB flat volumetric levies (RO/CfD/FiT/AAHEDC) ---
+    # Track AAHEDC separately so the cost-stack breakdown can show it as its
+    # own line without double-counting it inside the levies subtotal.
     gb_flat_rate = 0.0
+    aahedc_rate = 0.0
     for name, comp in R.GB_COMPONENTS.items():
         if comp["basis"] != "flat_volumetric":
             continue
@@ -356,6 +359,9 @@ def process_site_df(site_id, df_raw, meta, tariffs):
             _warn(f"[{site_id}] GB rate '{name}' unset — excluded.")
             continue
         gb_flat_rate += comp["rate"]
+        if name == "AAHEDC":
+            aahedc_rate = comp["rate"]
+    gb_levies_excl_aahedc = gb_flat_rate - aahedc_rate
 
     # --- BSUoS: seasonal volumetric, applied per-HH by month, then blended ---
     bs = R.BSUOS_CONFIG
@@ -401,6 +407,45 @@ def process_site_df(site_id, df_raw, meta, tariffs):
     total_noncomm = np.nansum([total_vol_noncomm, fixed_equiv_p_kwh])
     base_unit_rate = np.nansum([total_noncomm, R.COMMODITY_BASE_PENCE])
 
+    # ------------------------------------------------------------------
+    # COST STACK — every component as p/kWh and £/yr (on EAC), in the order
+    # they build up to the bottom-line unit rate. £/yr = p/kWh × EAC / 100.
+    # Each row carries a plain-English 'what' so the app can explain it.
+    # ------------------------------------------------------------------
+    def _yr(p_kwh):
+        return (p_kwh * eac / 100.0) if (eac and not np.isnan(p_kwh)) else np.nan
+
+    duos_fixed_equiv = (np.nansum([duos_fixed, duos_capacity_p_day]) * 365 / eac) if eac else np.nan
+    cm_estimated = R.CM_CONFIG.get("estimated", False)
+    cost_stack = [
+        ("DUoS unit (Red/Amber/Green)", duos_blended_p_kwh,
+         "Distribution use-of-system charge on each kWh, varying by time-of-day band. "
+         "Set by your DNO."),
+        ("DUoS fixed + capacity", duos_fixed_equiv,
+         "DNO standing charge (£/day) plus capacity charge on agreed kVA, spread over annual volume."),
+        ("Government levies (RO/CfD/FiT)", gb_levies_excl_aahedc,
+         "Renewables Obligation, Contracts-for-Difference and Feed-in-Tariff policy costs — flat p/kWh."),
+        ("AAHEDC", aahedc_rate,
+         "Assistance for Areas with High Electricity Distribution Costs — small flat p/kWh."),
+        ("BSUoS (balancing)", bsuos_blended_p_kwh,
+         "Balancing Services Use of System — cost of keeping the grid balanced; seasonal (summer/winter)."),
+        ("Capacity Market" + (" (estimated)" if cm_estimated else ""), cm_equiv_p_kwh,
+         "Funds firm capacity. Charged on peak-window use (weekday 16–19, Nov–Feb) × levy. "
+         "Levy is supplier-quoted, so this is an estimate."),
+        ("TNUoS residual", tn_res["residual_p_kwh"],
+         "Transmission network fixed charge by TCR band (derived from your DUoS tariff)."),
+        ("TNUoS locational", tn_res["locational_p_kwh"],
+         "Transmission network locational charge (£/kW by zone) on agreed capacity."),
+        ("Non-commodity subtotal", total_noncomm,
+         "Sum of all the above — everything except the wholesale energy block."),
+        ("Commodity baseload", R.COMMODITY_BASE_PENCE,
+         "The PPA wholesale energy price block."),
+        ("BASE UNIT RATE", base_unit_rate,
+         "Bottom line: estimated all-in unit rate before shape/imbalance fees."),
+    ]
+    cost_stack = [{"component": n, "p_per_kWh": p, "gbp_per_year": _yr(p), "what": w}
+                  for (n, p, w) in cost_stack]
+
     df["DUoS_rate_p_kWh"] = df["DUoS_Band"].map(band_rate)
     df["DUoS_cost_pence"] = df["load_kWh"] * df["DUoS_rate_p_kWh"]
 
@@ -439,6 +484,8 @@ def process_site_df(site_id, df_raw, meta, tariffs):
         "total_noncomm_inc_fixed_p_kWh": total_noncomm,
         "commodity_base_p_kWh": R.COMMODITY_BASE_PENCE,
         "base_unit_rate_p_kWh": base_unit_rate,
+        "cm_estimated": cm_estimated,
+        "cost_stack": cost_stack,
         "_band_vol": band_vol,
         "_band_rate": band_rate,
         "_total_vol": total_vol,
@@ -476,16 +523,27 @@ def build_tariff_structures(res):
 
 
 def suitability_hint(res):
+    """Recommend an intra-PPA NON-COMMODITY tariff structure for this site,
+    naming the structure and the reason from the site's load shape."""
     red, green = res["red_pct"], res["green_pct"]
+    peak = (res["red_pct"] + res["amber_pct"]) if not np.isnan(red) else np.nan
     if np.isnan(red):
-        return "n/a (rates incomplete)"
+        return "n/a — rates incomplete for this site"
     if red < 3 and green > 70:
-        return "Fixed — flat / off-peak-heavy; low shape risk"
+        return (f"Recommend FIXED (single flat non-comm rate) — flat, off-peak-heavy "
+                f"profile ({green:.0f}% Green, {red:.0f}% Red); little to gain from a "
+                f"time-banded split and lowest shape risk.")
     if red > 12:
-        return "Tri-rate / passthrough — peaky; rewards demand shifting"
+        return (f"Recommend TRI-RATE (Red/Amber/Green pass-through) — peaky profile "
+                f"({red:.0f}% Red); banding rewards shifting load out of expensive peak "
+                f"periods. Fixed would over-charge this site.")
     if green > 55:
-        return "Two-rate — off-peak skew without extreme peaks"
-    return "Two-rate or fixed — balanced profile"
+        return (f"Recommend TWO-RATE (peak vs off-peak non-comm) — strong off-peak skew "
+                f"({green:.0f}% Green) but no extreme peak ({red:.0f}% Red); a peak/off-peak "
+                f"split captures the saving without tri-rate complexity.")
+    return (f"Recommend TWO-RATE (peak vs off-peak non-comm) — balanced profile "
+            f"({red:.0f}% Red / {res['amber_pct']:.0f}% Amber / {green:.0f}% Green); "
+            f"a peak/off-peak split fits better than flat, with tri-rate adding little.")
 
 
 # ----------------------------------------------------------------------

@@ -128,11 +128,29 @@ def _meta_from_long(long_df):
 # ----------------------------------------------------------------------
 # Supplier wide -> long
 # ----------------------------------------------------------------------
+def _first_period_start(headers_for_value_cols):
+    """Infer whether the period columns are period-STARTING (00:00 first) or
+    period-ENDING (00:30 first). Returns 0 if the first header is 00:00
+    (period-start: header IS the start time) else 1 (period-end: shift back
+    one half-hour so the timestamp is the period start the engine bands on)."""
+    h0 = headers_for_value_cols[0]
+    if isinstance(h0, dt.time):
+        return 0 if (h0.hour == 0 and h0.minute == 0) else 1
+    if isinstance(h0, str):
+        s = h0.strip()
+        return 0 if s in ("00:00", "00:00:00") else 1
+    return 1   # timedelta / unknown -> assume period-ending
+
+
 def convert_supplier_wide(df):
     """df: raw supplier wide DataFrame. Returns (long_df, meta).
-    Identifies the Date column and Meter column by name, then takes the first
-    48 numeric/period value columns AFTER the date column (skipping any blank
-    separator), ignoring Flag columns."""
+
+    - Site key: prefer an explicit MPAN column; else a generic 'meter' column;
+      Account Number / Meter Serial Number are ignored as superfluous.
+    - Value columns: the first 48 time-like period columns after Date,
+      ignoring Flag columns.
+    - Period basis auto-detected: period-START (00:00…23:30) vs period-END
+      (00:30…24:00); timestamps are always emitted as period-START."""
     cols = list(df.columns)
     lower = [str(c).strip().lower() for c in cols]
 
@@ -140,9 +158,16 @@ def convert_supplier_wide(df):
                      if c in ("date", "settlement date", "day")), None)
     if date_idx is None:
         raise UnknownHHFormat("supplier_wide: no Date column found")
-    meter_idx = next((i for i, c in enumerate(lower) if "meter" in c), None)
 
-    # value columns: the period columns (time-like headers) — take first 48 in order
+    # Site identifier: MPAN is canonical. Fall back to a generic meter column,
+    # but NEVER use 'meter serial number' (MSN) or 'account number' as the key.
+    mpan_idx = next((i for i, c in enumerate(lower)
+                     if c == "mpan" or "mpan" in c.replace(" ", "")), None)
+    if mpan_idx is None:
+        mpan_idx = next((i for i, c in enumerate(lower)
+                         if "meter" in c and "serial" not in c), None)
+    id_idx = mpan_idx   # may be None -> falls back to 'unknown'
+
     value_idxs = []
     for i, c in enumerate(cols):
         if i <= date_idx:
@@ -156,16 +181,22 @@ def convert_supplier_wide(df):
         raise UnknownHHFormat(
             f"supplier_wide: found only {len(value_idxs)} period columns, expected {N_PERIODS}")
 
+    # offset = 0 for period-starting layouts, 1 for period-ending
+    offset = _first_period_start([cols[i] for i in value_idxs])
+
     records = []   # (meter_id, timestamp, load)
     for _, row in df.iterrows():
         day = _as_date(row.iloc[date_idx])
         if day is None:
             continue
-        meter = (str(row.iloc[meter_idx]).split(".")[0]
-                 if meter_idx is not None and pd.notna(row.iloc[meter_idx]) else "unknown")
+        if id_idx is not None and pd.notna(row.iloc[id_idx]):
+            mpan = str(row.iloc[id_idx]).split(".")[0]
+        else:
+            mpan = "unknown"
         start = dt.datetime(day.year, day.month, day.day)
         for k, ci in enumerate(value_idxs):
-            records.append((meter, start + k * HALF_HOUR, _num(row.iloc[ci])))
+            ts = start + (k - offset) * HALF_HOUR   # period-end -> shift back
+            records.append((mpan, ts, _num(row.iloc[ci])))
 
     if not records:
         raise UnknownHHFormat("supplier_wide: no data rows parsed")

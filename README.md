@@ -117,7 +117,23 @@ python extract_tnuos.py "2026_27 TNUoS charges (LC14).xlsx" "Zones to GSP Groups
 
 Fixed charges are annualised and expressed as equivalent p/kWh on the EAC so they compare
 like-for-like with volumetric components. All rates can be overridden per-run from the
-Streamlit sidebar.
+Streamlit sidebar. Each site result includes a **cost-stack breakdown** — every component
+in p/kWh and £/year, summing to the bottom-line unit rate, with plain-English notes.
+
+### How often each rate changes (update cadence)
+
+| Component | Cadence | Notes |
+|-----------|---------|-------|
+| DUoS (unit/fixed/capacity) | **Annual**, from 1 April | Re-run `extract_duos_tariffs.py` on the new LC14 statement each charging year. |
+| TNUoS (locational + residual) | **Annual**, from 1 April | Re-run `extract_tnuos.py`. |
+| RO / CfD / FiT / AAHEDC | **Annual** (per delivery year) | Fixed for the charging year once published; update in `dno_rates.py`. |
+| BSUoS | **Seasonal** (summer/winter) | Fixed forecast £/MWh since the Apr-2023 reform; two values per year. |
+| Capacity Market levy | **Per delivery year**, supplier-quoted | Default is an **estimate** (~£50/MWh, basis: 2026/27 T-4 £63/kW + T-1 £5/kW auctions). Override with the client's quote. |
+| Commodity baseload | **Per deal** | Your PPA wholesale block — set per run. |
+
+So the flat levies (RO/CfD/FiT/AAHEDC) stay fixed through the rest of 2026/27 until the
+next April refresh; BSUoS only switches between its summer and winter value; CM is the one
+to confirm against the supplier quote per client.
 
 ## Band windows — authoritative, and they corrected the CSV
 

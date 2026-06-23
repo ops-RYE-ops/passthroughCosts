@@ -89,10 +89,13 @@ with st.sidebar:
         "BSUoS winter (Oct–Mar)", value=float(R.BSUOS_CONFIG["winter_p_kwh"]),
         step=0.01, format="%.4f")
 
-    st.markdown("**Capacity Market**")
-    st.caption("Levy rate is supplier-quoted (£/MWh). CM = peak (wkday 16–19, "
-               "Nov–Feb) × WAF × levy.")
-    cm_levy = st.number_input("CM levy rate (£/MWh)", value=0.0, step=1.0)
+    st.markdown("**Capacity Market** (estimated)")
+    st.caption("CM = peak (wkday 16–19, Nov–Feb) × WAF × levy. Levy is "
+               "supplier-quoted; the default is an estimate — override with the "
+               "client's real quote when you have it.")
+    _cm_default = float(R.CM_CONFIG.get("levy_rate_per_mwh") or 0.0)
+    cm_levy = st.number_input("CM levy rate (£/MWh, estimated)",
+                              value=_cm_default, step=1.0)
     R.CM_CONFIG["levy_rate_per_mwh"] = cm_levy if cm_levy > 0 else None
     R.CM_CONFIG["waf"] = st.number_input("CM WAF", value=float(R.CM_CONFIG["waf"]),
                                          step=0.01, format="%.3f")
@@ -300,9 +303,30 @@ for tab, res in zip(tabs[:-1], results):
             })
             st.dataframe(comp, use_container_width=True, hide_index=True)
 
+        # ---- Full cost-stack breakdown (every line -> bottom line) ----
+        st.markdown("**Cost breakdown — how the unit rate is built**")
+        stack = res.get("cost_stack", [])
+        stack_df = pd.DataFrame([{
+            "Component": s["component"],
+            "p/kWh": (None if pd.isna(s["p_per_kWh"]) else round(s["p_per_kWh"], 4)),
+            "£/year": (None if pd.isna(s["gbp_per_year"]) else round(s["gbp_per_year"], 0)),
+        } for s in stack])
+        st.dataframe(stack_df, use_container_width=True, hide_index=True)
+        if res.get("cm_estimated"):
+            st.caption("⚠️ Capacity Market is an estimate (supplier-quoted levy). "
+                       "TNUoS rows show £0 / blank where the tariff is non-final demand "
+                       "or the GSP zone isn't mapped.")
+        with st.expander("What each line means"):
+            for s in stack:
+                st.markdown(
+                    f"<b>{s['component']}</b><br>"
+                    f"<span style='color:#a1a1a1;font-size:12px'>{s['what']}</span>",
+                    unsafe_allow_html=True)
+
         # downloads for client-report handoff
         st.markdown("**Export**")
-        summary = pd.DataFrame([{k: v for k, v in res.items() if not k.startswith("_")}])
+        summary = pd.DataFrame([{k: v for k, v in res.items()
+                                 if not k.startswith("_") and k != "cost_stack"}])
         d1, d2 = st.columns(2)
         d1.download_button("⬇ Site summary CSV", summary.to_csv(index=False),
                            f"{res['site_id']}_summary.csv", "text/csv",

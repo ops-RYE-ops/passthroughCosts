@@ -133,8 +133,15 @@ BSUOS_CONFIG = {
 # WAF (Gross Demand Weighting Factor) ~1.01–1.02. Levy rate is supplier-quoted
 # and set per modelling run (sidebar / override below).
 CM_CONFIG = {
-    "levy_rate_per_mwh": None,   # £/MWh — set per run (supplier quote). None = excluded.
-    "waf": 1.01,                 # weighting factor
+    # ESTIMATED default so CM always shows out-of-the-box. The exact rate is
+    # supplier-quoted and depends on EMRS's winter-peak demand forecast, so
+    # treat this as an estimate and override with the client's real quote.
+    # Basis: 2026/27 delivery year auctions (T-4 £63/kW/yr + T-1 £5/kW/yr);
+    # recovered against forecast peak demand, the effective pass-through to a
+    # consumer's peak-window MWh lands roughly £45–60/MWh. ~£50 used here.
+    "levy_rate_per_mwh": 50.0,   # £/MWh of peak-window consumption (ESTIMATE)
+    "estimated": True,           # flag so outputs can mark CM as estimated
+    "waf": 1.01,                 # Gross Demand Weighting Factor (~1.01–1.02)
 }
 CM_PEAK_WINDOW = {
     "months": {11, 12, 1, 2},    # Nov, Dec, Jan, Feb
