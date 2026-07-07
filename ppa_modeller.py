@@ -65,12 +65,17 @@ def _warn(msg):
 
 
 def _norm_llfc(v):
-    """Normalise an LLFC to a clean string. '70.0'->'70', '070'->'070',
-    'N01'->'N01'. Only strips a trailing '.0' from pure numbers; never
-    mangles codes (the old rstrip('.0') bug turned '70' into '7')."""
+    """Normalise an LLFC to a clean string for matching. Strips a trailing '.0'
+    from numeric cells ('70.0'->'70') AND leading zeros from purely-numeric
+    LLFCs ('072'->'72'), so a register LLFC still matches the rate table when
+    Excel dropped the leading zero as the statement was extracted (register
+    '072' vs table '72'). Alphanumeric codes ('N01', 'C2G') are left untouched
+    (never mangles codes — the old rstrip('.0') bug turned '70' into '7')."""
     s = str(v).strip()
     if s.endswith(".0") and s[:-2].isdigit():
         s = s[:-2]
+    if s.isdigit():
+        s = str(int(s))   # '072'->'72', '001'->'1'; both sides normalise equally
     return s
 
 
