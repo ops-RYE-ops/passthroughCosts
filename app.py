@@ -22,6 +22,40 @@ from ppa_modeller import (
     suitability_hint, _norm_llfc, _to_float,
 )
 
+
+# ----------------------------------------------------------------------
+# Register header normalisation
+# ----------------------------------------------------------------------
+def _canon_sites_columns(df):
+    """Normalise register headers so any reasonable export (Retool/ECOES
+    labels, snake_case, etc.) maps onto the engine's canonical keys.
+
+    The engine looks up exact keys (site_id, dno_id, agreed_capacity_kVA,
+    gsp_group, …). Exports often carry human-friendly labels ("Site ID",
+    "Dno ID", "Agreed capacity k va"). Without this, every row resolves to
+    an empty site_id and gets skipped -> "not in sites.csv".
+    """
+    alias = {
+        "site id": "site_id", "siteid": "site_id", "mpan": "site_id",
+        "organisation": "organisation", "org": "organisation",
+        "site name": "site_name",
+        "postcode": "postcode",
+        "dno id": "dno_id", "dno": "dno_id", "distributor id": "dno_id",
+        "llfc": "llfc",
+        "agreed capacity kva": "agreed_capacity_kVA",
+        "agreed capacity k va": "agreed_capacity_kVA",
+        "agreed capacity": "agreed_capacity_kVA",
+        "capacity kva": "agreed_capacity_kVA",
+        "gsp group": "gsp_group", "gsp": "gsp_group",
+    }
+
+    def norm(c):
+        key = " ".join(str(c).strip().lower().replace("_", " ").split())
+        return alias.get(key, key.replace(" ", "_"))
+
+    return df.rename(columns={c: norm(c) for c in df.columns})
+
+
 # ----------------------------------------------------------------------
 # Page + RYE dark theme
 # ----------------------------------------------------------------------
@@ -122,6 +156,11 @@ else:
     except FileNotFoundError:
         sites_df = pd.DataFrame(columns=["site_id", "site_name", "postcode",
                                          "dno_id", "llfc", "agreed_capacity_kVA"])
+
+# Normalise headers so Retool/ECOES-style labels ("Site ID", "Dno ID",
+# "Agreed capacity k va", …) map onto the engine's canonical keys before
+# anything downstream reads them.
+sites_df = _canon_sites_columns(sites_df)
 
 sites_df = st.data_editor(sites_df, num_rows="dynamic", use_container_width=True,
                           key="sites_editor")

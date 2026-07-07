@@ -1,0 +1,2246 @@
+idno_id,llfc,band,gsp
+27,100,Domestic Aggregated,A
+27,102,Domestic Aggregated,A
+27,105,Domestic Aggregated,A
+27,400,Domestic Aggregated,A
+27,101,Domestic Aggregated,A
+27,103,Domestic Aggregated,A
+27,AAB,Domestic Related,A
+27,ABB,Domestic Related,A
+27,ACB,Domestic Related,A
+27,APB,Domestic Related,A
+27,AQB,Domestic Related,A
+27,A1A,Non domestic aggregated (no residual charge),A
+27,A2A,Non domestic aggregated (no residual charge),A
+27,A3A,Non domestic aggregated (no residual charge),A
+27,A4A,Non domestic aggregated (no residual charge),A
+27,A8A,Non domestic aggregated (no residual charge),A
+27,A9A,Non domestic aggregated (no residual charge),A
+27,A1B,Non domestic aggregated Band 1,A
+27,A2B,Non domestic aggregated Band 1,A
+27,A3B,Non domestic aggregated Band 1,A
+27,A4B,Non domestic aggregated Band 1,A
+27,A8B,Non domestic aggregated Band 1,A
+27,A9B,Non domestic aggregated Band 1,A
+27,A1C,Non domestic aggregated Band 2,A
+27,A2C,Non domestic aggregated Band 2,A
+27,A3C,Non domestic aggregated Band 2,A
+27,A4C,Non domestic aggregated Band 2,A
+27,A8C,Non domestic aggregated Band 2,A
+27,A9C,Non domestic aggregated Band 2,A
+27,A1D,Non domestic aggregated Band 3,A
+27,A2D,Non domestic aggregated Band 3,A
+27,A3D,Non domestic aggregated Band 3,A
+27,A4D,Non domestic aggregated Band 3,A
+27,A8D,Non domestic aggregated Band 3,A
+27,A9D,Non domestic aggregated Band 3,A
+27,A1E,Non domestic aggregated Band 4,A
+27,A2E,Non domestic aggregated Band 4,A
+27,A3E,Non domestic aggregated Band 4,A
+27,A4E,Non domestic aggregated Band 4,A
+27,A8E,Non domestic aggregated Band 4,A
+27,A9E,Non domestic aggregated Band 4,A
+27,AAC,Non Domestic related MPAN,A
+27,ABC,Non Domestic related MPAN,A
+27,ACC,Non Domestic related MPAN,A
+27,ADC,Non Domestic related MPAN,A
+27,APC,Non Domestic related MPAN,A
+27,AQC,Non Domestic related MPAN,A
+27,A1F,LV site specific no residual charge,A
+27,A2F,LV site specific no residual charge,A
+27,A3F,LV site specific no residual charge,A
+27,A4F,LV site specific no residual charge,A
+27,A8F,LV site specific no residual charge,A
+27,A9F,LV site specific no residual charge,A
+27,A1G,LV site specific band 1,A
+27,A2G,LV site specific band 1,A
+27,A3G,LV site specific band 1,A
+27,A4G,LV site specific band 1,A
+27,A8G,LV site specific band 1,A
+27,A9G,LV site specific band 1,A
+27,A1H,LV site specific band 2,A
+27,A2H,LV site specific band 2,A
+27,A3H,LV site specific band 2,A
+27,A4H,LV site specific band 2,A
+27,A8H,LV site specific band 2,A
+27,A9H,LV site specific band 2,A
+27,A1J,LV site specific band 3,A
+27,A2J,LV site specific band 3,A
+27,A3J,LV site specific band 3,A
+27,A4J,LV site specific band 3,A
+27,A8J,LV site specific band 3,A
+27,A9J,LV site specific band 3,A
+27,A1K,LV site specific band 4,A
+27,A2K,LV site specific band 4,A
+27,A3K,LV site specific band 4,A
+27,A4K,LV site specific band 4,A
+27,A8K,LV site specific band 4,A
+27,A9K,LV site specific band 4,A
+27,A2L,LV sub site specific no residual charge,A
+27,A3L,LV sub site specific no residual charge,A
+27,A4L,LV sub site specific no residual charge,A
+27,A9L,LV sub site specific no residual charge,A
+27,A2M,LV sub site specific band 1,A
+27,A3M,LV sub site specific band 1,A
+27,A4M,LV sub site specific band 1,A
+27,A9M,LV sub site specific band 1,A
+27,A2N,LV sub site specific band 2,A
+27,A3N,LV sub site specific band 2,A
+27,A4N,LV sub site specific band 2,A
+27,A9N,LV sub site specific band 2,A
+27,A2P,LV sub site specific band 3,A
+27,A3P,LV sub site specific band 3,A
+27,A4P,LV sub site specific band 3,A
+27,A9P,LV sub site specific band 3,A
+27,A2Q,LV sub site specific band 4,A
+27,A3Q,LV sub site specific band 4,A
+27,A4Q,LV sub site specific band 4,A
+27,A9Q,LV sub site specific band 4,A
+27,A5R,HV site specific no residual charge,A
+27,A6R,HV site specific no residual charge,A
+27,A7R,HV site specific no residual charge,A
+27,A5S,HV site specific Band 1,A
+27,A6S,HV site specific Band 1,A
+27,A7S,HV site specific Band 1,A
+27,A5T,HV site specific Band 2,A
+27,A6T,HV site specific Band 2,A
+27,A7T,HV site specific Band 2,A
+27,A5U,HV site specific Band 3,A
+27,A6U,HV site specific Band 3,A
+27,A7U,HV site specific Band 3,A
+27,A5V,HV site specific Band 4,A
+27,A6V,HV site specific Band 4,A
+27,A7V,HV site specific Band 4,A
+27,405,Unmetered Supplies,A
+27,406,Unmetered Supplies,A
+27,407,Unmetered Supplies,A
+27,408,Unmetered Supplies,A
+27,APD,Unmetered Supplies,A
+27,AQD,Unmetered Supplies,A
+27,700,LV Generation Aggregated,A
+27,701,LV Generation Aggregated,A
+27,702,LV Generation Aggregated,A
+27,706,LV Generation Aggregated,A
+27,APE,LV Generation Aggregated,A
+27,AQE,LV Generation Aggregated,A
+27,ABF,LV Sub Generation aggregated,A
+27,ACF,LV Sub Generation aggregated,A
+27,ADF,LV Sub Generation aggregated,A
+27,APF,LV Sub Generation aggregated,A
+27,AQF,LV Sub Generation aggregated,A
+27,AAG,LV Generation site specific,A
+27,ABG,LV Generation site specific,A
+27,ACG,LV Generation site specific,A
+27,ADG,LV Generation site specific,A
+27,APG,LV Generation site specific,A
+27,AQG,LV Generation site specific,A
+27,AAH,LV Generation site specific no RP,A
+27,ABH,LV Generation site specific no RP,A
+27,ACH,LV Generation site specific no RP,A
+27,ADH,LV Generation site specific no RP,A
+27,APH,LV Generation site specific no RP,A
+27,AQH,LV Generation site specific no RP,A
+27,ABJ,LV Sub Generation site specific,A
+27,ACJ,LV Sub Generation site specific,A
+27,ADJ,LV Sub Generation site specific,A
+27,AQJ,LV Sub Generation site specific,A
+27,ABK,LV Sub Generation site specific no RP,A
+27,ACK,LV Sub Generation site specific no RP,A
+27,ADK,LV Sub Generation site specific no RP,A
+27,AQK,LV Sub Generation site specific no RP,A
+27,AHL,HV Generation site specific,A
+27,AJL,HV Generation site specific,A
+27,AKL,HV Generation site specific,A
+27,AHM,HV Generation site specific no RP charge,A
+27,AJM,HV Generation site specific no RP charge,A
+27,AKM,HV Generation site specific no RP charge,A
+27,110,Domestic Aggregated,B
+27,112,Domestic Aggregated,B
+27,115,Domestic Aggregated,B
+27,410,Domestic Aggregated,B
+27,111,Domestic Aggregated,B
+27,113,Domestic Aggregated,B
+27,116,Domestic Aggregated,B
+27,411,Domestic Aggregated,B
+27,BAB,Domestic Related,B
+27,BBB,Domestic Related,B
+27,BCB,Domestic Related,B
+27,BPB,Domestic Related,B
+27,BQB,Domestic Related,B
+27,B1A,Non domestic aggregated (no residual charge),B
+27,B2A,Non domestic aggregated (no residual charge),B
+27,B3A,Non domestic aggregated (no residual charge),B
+27,B4A,Non domestic aggregated (no residual charge),B
+27,B8A,Non domestic aggregated (no residual charge),B
+27,B9A,Non domestic aggregated (no residual charge),B
+27,B1B,Non domestic aggregated Band 1,B
+27,B2B,Non domestic aggregated Band 1,B
+27,B3B,Non domestic aggregated Band 1,B
+27,B4B,Non domestic aggregated Band 1,B
+27,B8B,Non domestic aggregated Band 1,B
+27,B9B,Non domestic aggregated Band 1,B
+27,B1C,Non domestic aggregated Band 2,B
+27,B2C,Non domestic aggregated Band 2,B
+27,B3C,Non domestic aggregated Band 2,B
+27,B4C,Non domestic aggregated Band 2,B
+27,B8C,Non domestic aggregated Band 2,B
+27,B9C,Non domestic aggregated Band 2,B
+27,B1D,Non domestic aggregated Band 3,B
+27,B2D,Non domestic aggregated Band 3,B
+27,B3D,Non domestic aggregated Band 3,B
+27,B4D,Non domestic aggregated Band 3,B
+27,B8D,Non domestic aggregated Band 3,B
+27,B9D,Non domestic aggregated Band 3,B
+27,B1E,Non domestic aggregated Band 4,B
+27,B2E,Non domestic aggregated Band 4,B
+27,B3E,Non domestic aggregated Band 4,B
+27,B4E,Non domestic aggregated Band 4,B
+27,B8E,Non domestic aggregated Band 4,B
+27,B9E,Non domestic aggregated Band 4,B
+27,BAC,Non Domestic related MPAN,B
+27,BBC,Non Domestic related MPAN,B
+27,BCC,Non Domestic related MPAN,B
+27,BDC,Non Domestic related MPAN,B
+27,BPC,Non Domestic related MPAN,B
+27,BQC,Non Domestic related MPAN,B
+27,B1F,LV site specific no residual charge,B
+27,B2F,LV site specific no residual charge,B
+27,B3F,LV site specific no residual charge,B
+27,B4F,LV site specific no residual charge,B
+27,B8F,LV site specific no residual charge,B
+27,B9F,LV site specific no residual charge,B
+27,B1G,LV site specific band 1,B
+27,B2G,LV site specific band 1,B
+27,B3G,LV site specific band 1,B
+27,B4G,LV site specific band 1,B
+27,B8G,LV site specific band 1,B
+27,B9G,LV site specific band 1,B
+27,B1H,LV site specific band 2,B
+27,B2H,LV site specific band 2,B
+27,B3H,LV site specific band 2,B
+27,B4H,LV site specific band 2,B
+27,B8H,LV site specific band 2,B
+27,B9H,LV site specific band 2,B
+27,B1J,LV site specific band 3,B
+27,B2J,LV site specific band 3,B
+27,B3J,LV site specific band 3,B
+27,B4J,LV site specific band 3,B
+27,B8J,LV site specific band 3,B
+27,B9J,LV site specific band 3,B
+27,B1K,LV site specific band 4,B
+27,B2K,LV site specific band 4,B
+27,B3K,LV site specific band 4,B
+27,B4K,LV site specific band 4,B
+27,B8K,LV site specific band 4,B
+27,B9K,LV site specific band 4,B
+27,B2L,LV sub site specific no residual charge,B
+27,B3L,LV sub site specific no residual charge,B
+27,B4L,LV sub site specific no residual charge,B
+27,B9L,LV sub site specific no residual charge,B
+27,B2M,LV sub site specific band 1,B
+27,B3M,LV sub site specific band 1,B
+27,B4M,LV sub site specific band 1,B
+27,B9M,LV sub site specific band 1,B
+27,B2N,LV sub site specific band 2,B
+27,B3N,LV sub site specific band 2,B
+27,B4N,LV sub site specific band 2,B
+27,B9N,LV sub site specific band 2,B
+27,B2P,LV sub site specific band 3,B
+27,B3P,LV sub site specific band 3,B
+27,B4P,LV sub site specific band 3,B
+27,B9P,LV sub site specific band 3,B
+27,B2Q,LV sub site specific band 4,B
+27,B3Q,LV sub site specific band 4,B
+27,B4Q,LV sub site specific band 4,B
+27,B9Q,LV sub site specific band 4,B
+27,B5R,HV site specific no residual charge,B
+27,B6R,HV site specific no residual charge,B
+27,B7R,HV site specific no residual charge,B
+27,B5S,HV site specific Band 1,B
+27,B6S,HV site specific Band 1,B
+27,B7S,HV site specific Band 1,B
+27,B5T,HV site specific Band 2,B
+27,B6T,HV site specific Band 2,B
+27,B7T,HV site specific Band 2,B
+27,B5U,HV site specific Band 3,B
+27,B6U,HV site specific Band 3,B
+27,B7U,HV site specific Band 3,B
+27,B5V,HV site specific Band 4,B
+27,B6V,HV site specific Band 4,B
+27,B7V,HV site specific Band 4,B
+27,415,Unmetered Supplies,B
+27,416,Unmetered Supplies,B
+27,417,Unmetered Supplies,B
+27,418,Unmetered Supplies,B
+27,BPD,Unmetered Supplies,B
+27,BQD,Unmetered Supplies,B
+27,710,LV Generation Aggregated,B
+27,711,LV Generation Aggregated,B
+27,712,LV Generation Aggregated,B
+27,716,LV Generation Aggregated,B
+27,BPE,LV Generation Aggregated,B
+27,BQE,LV Generation Aggregated,B
+27,BBF,LV Sub Generation aggregated,B
+27,BCF,LV Sub Generation aggregated,B
+27,BDF,LV Sub Generation aggregated,B
+27,BQF,LV Sub Generation aggregated,B
+27,BAG,LV Generation site specific,B
+27,BBG,LV Generation site specific,B
+27,BCG,LV Generation site specific,B
+27,BDG,LV Generation site specific,B
+27,BPG,LV Generation site specific,B
+27,BQG,LV Generation site specific,B
+27,BAH,LV Generation site specific no RP,B
+27,BBH,LV Generation site specific no RP,B
+27,BCH,LV Generation site specific no RP,B
+27,BDH,LV Generation site specific no RP,B
+27,BPH,LV Generation site specific no RP,B
+27,BQH,LV Generation site specific no RP,B
+27,BBJ,LV Sub Generation site specific,B
+27,BCJ,LV Sub Generation site specific,B
+27,BDJ,LV Sub Generation site specific,B
+27,BQJ,LV Sub Generation site specific,B
+27,BBK,LV Sub Generation site specific no RP,B
+27,BCK,LV Sub Generation site specific no RP,B
+27,BDK,LV Sub Generation site specific no RP,B
+27,BQK,LV Sub Generation site specific no RP,B
+27,BHL,HV Generation site specific,B
+27,BJL,HV Generation site specific,B
+27,BKL,HV Generation site specific,B
+27,BHM,HV Generation site specific no RP charge,B
+27,BJM,HV Generation site specific no RP charge,B
+27,BKM,HV Generation site specific no RP charge,B
+27,120,Domestic Aggregated,C
+27,122,Domestic Aggregated,C
+27,125,Domestic Aggregated,C
+27,420,Domestic Aggregated,C
+27,121,Domestic Aggregated,C
+27,123,Domestic Aggregated,C
+27,126,Domestic Aggregated,C
+27,421,Domestic Aggregated,C
+27,CAB,Domestic Related,C
+27,CBB,Domestic Related,C
+27,CCB,Domestic Related,C
+27,CPB,Domestic Related,C
+27,CQB,Domestic Related,C
+27,C1A,Non domestic aggregated (no residual charge),C
+27,C2A,Non domestic aggregated (no residual charge),C
+27,C3A,Non domestic aggregated (no residual charge),C
+27,C4A,Non domestic aggregated (no residual charge),C
+27,C8A,Non domestic aggregated (no residual charge),C
+27,C9A,Non domestic aggregated (no residual charge),C
+27,CYA,Non domestic aggregated (no residual charge),C
+27,C1B,Non domestic aggregated Band 1,C
+27,C2B,Non domestic aggregated Band 1,C
+27,C3B,Non domestic aggregated Band 1,C
+27,C4B,Non domestic aggregated Band 1,C
+27,C8B,Non domestic aggregated Band 1,C
+27,C9B,Non domestic aggregated Band 1,C
+27,CYB,Non domestic aggregated Band 1,C
+27,C1C,Non domestic aggregated Band 2,C
+27,C2C,Non domestic aggregated Band 2,C
+27,C3C,Non domestic aggregated Band 2,C
+27,C4C,Non domestic aggregated Band 2,C
+27,C8C,Non domestic aggregated Band 2,C
+27,C9C,Non domestic aggregated Band 2,C
+27,CYC,Non domestic aggregated Band 2,C
+27,C1D,Non domestic aggregated Band 3,C
+27,C2D,Non domestic aggregated Band 3,C
+27,C3D,Non domestic aggregated Band 3,C
+27,C4D,Non domestic aggregated Band 3,C
+27,C8D,Non domestic aggregated Band 3,C
+27,C9D,Non domestic aggregated Band 3,C
+27,CYD,Non domestic aggregated Band 3,C
+27,C1E,Non domestic aggregated Band 4,C
+27,C2E,Non domestic aggregated Band 4,C
+27,C3E,Non domestic aggregated Band 4,C
+27,C4E,Non domestic aggregated Band 4,C
+27,C8E,Non domestic aggregated Band 4,C
+27,C9E,Non domestic aggregated Band 4,C
+27,CYE,Non domestic aggregated Band 4,C
+27,CAC,Non Domestic related MPAN,C
+27,CBC,Non Domestic related MPAN,C
+27,CCC,Non Domestic related MPAN,C
+27,CDC,Non Domestic related MPAN,C
+27,CPC,Non Domestic related MPAN,C
+27,CQC,Non Domestic related MPAN,C
+27,CUC,Non Domestic related MPAN,C
+27,C1F,LV site specific no residual charge,C
+27,C2F,LV site specific no residual charge,C
+27,C3F,LV site specific no residual charge,C
+27,C4F,LV site specific no residual charge,C
+27,C8F,LV site specific no residual charge,C
+27,C9F,LV site specific no residual charge,C
+27,CYF,LV site specific no residual charge,C
+27,C1G,LV site specific band 1,C
+27,C2G,LV site specific band 1,C
+27,C3G,LV site specific band 1,C
+27,C4G,LV site specific band 1,C
+27,C8G,LV site specific band 1,C
+27,C9G,LV site specific band 1,C
+27,CYG,LV site specific band 1,C
+27,C1H,LV site specific band 2,C
+27,C2H,LV site specific band 2,C
+27,C3H,LV site specific band 2,C
+27,C4H,LV site specific band 2,C
+27,C8H,LV site specific band 2,C
+27,C9H,LV site specific band 2,C
+27,CYH,LV site specific band 2,C
+27,C1J,LV site specific band 3,C
+27,C2J,LV site specific band 3,C
+27,C3J,LV site specific band 3,C
+27,C4J,LV site specific band 3,C
+27,C8J,LV site specific band 3,C
+27,C9J,LV site specific band 3,C
+27,CYJ,LV site specific band 3,C
+27,C1K,LV site specific band 4,C
+27,C2K,LV site specific band 4,C
+27,C3K,LV site specific band 4,C
+27,C4K,LV site specific band 4,C
+27,C8K,LV site specific band 4,C
+27,C9K,LV site specific band 4,C
+27,CYK,LV site specific band 4,C
+27,C2L,LV sub site specific no residual charge,C
+27,C3L,LV sub site specific no residual charge,C
+27,C4L,LV sub site specific no residual charge,C
+27,C9L,LV sub site specific no residual charge,C
+27,CYL,LV sub site specific no residual charge,C
+27,C2M,LV sub site specific band 1,C
+27,C3M,LV sub site specific band 1,C
+27,C4M,LV sub site specific band 1,C
+27,C9M,LV sub site specific band 1,C
+27,CYM,LV sub site specific band 1,C
+27,C2N,LV sub site specific band 2,C
+27,C3N,LV sub site specific band 2,C
+27,C4N,LV sub site specific band 2,C
+27,C9N,LV sub site specific band 2,C
+27,CYN,LV sub site specific band 2,C
+27,C2P,LV sub site specific band 3,C
+27,C3P,LV sub site specific band 3,C
+27,C4P,LV sub site specific band 3,C
+27,C9P,LV sub site specific band 3,C
+27,CYP,LV sub site specific band 3,C
+27,C2Q,LV sub site specific band 4,C
+27,C3Q,LV sub site specific band 4,C
+27,C4Q,LV sub site specific band 4,C
+27,C9Q,LV sub site specific band 4,C
+27,CYQ,LV sub site specific band 4,C
+27,C5R,HV site specific no residual charge,C
+27,C6R,HV site specific no residual charge,C
+27,C7R,HV site specific no residual charge,C
+27,CZR,HV site specific no residual charge,C
+27,C5S,HV site specific Band 1,C
+27,C6S,HV site specific Band 1,C
+27,C7S,HV site specific Band 1,C
+27,CZS,HV site specific Band 1,C
+27,C5T,HV site specific Band 2,C
+27,C6T,HV site specific Band 2,C
+27,C7T,HV site specific Band 2,C
+27,CZT,HV site specific Band 2,C
+27,C5U,HV site specific Band 3,C
+27,C6U,HV site specific Band 3,C
+27,C7U,HV site specific Band 3,C
+27,CZU,HV site specific Band 3,C
+27,C5V,HV site specific Band 4,C
+27,C6V,HV site specific Band 4,C
+27,C7V,HV site specific Band 4,C
+27,CZV,HV site specific Band 4,C
+27,425,Unmetered Supplies,C
+27,426,Unmetered Supplies,C
+27,427,Unmetered Supplies,C
+27,428,Unmetered Supplies,C
+27,CPD,Unmetered Supplies,C
+27,CQD,Unmetered Supplies,C
+27,CUD,Unmetered Supplies,C
+27,720,LV Generation Aggregated,C
+27,721,LV Generation Aggregated,C
+27,722,LV Generation Aggregated,C
+27,726,LV Generation Aggregated,C
+27,CPE,LV Generation Aggregated,C
+27,CQE,LV Generation Aggregated,C
+27,CUE,LV Generation Aggregated,C
+27,CBF,LV Sub Generation aggregated,C
+27,CCF,LV Sub Generation aggregated,C
+27,CDF,LV Sub Generation aggregated,C
+27,CQF,LV Sub Generation aggregated,C
+27,CUF,LV Sub Generation aggregated,C
+27,CAG,LV Generation site specific,C
+27,CBG,LV Generation site specific,C
+27,CCG,LV Generation site specific,C
+27,CDG,LV Generation site specific,C
+27,CPG,LV Generation site specific,C
+27,CQG,LV Generation site specific,C
+27,CUG,LV Generation site specific,C
+27,CAH,LV Generation site specific no RP,C
+27,CBH,LV Generation site specific no RP,C
+27,CCH,LV Generation site specific no RP,C
+27,CDH,LV Generation site specific no RP,C
+27,CPH,LV Generation site specific no RP,C
+27,CQH,LV Generation site specific no RP,C
+27,CUH,LV Generation site specific no RP,C
+27,CBJ,LV Sub Generation site specific,C
+27,CCJ,LV Sub Generation site specific,C
+27,CDJ,LV Sub Generation site specific,C
+27,CQJ,LV Sub Generation site specific,C
+27,CUJ,LV Sub Generation site specific,C
+27,CBK,LV Sub Generation site specific no RP,C
+27,CCK,LV Sub Generation site specific no RP,C
+27,CDK,LV Sub Generation site specific no RP,C
+27,CQK,LV Sub Generation site specific no RP,C
+27,CUK,LV Sub Generation site specific no RP,C
+27,CHL,HV Generation site specific,C
+27,CJL,HV Generation site specific,C
+27,CKL,HV Generation site specific,C
+27,CZL,HV Generation site specific,C
+27,CHM,HV Generation site specific no RP charge,C
+27,CJM,HV Generation site specific no RP charge,C
+27,CKM,HV Generation site specific no RP charge,C
+27,CZM,HV Generation site specific no RP charge,C
+27,130,Domestic Aggregated,D
+27,132,Domestic Aggregated,D
+27,135,Domestic Aggregated,D
+27,430,Domestic Aggregated,D
+27,131,Domestic Aggregated,D
+27,133,Domestic Aggregated,D
+27,136,Domestic Aggregated,D
+27,431,Domestic Aggregated,D
+27,DAB,Domestic Related,D
+27,DBB,Domestic Related,D
+27,DCB,Domestic Related,D
+27,DPB,Domestic Related,D
+27,DQB,Domestic Related,D
+27,D1A,Non domestic aggregated (no residual charge),D
+27,D2A,Non domestic aggregated (no residual charge),D
+27,D3A,Non domestic aggregated (no residual charge),D
+27,D4A,Non domestic aggregated (no residual charge),D
+27,D8A,Non domestic aggregated (no residual charge),D
+27,D9A,Non domestic aggregated (no residual charge),D
+27,D1B,Non domestic aggregated Band 1,D
+27,D2B,Non domestic aggregated Band 1,D
+27,D3B,Non domestic aggregated Band 1,D
+27,D4B,Non domestic aggregated Band 1,D
+27,D8B,Non domestic aggregated Band 1,D
+27,D9B,Non domestic aggregated Band 1,D
+27,D1C,Non domestic aggregated Band 2,D
+27,D2C,Non domestic aggregated Band 2,D
+27,D3C,Non domestic aggregated Band 2,D
+27,D4C,Non domestic aggregated Band 2,D
+27,D8C,Non domestic aggregated Band 2,D
+27,D9C,Non domestic aggregated Band 2,D
+27,D1D,Non domestic aggregated Band 3,D
+27,D2D,Non domestic aggregated Band 3,D
+27,D3D,Non domestic aggregated Band 3,D
+27,D4D,Non domestic aggregated Band 3,D
+27,D8D,Non domestic aggregated Band 3,D
+27,D9D,Non domestic aggregated Band 3,D
+27,D1E,Non domestic aggregated Band 4,D
+27,D2E,Non domestic aggregated Band 4,D
+27,D3E,Non domestic aggregated Band 4,D
+27,D4E,Non domestic aggregated Band 4,D
+27,D8E,Non domestic aggregated Band 4,D
+27,D9E,Non domestic aggregated Band 4,D
+27,DAC,Non Domestic related MPAN,D
+27,DBC,Non Domestic related MPAN,D
+27,DCC,Non Domestic related MPAN,D
+27,DDC,Non Domestic related MPAN,D
+27,DPC,Non Domestic related MPAN,D
+27,DQC,Non Domestic related MPAN,D
+27,D1F,LV site specific no residual charge,D
+27,D2F,LV site specific no residual charge,D
+27,D3F,LV site specific no residual charge,D
+27,D4F,LV site specific no residual charge,D
+27,D8F,LV site specific no residual charge,D
+27,D9F,LV site specific no residual charge,D
+27,D1G,LV site specific band 1,D
+27,D2G,LV site specific band 1,D
+27,D3G,LV site specific band 1,D
+27,D4G,LV site specific band 1,D
+27,D8G,LV site specific band 1,D
+27,D9G,LV site specific band 1,D
+27,D1H,LV site specific band 2,D
+27,D2H,LV site specific band 2,D
+27,D3H,LV site specific band 2,D
+27,D4H,LV site specific band 2,D
+27,D8H,LV site specific band 2,D
+27,D9H,LV site specific band 2,D
+27,D1J,LV site specific band 3,D
+27,D2J,LV site specific band 3,D
+27,D3J,LV site specific band 3,D
+27,D4J,LV site specific band 3,D
+27,D8J,LV site specific band 3,D
+27,D9J,LV site specific band 3,D
+27,D1K,LV site specific band 4,D
+27,D2K,LV site specific band 4,D
+27,D3K,LV site specific band 4,D
+27,D4K,LV site specific band 4,D
+27,D8K,LV site specific band 4,D
+27,D9K,LV site specific band 4,D
+27,D2L,LV sub site specific no residual charge,D
+27,D3L,LV sub site specific no residual charge,D
+27,D4L,LV sub site specific no residual charge,D
+27,D9L,LV sub site specific no residual charge,D
+27,D2M,LV sub site specific band 1,D
+27,D3M,LV sub site specific band 1,D
+27,D4M,LV sub site specific band 1,D
+27,D9M,LV sub site specific band 1,D
+27,D2N,LV sub site specific band 2,D
+27,D3N,LV sub site specific band 2,D
+27,D4N,LV sub site specific band 2,D
+27,D9N,LV sub site specific band 2,D
+27,D2P,LV sub site specific band 3,D
+27,D3P,LV sub site specific band 3,D
+27,D4P,LV sub site specific band 3,D
+27,D9P,LV sub site specific band 3,D
+27,D2Q,LV sub site specific band 4,D
+27,D3Q,LV sub site specific band 4,D
+27,D4Q,LV sub site specific band 4,D
+27,D9Q,LV sub site specific band 4,D
+27,D5R,HV site specific no residual charge,D
+27,D6R,HV site specific no residual charge,D
+27,D7R,HV site specific no residual charge,D
+27,D5S,HV site specific Band 1,D
+27,D6S,HV site specific Band 1,D
+27,D7S,HV site specific Band 1,D
+27,D5T,HV site specific Band 2,D
+27,D6T,HV site specific Band 2,D
+27,D7T,HV site specific Band 2,D
+27,D5U,HV site specific Band 3,D
+27,D6U,HV site specific Band 3,D
+27,D7U,HV site specific Band 3,D
+27,D5V,HV site specific Band 4,D
+27,D6V,HV site specific Band 4,D
+27,D7V,HV site specific Band 4,D
+27,435,Unmetered Supplies,D
+27,436,Unmetered Supplies,D
+27,437,Unmetered Supplies,D
+27,438,Unmetered Supplies,D
+27,DPD,Unmetered Supplies,D
+27,DQD,Unmetered Supplies,D
+27,730,LV Generation Aggregated,D
+27,731,LV Generation Aggregated,D
+27,732,LV Generation Aggregated,D
+27,736,LV Generation Aggregated,D
+27,DPE,LV Generation Aggregated,D
+27,DQE,LV Generation Aggregated,D
+27,DBF,LV Sub Generation aggregated,D
+27,DCF,LV Sub Generation aggregated,D
+27,DDF,LV Sub Generation aggregated,D
+27,DQF,LV Sub Generation aggregated,D
+27,DAG,LV Generation site specific,D
+27,DBG,LV Generation site specific,D
+27,DCG,LV Generation site specific,D
+27,DDG,LV Generation site specific,D
+27,DPG,LV Generation site specific,D
+27,DQG,LV Generation site specific,D
+27,DAH,LV Generation site specific no RP,D
+27,DBH,LV Generation site specific no RP,D
+27,DCH,LV Generation site specific no RP,D
+27,DDH,LV Generation site specific no RP,D
+27,DPH,LV Generation site specific no RP,D
+27,DQH,LV Generation site specific no RP,D
+27,DBJ,LV Sub Generation site specific,D
+27,DCJ,LV Sub Generation site specific,D
+27,DDJ,LV Sub Generation site specific,D
+27,DQJ,LV Sub Generation site specific,D
+27,DBK,LV Sub Generation site specific no RP,D
+27,DCK,LV Sub Generation site specific no RP,D
+27,DDK,LV Sub Generation site specific no RP,D
+27,DQK,LV Sub Generation site specific no RP,D
+27,DHL,HV Generation site specific,D
+27,DJL,HV Generation site specific,D
+27,DKL,HV Generation site specific,D
+27,DHM,HV Generation site specific no RP charge,D
+27,DJM,HV Generation site specific no RP charge,D
+27,DKM,HV Generation site specific no RP charge,D
+27,DZ1,EHV Import Airfields Deeside,D
+27,DX1,EHV Export Airfields Deeside,D
+27,140,Domestic Aggregated,E
+27,142,Domestic Aggregated,E
+27,145,Domestic Aggregated,E
+27,440,Domestic Aggregated,E
+27,141,Domestic Aggregated,E
+27,143,Domestic Aggregated,E
+27,146,Domestic Aggregated,E
+27,441,Domestic Aggregated,E
+27,EAB,Domestic Related,E
+27,EBB,Domestic Related,E
+27,ECB,Domestic Related,E
+27,EPB,Domestic Related,E
+27,EQB,Domestic Related,E
+27,E1A,Non domestic aggregated (no residual charge),E
+27,E2A,Non domestic aggregated (no residual charge),E
+27,E3A,Non domestic aggregated (no residual charge),E
+27,E4A,Non domestic aggregated (no residual charge),E
+27,E8A,Non domestic aggregated (no residual charge),E
+27,E9A,Non domestic aggregated (no residual charge),E
+27,E1B,Non domestic aggregated Band 1,E
+27,E2B,Non domestic aggregated Band 1,E
+27,E3B,Non domestic aggregated Band 1,E
+27,E4B,Non domestic aggregated Band 1,E
+27,E8B,Non domestic aggregated Band 1,E
+27,E9B,Non domestic aggregated Band 1,E
+27,E1C,Non domestic aggregated Band 2,E
+27,E2C,Non domestic aggregated Band 2,E
+27,E3C,Non domestic aggregated Band 2,E
+27,E4C,Non domestic aggregated Band 2,E
+27,E8C,Non domestic aggregated Band 2,E
+27,E9C,Non domestic aggregated Band 2,E
+27,E1D,Non domestic aggregated Band 3,E
+27,E2D,Non domestic aggregated Band 3,E
+27,E3D,Non domestic aggregated Band 3,E
+27,E4D,Non domestic aggregated Band 3,E
+27,E8D,Non domestic aggregated Band 3,E
+27,E9D,Non domestic aggregated Band 3,E
+27,E1E,Non domestic aggregated Band 4,E
+27,E2E,Non domestic aggregated Band 4,E
+27,E3E,Non domestic aggregated Band 4,E
+27,E4E,Non domestic aggregated Band 4,E
+27,E8E,Non domestic aggregated Band 4,E
+27,E9E,Non domestic aggregated Band 4,E
+27,EAC,Non Domestic related MPAN,E
+27,EBC,Non Domestic related MPAN,E
+27,ECC,Non Domestic related MPAN,E
+27,EDC,Non Domestic related MPAN,E
+27,EPC,Non Domestic related MPAN,E
+27,EQC,Non Domestic related MPAN,E
+27,E1F,LV site specific no residual charge,E
+27,E2F,LV site specific no residual charge,E
+27,E3F,LV site specific no residual charge,E
+27,E4F,LV site specific no residual charge,E
+27,E8F,LV site specific no residual charge,E
+27,E9F,LV site specific no residual charge,E
+27,E1G,LV site specific band 1,E
+27,E2G,LV site specific band 1,E
+27,E3G,LV site specific band 1,E
+27,E4G,LV site specific band 1,E
+27,E8G,LV site specific band 1,E
+27,E9G,LV site specific band 1,E
+27,E1H,LV site specific band 2,E
+27,E2H,LV site specific band 2,E
+27,E3H,LV site specific band 2,E
+27,E4H,LV site specific band 2,E
+27,E8H,LV site specific band 2,E
+27,E9H,LV site specific band 2,E
+27,E1J,LV site specific band 3,E
+27,E2J,LV site specific band 3,E
+27,E3J,LV site specific band 3,E
+27,E4J,LV site specific band 3,E
+27,E8J,LV site specific band 3,E
+27,E9J,LV site specific band 3,E
+27,E1K,LV site specific band 4,E
+27,E2K,LV site specific band 4,E
+27,E3K,LV site specific band 4,E
+27,E4K,LV site specific band 4,E
+27,E8K,LV site specific band 4,E
+27,E9K,LV site specific band 4,E
+27,E2L,LV sub site specific no residual charge,E
+27,E3L,LV sub site specific no residual charge,E
+27,E4L,LV sub site specific no residual charge,E
+27,E9L,LV sub site specific no residual charge,E
+27,E2M,LV sub site specific band 1,E
+27,E3M,LV sub site specific band 1,E
+27,E4M,LV sub site specific band 1,E
+27,E9M,LV sub site specific band 1,E
+27,E2N,LV sub site specific band 2,E
+27,E3N,LV sub site specific band 2,E
+27,E4N,LV sub site specific band 2,E
+27,E9N,LV sub site specific band 2,E
+27,E2P,LV sub site specific band 3,E
+27,E3P,LV sub site specific band 3,E
+27,E4P,LV sub site specific band 3,E
+27,E9P,LV sub site specific band 3,E
+27,E2Q,LV sub site specific band 4,E
+27,E3Q,LV sub site specific band 4,E
+27,E4Q,LV sub site specific band 4,E
+27,E9Q,LV sub site specific band 4,E
+27,E5R,HV site specific no residual charge,E
+27,E6R,HV site specific no residual charge,E
+27,E7R,HV site specific no residual charge,E
+27,E5S,HV site specific Band 1,E
+27,E6S,HV site specific Band 1,E
+27,E7S,HV site specific Band 1,E
+27,E5T,HV site specific Band 2,E
+27,E6T,HV site specific Band 2,E
+27,E7T,HV site specific Band 2,E
+27,E5U,HV site specific Band 3,E
+27,E6U,HV site specific Band 3,E
+27,E7U,HV site specific Band 3,E
+27,E5V,HV site specific Band 4,E
+27,E6V,HV site specific Band 4,E
+27,E7V,HV site specific Band 4,E
+27,445,Unmetered Supplies,E
+27,446,Unmetered Supplies,E
+27,447,Unmetered Supplies,E
+27,448,Unmetered Supplies,E
+27,EPD,Unmetered Supplies,E
+27,EQD,Unmetered Supplies,E
+27,740,LV Generation Aggregated,E
+27,741,LV Generation Aggregated,E
+27,742,LV Generation Aggregated,E
+27,746,LV Generation Aggregated,E
+27,EPE,LV Generation Aggregated,E
+27,EQE,LV Generation Aggregated,E
+27,EBF,LV Sub Generation aggregated,E
+27,ECF,LV Sub Generation aggregated,E
+27,EDF,LV Sub Generation aggregated,E
+27,EQF,LV Sub Generation aggregated,E
+27,EAG,LV Generation site specific,E
+27,EBG,LV Generation site specific,E
+27,ECG,LV Generation site specific,E
+27,EDG,LV Generation site specific,E
+27,EPG,LV Generation site specific,E
+27,EQG,LV Generation site specific,E
+27,EAH,LV Generation site specific no RP,E
+27,EBH,LV Generation site specific no RP,E
+27,ECH,LV Generation site specific no RP,E
+27,EDH,LV Generation site specific no RP,E
+27,EPH,LV Generation site specific no RP,E
+27,EQH,LV Generation site specific no RP,E
+27,EBJ,LV Sub Generation site specific,E
+27,ECJ,LV Sub Generation site specific,E
+27,EDJ,LV Sub Generation site specific,E
+27,EQJ,LV Sub Generation site specific,E
+27,EBK,LV Sub Generation site specific no RP,E
+27,ECK,LV Sub Generation site specific no RP,E
+27,EDK,LV Sub Generation site specific no RP,E
+27,EQK,LV Sub Generation site specific no RP,E
+27,EHL,HV Generation site specific,E
+27,EJL,HV Generation site specific,E
+27,EKL,HV Generation site specific,E
+27,EHM,HV Generation site specific no RP charge,E
+27,EJM,HV Generation site specific no RP charge,E
+27,EKM,HV Generation site specific no RP charge,E
+27,150,Domestic Aggregated,F
+27,152,Domestic Aggregated,F
+27,155,Domestic Aggregated,F
+27,450,Domestic Aggregated,F
+27,151,Domestic Aggregated,F
+27,153,Domestic Aggregated,F
+27,156,Domestic Aggregated,F
+27,451,Domestic Aggregated,F
+27,FAB,Domestic Related,F
+27,FBB,Domestic Related,F
+27,FCB,Domestic Related,F
+27,FPB,Domestic Related,F
+27,FQB,Domestic Related,F
+27,F1A,Non domestic aggregated (no residual charge),F
+27,F2A,Non domestic aggregated (no residual charge),F
+27,F3A,Non domestic aggregated (no residual charge),F
+27,F4A,Non domestic aggregated (no residual charge),F
+27,F8A,Non domestic aggregated (no residual charge),F
+27,F9A,Non domestic aggregated (no residual charge),F
+27,F1B,Non domestic aggregated Band 1,F
+27,F2B,Non domestic aggregated Band 1,F
+27,F3B,Non domestic aggregated Band 1,F
+27,F4B,Non domestic aggregated Band 1,F
+27,F8B,Non domestic aggregated Band 1,F
+27,F9B,Non domestic aggregated Band 1,F
+27,F1C,Non domestic aggregated Band 2,F
+27,F2C,Non domestic aggregated Band 2,F
+27,F3C,Non domestic aggregated Band 2,F
+27,F4C,Non domestic aggregated Band 2,F
+27,F8C,Non domestic aggregated Band 2,F
+27,F9C,Non domestic aggregated Band 2,F
+27,F1D,Non domestic aggregated Band 3,F
+27,F2D,Non domestic aggregated Band 3,F
+27,F3D,Non domestic aggregated Band 3,F
+27,F4D,Non domestic aggregated Band 3,F
+27,F8D,Non domestic aggregated Band 3,F
+27,F9D,Non domestic aggregated Band 3,F
+27,F1E,Non domestic aggregated Band 4,F
+27,F2E,Non domestic aggregated Band 4,F
+27,F3E,Non domestic aggregated Band 4,F
+27,F4E,Non domestic aggregated Band 4,F
+27,F8E,Non domestic aggregated Band 4,F
+27,F9E,Non domestic aggregated Band 4,F
+27,FAC,Non Domestic related MPAN,F
+27,FBC,Non Domestic related MPAN,F
+27,FCC,Non Domestic related MPAN,F
+27,FDC,Non Domestic related MPAN,F
+27,FPC,Non Domestic related MPAN,F
+27,FQC,Non Domestic related MPAN,F
+27,F1F,LV site specific no residual charge,F
+27,F2F,LV site specific no residual charge,F
+27,F3F,LV site specific no residual charge,F
+27,F4F,LV site specific no residual charge,F
+27,F8F,LV site specific no residual charge,F
+27,F9F,LV site specific no residual charge,F
+27,F1G,LV site specific band 1,F
+27,F2G,LV site specific band 1,F
+27,F3G,LV site specific band 1,F
+27,F4G,LV site specific band 1,F
+27,F8G,LV site specific band 1,F
+27,F9G,LV site specific band 1,F
+27,F1H,LV site specific band 2,F
+27,F2H,LV site specific band 2,F
+27,F3H,LV site specific band 2,F
+27,F4H,LV site specific band 2,F
+27,F8H,LV site specific band 2,F
+27,F9H,LV site specific band 2,F
+27,F1J,LV site specific band 3,F
+27,F2J,LV site specific band 3,F
+27,F3J,LV site specific band 3,F
+27,F4J,LV site specific band 3,F
+27,F8J,LV site specific band 3,F
+27,F9J,LV site specific band 3,F
+27,F1K,LV site specific band 4,F
+27,F2K,LV site specific band 4,F
+27,F3K,LV site specific band 4,F
+27,F4K,LV site specific band 4,F
+27,F8K,LV site specific band 4,F
+27,F9K,LV site specific band 4,F
+27,F2L,LV sub site specific no residual charge,F
+27,F3L,LV sub site specific no residual charge,F
+27,F4L,LV sub site specific no residual charge,F
+27,F9L,LV sub site specific no residual charge,F
+27,F2M,LV sub site specific band 1,F
+27,F3M,LV sub site specific band 1,F
+27,F4M,LV sub site specific band 1,F
+27,F9M,LV sub site specific band 1,F
+27,F2N,LV sub site specific band 2,F
+27,F3N,LV sub site specific band 2,F
+27,F4N,LV sub site specific band 2,F
+27,F9N,LV sub site specific band 2,F
+27,F2P,LV sub site specific band 3,F
+27,F3P,LV sub site specific band 3,F
+27,F4P,LV sub site specific band 3,F
+27,F9P,LV sub site specific band 3,F
+27,F2Q,LV sub site specific band 4,F
+27,F3Q,LV sub site specific band 4,F
+27,F4Q,LV sub site specific band 4,F
+27,F9Q,LV sub site specific band 4,F
+27,F5R,HV site specific no residual charge,F
+27,F6R,HV site specific no residual charge,F
+27,F7R,HV site specific no residual charge,F
+27,F5S,HV site specific Band 1,F
+27,F6S,HV site specific Band 1,F
+27,F7S,HV site specific Band 1,F
+27,F5T,HV site specific Band 2,F
+27,F6T,HV site specific Band 2,F
+27,F7T,HV site specific Band 2,F
+27,F5U,HV site specific Band 3,F
+27,F6U,HV site specific Band 3,F
+27,F7U,HV site specific Band 3,F
+27,F5V,HV site specific Band 4,F
+27,F6V,HV site specific Band 4,F
+27,F7V,HV site specific Band 4,F
+27,455,Unmetered Supplies,F
+27,456,Unmetered Supplies,F
+27,457,Unmetered Supplies,F
+27,458,Unmetered Supplies,F
+27,FPD,Unmetered Supplies,F
+27,FQD,Unmetered Supplies,F
+27,750,LV Generation Aggregated,F
+27,751,LV Generation Aggregated,F
+27,752,LV Generation Aggregated,F
+27,756,LV Generation Aggregated,F
+27,FPE,LV Generation Aggregated,F
+27,FQE,LV Generation Aggregated,F
+27,FBF,LV Sub Generation aggregated,F
+27,FCF,LV Sub Generation aggregated,F
+27,FDF,LV Sub Generation aggregated,F
+27,FQF,LV Sub Generation aggregated,F
+27,FAG,LV Generation site specific,F
+27,FBG,LV Generation site specific,F
+27,FCG,LV Generation site specific,F
+27,FDG,LV Generation site specific,F
+27,FPG,LV Generation site specific,F
+27,FQG,LV Generation site specific,F
+27,FAH,LV Generation site specific no RP,F
+27,FBH,LV Generation site specific no RP,F
+27,FCH,LV Generation site specific no RP,F
+27,FDH,LV Generation site specific no RP,F
+27,FPH,LV Generation site specific no RP,F
+27,FQH,LV Generation site specific no RP,F
+27,FBJ,LV Sub Generation site specific,F
+27,FCJ,LV Sub Generation site specific,F
+27,FDJ,LV Sub Generation site specific,F
+27,FQJ,LV Sub Generation site specific,F
+27,FBK,LV Sub Generation site specific no RP,F
+27,FCK,LV Sub Generation site specific no RP,F
+27,FDK,LV Sub Generation site specific no RP,F
+27,FQK,LV Sub Generation site specific no RP,F
+27,FHL,HV Generation site specific,F
+27,FJL,HV Generation site specific,F
+27,FKL,HV Generation site specific,F
+27,FHM,HV Generation site specific no RP charge,F
+27,FJM,HV Generation site specific no RP charge,F
+27,FKM,HV Generation site specific no RP charge,F
+27,160,Domestic Aggregated,G
+27,162,Domestic Aggregated,G
+27,165,Domestic Aggregated,G
+27,460,Domestic Aggregated,G
+27,161,Domestic Aggregated,G
+27,163,Domestic Aggregated,G
+27,166,Domestic Aggregated,G
+27,461,Domestic Aggregated,G
+27,GAB,Domestic Related,G
+27,GBB,Domestic Related,G
+27,GCB,Domestic Related,G
+27,GPB,Domestic Related,G
+27,GQB,Domestic Related,G
+27,G1A,Non domestic aggregated (no residual charge),G
+27,G2A,Non domestic aggregated (no residual charge),G
+27,G3A,Non domestic aggregated (no residual charge),G
+27,G4A,Non domestic aggregated (no residual charge),G
+27,G8A,Non domestic aggregated (no residual charge),G
+27,G9A,Non domestic aggregated (no residual charge),G
+27,G1B,Non domestic aggregated Band 1,G
+27,G2B,Non domestic aggregated Band 1,G
+27,G3B,Non domestic aggregated Band 1,G
+27,G4B,Non domestic aggregated Band 1,G
+27,G8B,Non domestic aggregated Band 1,G
+27,G9B,Non domestic aggregated Band 1,G
+27,G1C,Non domestic aggregated Band 2,G
+27,G2C,Non domestic aggregated Band 2,G
+27,G3C,Non domestic aggregated Band 2,G
+27,G4C,Non domestic aggregated Band 2,G
+27,G8C,Non domestic aggregated Band 2,G
+27,G9C,Non domestic aggregated Band 2,G
+27,G1D,Non domestic aggregated Band 3,G
+27,G2D,Non domestic aggregated Band 3,G
+27,G3D,Non domestic aggregated Band 3,G
+27,G4D,Non domestic aggregated Band 3,G
+27,G8D,Non domestic aggregated Band 3,G
+27,G9D,Non domestic aggregated Band 3,G
+27,G1E,Non domestic aggregated Band 4,G
+27,G2E,Non domestic aggregated Band 4,G
+27,G3E,Non domestic aggregated Band 4,G
+27,G4E,Non domestic aggregated Band 4,G
+27,G8E,Non domestic aggregated Band 4,G
+27,G9E,Non domestic aggregated Band 4,G
+27,GAC,Non Domestic related MPAN,G
+27,GBC,Non Domestic related MPAN,G
+27,GCC,Non Domestic related MPAN,G
+27,GDC,Non Domestic related MPAN,G
+27,GPC,Non Domestic related MPAN,G
+27,GQC,Non Domestic related MPAN,G
+27,G1F,LV site specific no residual charge,G
+27,G2F,LV site specific no residual charge,G
+27,G3F,LV site specific no residual charge,G
+27,G4F,LV site specific no residual charge,G
+27,G8F,LV site specific no residual charge,G
+27,G9F,LV site specific no residual charge,G
+27,G1G,LV site specific band 1,G
+27,G2G,LV site specific band 1,G
+27,G3G,LV site specific band 1,G
+27,G4G,LV site specific band 1,G
+27,G8G,LV site specific band 1,G
+27,G9G,LV site specific band 1,G
+27,G1H,LV site specific band 2,G
+27,G2H,LV site specific band 2,G
+27,G3H,LV site specific band 2,G
+27,G4H,LV site specific band 2,G
+27,G8H,LV site specific band 2,G
+27,G9H,LV site specific band 2,G
+27,G1J,LV site specific band 3,G
+27,G2J,LV site specific band 3,G
+27,G3J,LV site specific band 3,G
+27,G4J,LV site specific band 3,G
+27,G8J,LV site specific band 3,G
+27,G9J,LV site specific band 3,G
+27,G1K,LV site specific band 4,G
+27,G2K,LV site specific band 4,G
+27,G3K,LV site specific band 4,G
+27,G4K,LV site specific band 4,G
+27,G8K,LV site specific band 4,G
+27,G9K,LV site specific band 4,G
+27,G2L,LV sub site specific no residual charge,G
+27,G3L,LV sub site specific no residual charge,G
+27,G4L,LV sub site specific no residual charge,G
+27,G9L,LV sub site specific no residual charge,G
+27,G2M,LV sub site specific band 1,G
+27,G3M,LV sub site specific band 1,G
+27,G4M,LV sub site specific band 1,G
+27,G9M,LV sub site specific band 1,G
+27,G2N,LV sub site specific band 2,G
+27,G3N,LV sub site specific band 2,G
+27,G4N,LV sub site specific band 2,G
+27,G9N,LV sub site specific band 2,G
+27,G2P,LV sub site specific band 3,G
+27,G3P,LV sub site specific band 3,G
+27,G4P,LV sub site specific band 3,G
+27,G9P,LV sub site specific band 3,G
+27,G2Q,LV sub site specific band 4,G
+27,G3Q,LV sub site specific band 4,G
+27,G4Q,LV sub site specific band 4,G
+27,G9Q,LV sub site specific band 4,G
+27,G5R,HV site specific no residual charge,G
+27,G6R,HV site specific no residual charge,G
+27,G7R,HV site specific no residual charge,G
+27,G5S,HV site specific Band 1,G
+27,G6S,HV site specific Band 1,G
+27,G7S,HV site specific Band 1,G
+27,G5T,HV site specific Band 2,G
+27,G6T,HV site specific Band 2,G
+27,G7T,HV site specific Band 2,G
+27,G5U,HV site specific Band 3,G
+27,G6U,HV site specific Band 3,G
+27,G7U,HV site specific Band 3,G
+27,G5V,HV site specific Band 4,G
+27,G6V,HV site specific Band 4,G
+27,G7V,HV site specific Band 4,G
+27,465,Unmetered Supplies,G
+27,466,Unmetered Supplies,G
+27,467,Unmetered Supplies,G
+27,468,Unmetered Supplies,G
+27,GPD,Unmetered Supplies,G
+27,GQD,Unmetered Supplies,G
+27,760,LV Generation Aggregated,G
+27,761,LV Generation Aggregated,G
+27,762,LV Generation Aggregated,G
+27,766,LV Generation Aggregated,G
+27,GPE,LV Generation Aggregated,G
+27,GQE,LV Generation Aggregated,G
+27,GBF,LV Sub Generation aggregated,G
+27,GCF,LV Sub Generation aggregated,G
+27,GDF,LV Sub Generation aggregated,G
+27,GQF,LV Sub Generation aggregated,G
+27,GAG,LV Generation site specific,G
+27,GBG,LV Generation site specific,G
+27,GCG,LV Generation site specific,G
+27,GDG,LV Generation site specific,G
+27,GPG,LV Generation site specific,G
+27,GQG,LV Generation site specific,G
+27,GAH,LV Generation site specific no RP,G
+27,GBH,LV Generation site specific no RP,G
+27,GCH,LV Generation site specific no RP,G
+27,GDH,LV Generation site specific no RP,G
+27,GPH,LV Generation site specific no RP,G
+27,GQH,LV Generation site specific no RP,G
+27,GBJ,LV Sub Generation site specific,G
+27,GCJ,LV Sub Generation site specific,G
+27,GDJ,LV Sub Generation site specific,G
+27,GQJ,LV Sub Generation site specific,G
+27,GBK,LV Sub Generation site specific no RP,G
+27,GCK,LV Sub Generation site specific no RP,G
+27,GDK,LV Sub Generation site specific no RP,G
+27,GQK,LV Sub Generation site specific no RP,G
+27,GHL,HV Generation site specific,G
+27,GJL,HV Generation site specific,G
+27,GKL,HV Generation site specific,G
+27,GHM,HV Generation site specific no RP charge,G
+27,GJM,HV Generation site specific no RP charge,G
+27,GKM,HV Generation site specific no RP charge,G
+27,200,Domestic Aggregated,H
+27,202,Domestic Aggregated,H
+27,205,Domestic Aggregated,H
+27,500,Domestic Aggregated,H
+27,201,Domestic Aggregated,H
+27,203,Domestic Aggregated,H
+27,206,Domestic Aggregated,H
+27,501,Domestic Aggregated,H
+27,HAB,Domestic Related,H
+27,HBB,Domestic Related,H
+27,HCB,Domestic Related,H
+27,HPB,Domestic Related,H
+27,HQB,Domestic Related,H
+27,H1A,Non domestic aggregated (no residual charge),H
+27,H2A,Non domestic aggregated (no residual charge),H
+27,H3A,Non domestic aggregated (no residual charge),H
+27,H4A,Non domestic aggregated (no residual charge),H
+27,H8A,Non domestic aggregated (no residual charge),H
+27,H9A,Non domestic aggregated (no residual charge),H
+27,H1B,Non domestic aggregated Band 1,H
+27,H2B,Non domestic aggregated Band 1,H
+27,H3B,Non domestic aggregated Band 1,H
+27,H4B,Non domestic aggregated Band 1,H
+27,H8B,Non domestic aggregated Band 1,H
+27,H9B,Non domestic aggregated Band 1,H
+27,H1C,Non domestic aggregated Band 2,H
+27,H2C,Non domestic aggregated Band 2,H
+27,H3C,Non domestic aggregated Band 2,H
+27,H4C,Non domestic aggregated Band 2,H
+27,H8C,Non domestic aggregated Band 2,H
+27,H9C,Non domestic aggregated Band 2,H
+27,H1D,Non domestic aggregated Band 3,H
+27,H2D,Non domestic aggregated Band 3,H
+27,H3D,Non domestic aggregated Band 3,H
+27,H4D,Non domestic aggregated Band 3,H
+27,H8D,Non domestic aggregated Band 3,H
+27,H9D,Non domestic aggregated Band 3,H
+27,H1E,Non domestic aggregated Band 4,H
+27,H2E,Non domestic aggregated Band 4,H
+27,H3E,Non domestic aggregated Band 4,H
+27,H4E,Non domestic aggregated Band 4,H
+27,H8E,Non domestic aggregated Band 4,H
+27,H9E,Non domestic aggregated Band 4,H
+27,HAC,Non Domestic related MPAN,H
+27,HBC,Non Domestic related MPAN,H
+27,HCC,Non Domestic related MPAN,H
+27,HDC,Non Domestic related MPAN,H
+27,HPC,Non Domestic related MPAN,H
+27,HQC,Non Domestic related MPAN,H
+27,H1F,LV site specific no residual charge,H
+27,H2F,LV site specific no residual charge,H
+27,H3F,LV site specific no residual charge,H
+27,H4F,LV site specific no residual charge,H
+27,H8F,LV site specific no residual charge,H
+27,H9F,LV site specific no residual charge,H
+27,H1G,LV site specific band 1,H
+27,H2G,LV site specific band 1,H
+27,H3G,LV site specific band 1,H
+27,H4G,LV site specific band 1,H
+27,H8G,LV site specific band 1,H
+27,H9G,LV site specific band 1,H
+27,H1H,LV site specific band 2,H
+27,H2H,LV site specific band 2,H
+27,H3H,LV site specific band 2,H
+27,H4H,LV site specific band 2,H
+27,H8H,LV site specific band 2,H
+27,H9H,LV site specific band 2,H
+27,H1J,LV site specific band 3,H
+27,H2J,LV site specific band 3,H
+27,H3J,LV site specific band 3,H
+27,H4J,LV site specific band 3,H
+27,H8J,LV site specific band 3,H
+27,H9J,LV site specific band 3,H
+27,H1K,LV site specific band 4,H
+27,H2K,LV site specific band 4,H
+27,H3K,LV site specific band 4,H
+27,H4K,LV site specific band 4,H
+27,H8K,LV site specific band 4,H
+27,H9K,LV site specific band 4,H
+27,H2L,LV sub site specific no residual charge,H
+27,H3L,LV sub site specific no residual charge,H
+27,H4L,LV sub site specific no residual charge,H
+27,H9L,LV sub site specific no residual charge,H
+27,H2M,LV sub site specific band 1,H
+27,H3M,LV sub site specific band 1,H
+27,H4M,LV sub site specific band 1,H
+27,H9M,LV sub site specific band 1,H
+27,H2N,LV sub site specific band 2,H
+27,H3N,LV sub site specific band 2,H
+27,H4N,LV sub site specific band 2,H
+27,H9N,LV sub site specific band 2,H
+27,H2P,LV sub site specific band 3,H
+27,H3P,LV sub site specific band 3,H
+27,H4P,LV sub site specific band 3,H
+27,H9P,LV sub site specific band 3,H
+27,H2Q,LV sub site specific band 4,H
+27,H3Q,LV sub site specific band 4,H
+27,H4Q,LV sub site specific band 4,H
+27,H9Q,LV sub site specific band 4,H
+27,H5R,HV site specific no residual charge,H
+27,H6R,HV site specific no residual charge,H
+27,H7R,HV site specific no residual charge,H
+27,H5S,HV site specific Band 1,H
+27,H6S,HV site specific Band 1,H
+27,H7S,HV site specific Band 1,H
+27,H5T,HV site specific Band 2,H
+27,H6T,HV site specific Band 2,H
+27,H7T,HV site specific Band 2,H
+27,H5U,HV site specific Band 3,H
+27,H6U,HV site specific Band 3,H
+27,H7U,HV site specific Band 3,H
+27,H5V,HV site specific Band 4,H
+27,H6V,HV site specific Band 4,H
+27,H7V,HV site specific Band 4,H
+27,505,Unmetered Supplies,H
+27,506,Unmetered Supplies,H
+27,507,Unmetered Supplies,H
+27,508,Unmetered Supplies,H
+27,HPD,Unmetered Supplies,H
+27,HQD,Unmetered Supplies,H
+27,800,LV Generation Aggregated,H
+27,801,LV Generation Aggregated,H
+27,802,LV Generation Aggregated,H
+27,806,LV Generation Aggregated,H
+27,HPE,LV Generation Aggregated,H
+27,HQE,LV Generation Aggregated,H
+27,HBF,LV Sub Generation aggregated,H
+27,HCF,LV Sub Generation aggregated,H
+27,HDF,LV Sub Generation aggregated,H
+27,HQF,LV Sub Generation aggregated,H
+27,HAG,LV Generation site specific,H
+27,HBG,LV Generation site specific,H
+27,HCG,LV Generation site specific,H
+27,HDG,LV Generation site specific,H
+27,HPG,LV Generation site specific,H
+27,HQG,LV Generation site specific,H
+27,HAH,LV Generation site specific no RP,H
+27,HBH,LV Generation site specific no RP,H
+27,HCH,LV Generation site specific no RP,H
+27,HDH,LV Generation site specific no RP,H
+27,HPH,LV Generation site specific no RP,H
+27,HQH,LV Generation site specific no RP,H
+27,HBJ,LV Sub Generation site specific,H
+27,HCJ,LV Sub Generation site specific,H
+27,HDJ,LV Sub Generation site specific,H
+27,HQJ,LV Sub Generation site specific,H
+27,HBK,LV Sub Generation site specific no RP,H
+27,HCK,LV Sub Generation site specific no RP,H
+27,HDK,LV Sub Generation site specific no RP,H
+27,HQK,LV Sub Generation site specific no RP,H
+27,HHL,HV Generation site specific,H
+27,HJL,HV Generation site specific,H
+27,HKL,HV Generation site specific,H
+27,HHM,HV Generation site specific no RP charge,H
+27,HJM,HV Generation site specific no RP charge,H
+27,HKM,HV Generation site specific no RP charge,H
+27,190,Domestic Aggregated,J
+27,192,Domestic Aggregated,J
+27,195,Domestic Aggregated,J
+27,490,Domestic Aggregated,J
+27,191,Domestic Aggregated,J
+27,193,Domestic Aggregated,J
+27,196,Domestic Aggregated,J
+27,491,Domestic Aggregated,J
+27,JAB,Domestic Related,J
+27,JBB,Domestic Related,J
+27,JCB,Domestic Related,J
+27,JPB,Domestic Related,J
+27,JQB,Domestic Related,J
+27,J1A,Non domestic aggregated (no residual charge),J
+27,J2A,Non domestic aggregated (no residual charge),J
+27,J3A,Non domestic aggregated (no residual charge),J
+27,J4A,Non domestic aggregated (no residual charge),J
+27,J8A,Non domestic aggregated (no residual charge),J
+27,J9A,Non domestic aggregated (no residual charge),J
+27,J1B,Non domestic aggregated Band 1,J
+27,J2B,Non domestic aggregated Band 1,J
+27,J3B,Non domestic aggregated Band 1,J
+27,J4B,Non domestic aggregated Band 1,J
+27,J8B,Non domestic aggregated Band 1,J
+27,J9B,Non domestic aggregated Band 1,J
+27,J1C,Non domestic aggregated Band 2,J
+27,J2C,Non domestic aggregated Band 2,J
+27,J3C,Non domestic aggregated Band 2,J
+27,J4C,Non domestic aggregated Band 2,J
+27,J8C,Non domestic aggregated Band 2,J
+27,J9C,Non domestic aggregated Band 2,J
+27,J1D,Non domestic aggregated Band 3,J
+27,J2D,Non domestic aggregated Band 3,J
+27,J3D,Non domestic aggregated Band 3,J
+27,J4D,Non domestic aggregated Band 3,J
+27,J8D,Non domestic aggregated Band 3,J
+27,J9D,Non domestic aggregated Band 3,J
+27,J1E,Non domestic aggregated Band 4,J
+27,J2E,Non domestic aggregated Band 4,J
+27,J3E,Non domestic aggregated Band 4,J
+27,J4E,Non domestic aggregated Band 4,J
+27,J8E,Non domestic aggregated Band 4,J
+27,J9E,Non domestic aggregated Band 4,J
+27,JAC,Non Domestic related MPAN,J
+27,JBC,Non Domestic related MPAN,J
+27,JCC,Non Domestic related MPAN,J
+27,JDC,Non Domestic related MPAN,J
+27,JPC,Non Domestic related MPAN,J
+27,JQC,Non Domestic related MPAN,J
+27,J1F,LV site specific no residual charge,J
+27,J2F,LV site specific no residual charge,J
+27,J3F,LV site specific no residual charge,J
+27,J4F,LV site specific no residual charge,J
+27,J8F,LV site specific no residual charge,J
+27,J9F,LV site specific no residual charge,J
+27,J1G,LV site specific band 1,J
+27,J2G,LV site specific band 1,J
+27,J3G,LV site specific band 1,J
+27,J4G,LV site specific band 1,J
+27,J8G,LV site specific band 1,J
+27,J9G,LV site specific band 1,J
+27,J1H,LV site specific band 2,J
+27,J2H,LV site specific band 2,J
+27,J3H,LV site specific band 2,J
+27,J4H,LV site specific band 2,J
+27,J8H,LV site specific band 2,J
+27,J9H,LV site specific band 2,J
+27,J1J,LV site specific band 3,J
+27,J2J,LV site specific band 3,J
+27,J3J,LV site specific band 3,J
+27,J4J,LV site specific band 3,J
+27,J8J,LV site specific band 3,J
+27,J9J,LV site specific band 3,J
+27,J1K,LV site specific band 4,J
+27,J2K,LV site specific band 4,J
+27,J3K,LV site specific band 4,J
+27,J4K,LV site specific band 4,J
+27,J8K,LV site specific band 4,J
+27,J9K,LV site specific band 4,J
+27,J2L,LV sub site specific no residual charge,J
+27,J3L,LV sub site specific no residual charge,J
+27,J4L,LV sub site specific no residual charge,J
+27,J9L,LV sub site specific no residual charge,J
+27,J2M,LV sub site specific band 1,J
+27,J3M,LV sub site specific band 1,J
+27,J4M,LV sub site specific band 1,J
+27,J9M,LV sub site specific band 1,J
+27,J2N,LV sub site specific band 2,J
+27,J3N,LV sub site specific band 2,J
+27,J4N,LV sub site specific band 2,J
+27,J9N,LV sub site specific band 2,J
+27,J2P,LV sub site specific band 3,J
+27,J3P,LV sub site specific band 3,J
+27,J4P,LV sub site specific band 3,J
+27,J9P,LV sub site specific band 3,J
+27,J2Q,LV sub site specific band 4,J
+27,J3Q,LV sub site specific band 4,J
+27,J4Q,LV sub site specific band 4,J
+27,J9Q,LV sub site specific band 4,J
+27,J5R,HV site specific no residual charge,J
+27,J6R,HV site specific no residual charge,J
+27,J7R,HV site specific no residual charge,J
+27,J5S,HV site specific Band 1,J
+27,J6S,HV site specific Band 1,J
+27,J7S,HV site specific Band 1,J
+27,J5T,HV site specific Band 2,J
+27,J6T,HV site specific Band 2,J
+27,J7T,HV site specific Band 2,J
+27,J5U,HV site specific Band 3,J
+27,J6U,HV site specific Band 3,J
+27,J7U,HV site specific Band 3,J
+27,J5V,HV site specific Band 4,J
+27,J6V,HV site specific Band 4,J
+27,J7V,HV site specific Band 4,J
+27,495,Unmetered Supplies,J
+27,496,Unmetered Supplies,J
+27,497,Unmetered Supplies,J
+27,498,Unmetered Supplies,J
+27,JPD,Unmetered Supplies,J
+27,JQD,Unmetered Supplies,J
+27,790,LV Generation Aggregated,J
+27,791,LV Generation Aggregated,J
+27,792,LV Generation Aggregated,J
+27,796,LV Generation Aggregated,J
+27,JPE,LV Generation Aggregated,J
+27,JQE,LV Generation Aggregated,J
+27,JBF,LV Sub Generation aggregated,J
+27,JCF,LV Sub Generation aggregated,J
+27,JDF,LV Sub Generation aggregated,J
+27,JQF,LV Sub Generation aggregated,J
+27,JAG,LV Generation site specific,J
+27,JBG,LV Generation site specific,J
+27,JCG,LV Generation site specific,J
+27,JDG,LV Generation site specific,J
+27,JPG,LV Generation site specific,J
+27,JQG,LV Generation site specific,J
+27,JAH,LV Generation site specific no RP,J
+27,JBH,LV Generation site specific no RP,J
+27,JCH,LV Generation site specific no RP,J
+27,JDH,LV Generation site specific no RP,J
+27,JPH,LV Generation site specific no RP,J
+27,JQH,LV Generation site specific no RP,J
+27,JBJ,LV Sub Generation site specific,J
+27,JCJ,LV Sub Generation site specific,J
+27,JDJ,LV Sub Generation site specific,J
+27,JQJ,LV Sub Generation site specific,J
+27,JBK,LV Sub Generation site specific no RP,J
+27,JCK,LV Sub Generation site specific no RP,J
+27,JDK,LV Sub Generation site specific no RP,J
+27,JQK,LV Sub Generation site specific no RP,J
+27,JHL,HV Generation site specific,J
+27,JJL,HV Generation site specific,J
+27,JKL,HV Generation site specific,J
+27,JHM,HV Generation site specific no RP charge,J
+27,JJM,HV Generation site specific no RP charge,J
+27,JKM,HV Generation site specific no RP charge,J
+27,210,Domestic Aggregated,K
+27,212,Domestic Aggregated,K
+27,215,Domestic Aggregated,K
+27,510,Domestic Aggregated,K
+27,211,Domestic Aggregated,K
+27,213,Domestic Aggregated,K
+27,216,Domestic Aggregated,K
+27,511,Domestic Aggregated,K
+27,KAB,Domestic Related,K
+27,KBB,Domestic Related,K
+27,KCB,Domestic Related,K
+27,KPB,Domestic Related,K
+27,KQB,Domestic Related,K
+27,K1A,Non domestic aggregated (no residual charge),K
+27,K2A,Non domestic aggregated (no residual charge),K
+27,K3A,Non domestic aggregated (no residual charge),K
+27,K4A,Non domestic aggregated (no residual charge),K
+27,K8A,Non domestic aggregated (no residual charge),K
+27,K9A,Non domestic aggregated (no residual charge),K
+27,K1B,Non domestic aggregated Band 1,K
+27,K2B,Non domestic aggregated Band 1,K
+27,K3B,Non domestic aggregated Band 1,K
+27,K4B,Non domestic aggregated Band 1,K
+27,K8B,Non domestic aggregated Band 1,K
+27,K9B,Non domestic aggregated Band 1,K
+27,K1C,Non domestic aggregated Band 2,K
+27,K2C,Non domestic aggregated Band 2,K
+27,K3C,Non domestic aggregated Band 2,K
+27,K4C,Non domestic aggregated Band 2,K
+27,K8C,Non domestic aggregated Band 2,K
+27,K9C,Non domestic aggregated Band 2,K
+27,K1D,Non domestic aggregated Band 3,K
+27,K2D,Non domestic aggregated Band 3,K
+27,K3D,Non domestic aggregated Band 3,K
+27,K4D,Non domestic aggregated Band 3,K
+27,K8D,Non domestic aggregated Band 3,K
+27,K9D,Non domestic aggregated Band 3,K
+27,K1E,Non domestic aggregated Band 4,K
+27,K2E,Non domestic aggregated Band 4,K
+27,K3E,Non domestic aggregated Band 4,K
+27,K4E,Non domestic aggregated Band 4,K
+27,K8E,Non domestic aggregated Band 4,K
+27,K9E,Non domestic aggregated Band 4,K
+27,KAC,Non Domestic related MPAN,K
+27,KBC,Non Domestic related MPAN,K
+27,KCC,Non Domestic related MPAN,K
+27,KDC,Non Domestic related MPAN,K
+27,KPC,Non Domestic related MPAN,K
+27,KQC,Non Domestic related MPAN,K
+27,K1F,LV site specific no residual charge,K
+27,K2F,LV site specific no residual charge,K
+27,K3F,LV site specific no residual charge,K
+27,K4F,LV site specific no residual charge,K
+27,K8F,LV site specific no residual charge,K
+27,K9F,LV site specific no residual charge,K
+27,K1G,LV site specific band 1,K
+27,K2G,LV site specific band 1,K
+27,K3G,LV site specific band 1,K
+27,K4G,LV site specific band 1,K
+27,K8G,LV site specific band 1,K
+27,K9G,LV site specific band 1,K
+27,K1H,LV site specific band 2,K
+27,K2H,LV site specific band 2,K
+27,K3H,LV site specific band 2,K
+27,K4H,LV site specific band 2,K
+27,K8H,LV site specific band 2,K
+27,K9H,LV site specific band 2,K
+27,K1J,LV site specific band 3,K
+27,K2J,LV site specific band 3,K
+27,K3J,LV site specific band 3,K
+27,K4J,LV site specific band 3,K
+27,K8J,LV site specific band 3,K
+27,K9J,LV site specific band 3,K
+27,K1K,LV site specific band 4,K
+27,K2K,LV site specific band 4,K
+27,K3K,LV site specific band 4,K
+27,K4K,LV site specific band 4,K
+27,K8K,LV site specific band 4,K
+27,K9K,LV site specific band 4,K
+27,K2L,LV sub site specific no residual charge,K
+27,K3L,LV sub site specific no residual charge,K
+27,K4L,LV sub site specific no residual charge,K
+27,K9L,LV sub site specific no residual charge,K
+27,K2M,LV sub site specific band 1,K
+27,K3M,LV sub site specific band 1,K
+27,K4M,LV sub site specific band 1,K
+27,K9M,LV sub site specific band 1,K
+27,K2N,LV sub site specific band 2,K
+27,K3N,LV sub site specific band 2,K
+27,K4N,LV sub site specific band 2,K
+27,K9N,LV sub site specific band 2,K
+27,K2P,LV sub site specific band 3,K
+27,K3P,LV sub site specific band 3,K
+27,K4P,LV sub site specific band 3,K
+27,K9P,LV sub site specific band 3,K
+27,K2Q,LV sub site specific band 4,K
+27,K3Q,LV sub site specific band 4,K
+27,K4Q,LV sub site specific band 4,K
+27,K9Q,LV sub site specific band 4,K
+27,K5R,HV site specific no residual charge,K
+27,K6R,HV site specific no residual charge,K
+27,K7R,HV site specific no residual charge,K
+27,K5S,HV site specific Band 1,K
+27,K6S,HV site specific Band 1,K
+27,K7S,HV site specific Band 1,K
+27,K5T,HV site specific Band 2,K
+27,K6T,HV site specific Band 2,K
+27,K7T,HV site specific Band 2,K
+27,K5U,HV site specific Band 3,K
+27,K6U,HV site specific Band 3,K
+27,K7U,HV site specific Band 3,K
+27,K5V,HV site specific Band 4,K
+27,K6V,HV site specific Band 4,K
+27,K7V,HV site specific Band 4,K
+27,515,Unmetered Supplies,K
+27,516,Unmetered Supplies,K
+27,517,Unmetered Supplies,K
+27,518,Unmetered Supplies,K
+27,KPD,Unmetered Supplies,K
+27,KQD,Unmetered Supplies,K
+27,810,LV Generation Aggregated,K
+27,811,LV Generation Aggregated,K
+27,812,LV Generation Aggregated,K
+27,816,LV Generation Aggregated,K
+27,KPE,LV Generation Aggregated,K
+27,KQE,LV Generation Aggregated,K
+27,KBF,LV Sub Generation aggregated,K
+27,KCF,LV Sub Generation aggregated,K
+27,KDF,LV Sub Generation aggregated,K
+27,KQF,LV Sub Generation aggregated,K
+27,KAG,LV Generation site specific,K
+27,KBG,LV Generation site specific,K
+27,KCG,LV Generation site specific,K
+27,KDG,LV Generation site specific,K
+27,KPG,LV Generation site specific,K
+27,KQG,LV Generation site specific,K
+27,KAH,LV Generation site specific no RP,K
+27,KBH,LV Generation site specific no RP,K
+27,KCH,LV Generation site specific no RP,K
+27,KDH,LV Generation site specific no RP,K
+27,KPH,LV Generation site specific no RP,K
+27,KQH,LV Generation site specific no RP,K
+27,KBJ,LV Sub Generation site specific,K
+27,KCJ,LV Sub Generation site specific,K
+27,KDJ,LV Sub Generation site specific,K
+27,KQJ,LV Sub Generation site specific,K
+27,KBK,LV Sub Generation site specific no RP,K
+27,KCK,LV Sub Generation site specific no RP,K
+27,KDK,LV Sub Generation site specific no RP,K
+27,KQK,LV Sub Generation site specific no RP,K
+27,KHL,HV Generation site specific,K
+27,KJL,HV Generation site specific,K
+27,KKL,HV Generation site specific,K
+27,KHM,HV Generation site specific no RP charge,K
+27,KJM,HV Generation site specific no RP charge,K
+27,KKM,HV Generation site specific no RP charge,K
+27,220,Domestic Aggregated,L
+27,222,Domestic Aggregated,L
+27,225,Domestic Aggregated,L
+27,520,Domestic Aggregated,L
+27,221,Domestic Aggregated,L
+27,223,Domestic Aggregated,L
+27,226,Domestic Aggregated,L
+27,521,Domestic Aggregated,L
+27,LAB,Domestic Related,L
+27,LBB,Domestic Related,L
+27,LCB,Domestic Related,L
+27,LPB,Domestic Related,L
+27,LQB,Domestic Related,L
+27,L1A,Non domestic aggregated (no residual charge),L
+27,L2A,Non domestic aggregated (no residual charge),L
+27,L3A,Non domestic aggregated (no residual charge),L
+27,L4A,Non domestic aggregated (no residual charge),L
+27,L8A,Non domestic aggregated (no residual charge),L
+27,L9A,Non domestic aggregated (no residual charge),L
+27,L1B,Non domestic aggregated Band 1,L
+27,L2B,Non domestic aggregated Band 1,L
+27,L3B,Non domestic aggregated Band 1,L
+27,L4B,Non domestic aggregated Band 1,L
+27,L8B,Non domestic aggregated Band 1,L
+27,L9B,Non domestic aggregated Band 1,L
+27,L1C,Non domestic aggregated Band 2,L
+27,L2C,Non domestic aggregated Band 2,L
+27,L3C,Non domestic aggregated Band 2,L
+27,L4C,Non domestic aggregated Band 2,L
+27,L8C,Non domestic aggregated Band 2,L
+27,L9C,Non domestic aggregated Band 2,L
+27,L1D,Non domestic aggregated Band 3,L
+27,L2D,Non domestic aggregated Band 3,L
+27,L3D,Non domestic aggregated Band 3,L
+27,L4D,Non domestic aggregated Band 3,L
+27,L8D,Non domestic aggregated Band 3,L
+27,L9D,Non domestic aggregated Band 3,L
+27,L1E,Non domestic aggregated Band 4,L
+27,L2E,Non domestic aggregated Band 4,L
+27,L3E,Non domestic aggregated Band 4,L
+27,L4E,Non domestic aggregated Band 4,L
+27,L8E,Non domestic aggregated Band 4,L
+27,L9E,Non domestic aggregated Band 4,L
+27,LAC,Non Domestic related MPAN,L
+27,LBC,Non Domestic related MPAN,L
+27,LCC,Non Domestic related MPAN,L
+27,LDC,Non Domestic related MPAN,L
+27,LPC,Non Domestic related MPAN,L
+27,LQC,Non Domestic related MPAN,L
+27,L1F,LV site specific no residual charge,L
+27,L2F,LV site specific no residual charge,L
+27,L3F,LV site specific no residual charge,L
+27,L4F,LV site specific no residual charge,L
+27,L8F,LV site specific no residual charge,L
+27,L9F,LV site specific no residual charge,L
+27,L1G,LV site specific band 1,L
+27,L2G,LV site specific band 1,L
+27,L3G,LV site specific band 1,L
+27,L4G,LV site specific band 1,L
+27,L8G,LV site specific band 1,L
+27,L9G,LV site specific band 1,L
+27,L1H,LV site specific band 2,L
+27,L2H,LV site specific band 2,L
+27,L3H,LV site specific band 2,L
+27,L4H,LV site specific band 2,L
+27,L8H,LV site specific band 2,L
+27,L9H,LV site specific band 2,L
+27,L1J,LV site specific band 3,L
+27,L2J,LV site specific band 3,L
+27,L3J,LV site specific band 3,L
+27,L4J,LV site specific band 3,L
+27,L8J,LV site specific band 3,L
+27,L9J,LV site specific band 3,L
+27,L1K,LV site specific band 4,L
+27,L2K,LV site specific band 4,L
+27,L3K,LV site specific band 4,L
+27,L4K,LV site specific band 4,L
+27,L8K,LV site specific band 4,L
+27,L9K,LV site specific band 4,L
+27,L2L,LV sub site specific no residual charge,L
+27,L3L,LV sub site specific no residual charge,L
+27,L4L,LV sub site specific no residual charge,L
+27,L9L,LV sub site specific no residual charge,L
+27,L2M,LV sub site specific band 1,L
+27,L3M,LV sub site specific band 1,L
+27,L4M,LV sub site specific band 1,L
+27,L9M,LV sub site specific band 1,L
+27,L2N,LV sub site specific band 2,L
+27,L3N,LV sub site specific band 2,L
+27,L4N,LV sub site specific band 2,L
+27,L9N,LV sub site specific band 2,L
+27,L2P,LV sub site specific band 3,L
+27,L3P,LV sub site specific band 3,L
+27,L4P,LV sub site specific band 3,L
+27,L9P,LV sub site specific band 3,L
+27,L2Q,LV sub site specific band 4,L
+27,L3Q,LV sub site specific band 4,L
+27,L4Q,LV sub site specific band 4,L
+27,L9Q,LV sub site specific band 4,L
+27,L5R,HV site specific no residual charge,L
+27,L6R,HV site specific no residual charge,L
+27,L7R,HV site specific no residual charge,L
+27,L5S,HV site specific Band 1,L
+27,L6S,HV site specific Band 1,L
+27,L7S,HV site specific Band 1,L
+27,L5T,HV site specific Band 2,L
+27,L6T,HV site specific Band 2,L
+27,L7T,HV site specific Band 2,L
+27,L5U,HV site specific Band 3,L
+27,L6U,HV site specific Band 3,L
+27,L7U,HV site specific Band 3,L
+27,L5V,HV site specific Band 4,L
+27,L6V,HV site specific Band 4,L
+27,L7V,HV site specific Band 4,L
+27,525,Unmetered Supplies,L
+27,526,Unmetered Supplies,L
+27,527,Unmetered Supplies,L
+27,528,Unmetered Supplies,L
+27,LPD,Unmetered Supplies,L
+27,LQD,Unmetered Supplies,L
+27,820,LV Generation Aggregated,L
+27,821,LV Generation Aggregated,L
+27,822,LV Generation Aggregated,L
+27,826,LV Generation Aggregated,L
+27,LPE,LV Generation Aggregated,L
+27,LQE,LV Generation Aggregated,L
+27,LBF,LV Sub Generation aggregated,L
+27,LCF,LV Sub Generation aggregated,L
+27,LDF,LV Sub Generation aggregated,L
+27,LQF,LV Sub Generation aggregated,L
+27,LAG,LV Generation site specific,L
+27,LBG,LV Generation site specific,L
+27,LCG,LV Generation site specific,L
+27,LDG,LV Generation site specific,L
+27,LPG,LV Generation site specific,L
+27,LQG,LV Generation site specific,L
+27,LAH,LV Generation site specific no RP,L
+27,LBH,LV Generation site specific no RP,L
+27,LCH,LV Generation site specific no RP,L
+27,LDH,LV Generation site specific no RP,L
+27,LPH,LV Generation site specific no RP,L
+27,LQH,LV Generation site specific no RP,L
+27,LBJ,LV Sub Generation site specific,L
+27,LCJ,LV Sub Generation site specific,L
+27,LDJ,LV Sub Generation site specific,L
+27,LQJ,LV Sub Generation site specific,L
+27,LBK,LV Sub Generation site specific no RP,L
+27,LCK,LV Sub Generation site specific no RP,L
+27,LDK,LV Sub Generation site specific no RP,L
+27,LQK,LV Sub Generation site specific no RP,L
+27,LHL,HV Generation site specific,L
+27,LJL,HV Generation site specific,L
+27,LKL,HV Generation site specific,L
+27,LHM,HV Generation site specific no RP charge,L
+27,LJM,HV Generation site specific no RP charge,L
+27,LKM,HV Generation site specific no RP charge,L
+27,230,Domestic Aggregated,M
+27,232,Domestic Aggregated,M
+27,235,Domestic Aggregated,M
+27,530,Domestic Aggregated,M
+27,231,Domestic Aggregated,M
+27,233,Domestic Aggregated,M
+27,236,Domestic Aggregated,M
+27,531,Domestic Aggregated,M
+27,MAB,Domestic Related,M
+27,MBB,Domestic Related,M
+27,MCB,Domestic Related,M
+27,MPB,Domestic Related,M
+27,MQB,Domestic Related,M
+27,M1A,Non domestic aggregated (no residual charge),M
+27,M2A,Non domestic aggregated (no residual charge),M
+27,M3A,Non domestic aggregated (no residual charge),M
+27,M4A,Non domestic aggregated (no residual charge),M
+27,M8A,Non domestic aggregated (no residual charge),M
+27,M9A,Non domestic aggregated (no residual charge),M
+27,M1B,Non domestic aggregated Band 1,M
+27,M2B,Non domestic aggregated Band 1,M
+27,M3B,Non domestic aggregated Band 1,M
+27,M4B,Non domestic aggregated Band 1,M
+27,M8B,Non domestic aggregated Band 1,M
+27,M9B,Non domestic aggregated Band 1,M
+27,M1C,Non domestic aggregated Band 2,M
+27,M2C,Non domestic aggregated Band 2,M
+27,M3C,Non domestic aggregated Band 2,M
+27,M4C,Non domestic aggregated Band 2,M
+27,M8C,Non domestic aggregated Band 2,M
+27,M9C,Non domestic aggregated Band 2,M
+27,M1D,Non domestic aggregated Band 3,M
+27,M2D,Non domestic aggregated Band 3,M
+27,M3D,Non domestic aggregated Band 3,M
+27,M4D,Non domestic aggregated Band 3,M
+27,M8D,Non domestic aggregated Band 3,M
+27,M9D,Non domestic aggregated Band 3,M
+27,M1E,Non domestic aggregated Band 4,M
+27,M2E,Non domestic aggregated Band 4,M
+27,M3E,Non domestic aggregated Band 4,M
+27,M4E,Non domestic aggregated Band 4,M
+27,M8E,Non domestic aggregated Band 4,M
+27,M9E,Non domestic aggregated Band 4,M
+27,MAC,Non Domestic related MPAN,M
+27,MBC,Non Domestic related MPAN,M
+27,MCC,Non Domestic related MPAN,M
+27,MDC,Non Domestic related MPAN,M
+27,MPC,Non Domestic related MPAN,M
+27,MQC,Non Domestic related MPAN,M
+27,M1F,LV site specific no residual charge,M
+27,M2F,LV site specific no residual charge,M
+27,M3F,LV site specific no residual charge,M
+27,M4F,LV site specific no residual charge,M
+27,M8F,LV site specific no residual charge,M
+27,M9F,LV site specific no residual charge,M
+27,M1G,LV site specific band 1,M
+27,M2G,LV site specific band 1,M
+27,M3G,LV site specific band 1,M
+27,M4G,LV site specific band 1,M
+27,M8G,LV site specific band 1,M
+27,M9G,LV site specific band 1,M
+27,M1H,LV site specific band 2,M
+27,M2H,LV site specific band 2,M
+27,M3H,LV site specific band 2,M
+27,M4H,LV site specific band 2,M
+27,M8H,LV site specific band 2,M
+27,M9H,LV site specific band 2,M
+27,M1J,LV site specific band 3,M
+27,M2J,LV site specific band 3,M
+27,M3J,LV site specific band 3,M
+27,M4J,LV site specific band 3,M
+27,M8J,LV site specific band 3,M
+27,M9J,LV site specific band 3,M
+27,M1K,LV site specific band 4,M
+27,M2K,LV site specific band 4,M
+27,M3K,LV site specific band 4,M
+27,M4K,LV site specific band 4,M
+27,M8K,LV site specific band 4,M
+27,M9K,LV site specific band 4,M
+27,M2L,LV sub site specific no residual charge,M
+27,M3L,LV sub site specific no residual charge,M
+27,M4L,LV sub site specific no residual charge,M
+27,M9L,LV sub site specific no residual charge,M
+27,M2M,LV sub site specific band 1,M
+27,M3M,LV sub site specific band 1,M
+27,M4M,LV sub site specific band 1,M
+27,M9M,LV sub site specific band 1,M
+27,M2N,LV sub site specific band 2,M
+27,M3N,LV sub site specific band 2,M
+27,M4N,LV sub site specific band 2,M
+27,M9N,LV sub site specific band 2,M
+27,M2P,LV sub site specific band 3,M
+27,M3P,LV sub site specific band 3,M
+27,M4P,LV sub site specific band 3,M
+27,M9P,LV sub site specific band 3,M
+27,M2Q,LV sub site specific band 4,M
+27,M3Q,LV sub site specific band 4,M
+27,M4Q,LV sub site specific band 4,M
+27,M9Q,LV sub site specific band 4,M
+27,M5R,HV site specific no residual charge,M
+27,M6R,HV site specific no residual charge,M
+27,M7R,HV site specific no residual charge,M
+27,M5S,HV site specific Band 1,M
+27,M6S,HV site specific Band 1,M
+27,M7S,HV site specific Band 1,M
+27,M5T,HV site specific Band 2,M
+27,M6T,HV site specific Band 2,M
+27,M7T,HV site specific Band 2,M
+27,M5U,HV site specific Band 3,M
+27,M6U,HV site specific Band 3,M
+27,M7U,HV site specific Band 3,M
+27,M5V,HV site specific Band 4,M
+27,M6V,HV site specific Band 4,M
+27,M7V,HV site specific Band 4,M
+27,535,Unmetered Supplies,M
+27,536,Unmetered Supplies,M
+27,537,Unmetered Supplies,M
+27,538,Unmetered Supplies,M
+27,MPD,Unmetered Supplies,M
+27,MQD,Unmetered Supplies,M
+27,830,LV Generation Aggregated,M
+27,831,LV Generation Aggregated,M
+27,832,LV Generation Aggregated,M
+27,836,LV Generation Aggregated,M
+27,MPE,LV Generation Aggregated,M
+27,MQE,LV Generation Aggregated,M
+27,MBF,LV Sub Generation aggregated,M
+27,MCF,LV Sub Generation aggregated,M
+27,MDF,LV Sub Generation aggregated,M
+27,MQF,LV Sub Generation aggregated,M
+27,MAG,LV Generation site specific,M
+27,MBG,LV Generation site specific,M
+27,MCG,LV Generation site specific,M
+27,MDG,LV Generation site specific,M
+27,MPG,LV Generation site specific,M
+27,MQG,LV Generation site specific,M
+27,MAH,LV Generation site specific no RP,M
+27,MBH,LV Generation site specific no RP,M
+27,MCH,LV Generation site specific no RP,M
+27,MDH,LV Generation site specific no RP,M
+27,MPH,LV Generation site specific no RP,M
+27,MQH,LV Generation site specific no RP,M
+27,MBJ,LV Sub Generation site specific,M
+27,MCJ,LV Sub Generation site specific,M
+27,MDJ,LV Sub Generation site specific,M
+27,MQJ,LV Sub Generation site specific,M
+27,MBK,LV Sub Generation site specific no RP,M
+27,MCK,LV Sub Generation site specific no RP,M
+27,MDK,LV Sub Generation site specific no RP,M
+27,MQK,LV Sub Generation site specific no RP,M
+27,MHL,HV Generation site specific,M
+27,MJL,HV Generation site specific,M
+27,MKL,HV Generation site specific,M
+27,MHM,HV Generation site specific no RP charge,M
+27,MJM,HV Generation site specific no RP charge,M
+27,MKM,HV Generation site specific no RP charge,M
+27,180,Domestic Aggregated,N
+27,182,Domestic Aggregated,N
+27,185,Domestic Aggregated,N
+27,480,Domestic Aggregated,N
+27,181,Domestic Aggregated,N
+27,183,Domestic Aggregated,N
+27,186,Domestic Aggregated,N
+27,481,Domestic Aggregated,N
+27,NAB,Domestic Related,N
+27,NBB,Domestic Related,N
+27,NCB,Domestic Related,N
+27,NPB,Domestic Related,N
+27,NQB,Domestic Related,N
+27,N1A,Non domestic aggregated (no residual charge),N
+27,N2A,Non domestic aggregated (no residual charge),N
+27,N3A,Non domestic aggregated (no residual charge),N
+27,N4A,Non domestic aggregated (no residual charge),N
+27,N8A,Non domestic aggregated (no residual charge),N
+27,N9A,Non domestic aggregated (no residual charge),N
+27,NWA,Non domestic aggregated (no residual charge),N
+27,N1B,Non domestic aggregated Band 1,N
+27,N2B,Non domestic aggregated Band 1,N
+27,N3B,Non domestic aggregated Band 1,N
+27,N4B,Non domestic aggregated Band 1,N
+27,N8B,Non domestic aggregated Band 1,N
+27,N9B,Non domestic aggregated Band 1,N
+27,NWB,Non domestic aggregated Band 1,N
+27,N1C,Non domestic aggregated Band 2,N
+27,N2C,Non domestic aggregated Band 2,N
+27,N3C,Non domestic aggregated Band 2,N
+27,N4C,Non domestic aggregated Band 2,N
+27,N8C,Non domestic aggregated Band 2,N
+27,N9C,Non domestic aggregated Band 2,N
+27,NWC,Non domestic aggregated Band 2,N
+27,N1D,Non domestic aggregated Band 3,N
+27,N2D,Non domestic aggregated Band 3,N
+27,N3D,Non domestic aggregated Band 3,N
+27,N4D,Non domestic aggregated Band 3,N
+27,N8D,Non domestic aggregated Band 3,N
+27,N9D,Non domestic aggregated Band 3,N
+27,NWD,Non domestic aggregated Band 3,N
+27,N1E,Non domestic aggregated Band 4,N
+27,N2E,Non domestic aggregated Band 4,N
+27,N3E,Non domestic aggregated Band 4,N
+27,N4E,Non domestic aggregated Band 4,N
+27,N8E,Non domestic aggregated Band 4,N
+27,N9E,Non domestic aggregated Band 4,N
+27,NWE,Non domestic aggregated Band 4,N
+27,NAC,Non Domestic related MPAN,N
+27,NBC,Non Domestic related MPAN,N
+27,NCC,Non Domestic related MPAN,N
+27,NDC,Non Domestic related MPAN,N
+27,NPC,Non Domestic related MPAN,N
+27,NQC,Non Domestic related MPAN,N
+27,NSC,Non Domestic related MPAN,N
+27,N1F,LV site specific no residual charge,N
+27,N2F,LV site specific no residual charge,N
+27,N3F,LV site specific no residual charge,N
+27,N4F,LV site specific no residual charge,N
+27,N8F,LV site specific no residual charge,N
+27,N9F,LV site specific no residual charge,N
+27,NWF,LV site specific no residual charge,N
+27,N1G,LV site specific band 1,N
+27,N2G,LV site specific band 1,N
+27,N3G,LV site specific band 1,N
+27,N4G,LV site specific band 1,N
+27,N8G,LV site specific band 1,N
+27,N9G,LV site specific band 1,N
+27,NWG,LV site specific band 1,N
+27,N1H,LV site specific band 2,N
+27,N2H,LV site specific band 2,N
+27,N3H,LV site specific band 2,N
+27,N4H,LV site specific band 2,N
+27,N8H,LV site specific band 2,N
+27,N9H,LV site specific band 2,N
+27,NWH,LV site specific band 2,N
+27,N1J,LV site specific band 3,N
+27,N2J,LV site specific band 3,N
+27,N3J,LV site specific band 3,N
+27,N4J,LV site specific band 3,N
+27,N8J,LV site specific band 3,N
+27,N9J,LV site specific band 3,N
+27,NWJ,LV site specific band 3,N
+27,N1K,LV site specific band 4,N
+27,N2K,LV site specific band 4,N
+27,N3K,LV site specific band 4,N
+27,N4K,LV site specific band 4,N
+27,N8K,LV site specific band 4,N
+27,N9K,LV site specific band 4,N
+27,NWK,LV site specific band 4,N
+27,N2L,LV sub site specific no residual charge,N
+27,N3L,LV sub site specific no residual charge,N
+27,N4L,LV sub site specific no residual charge,N
+27,N9L,LV sub site specific no residual charge,N
+27,NWL,LV sub site specific no residual charge,N
+27,N2M,LV sub site specific band 1,N
+27,N3M,LV sub site specific band 1,N
+27,N4M,LV sub site specific band 1,N
+27,N9M,LV sub site specific band 1,N
+27,NWM,LV sub site specific band 1,N
+27,N2N,LV sub site specific band 2,N
+27,N3N,LV sub site specific band 2,N
+27,N4N,LV sub site specific band 2,N
+27,N9N,LV sub site specific band 2,N
+27,NWN,LV sub site specific band 2,N
+27,N2P,LV sub site specific band 3,N
+27,N3P,LV sub site specific band 3,N
+27,N4P,LV sub site specific band 3,N
+27,N9P,LV sub site specific band 3,N
+27,NWP,LV sub site specific band 3,N
+27,N2Q,LV sub site specific band 4,N
+27,N3Q,LV sub site specific band 4,N
+27,N4Q,LV sub site specific band 4,N
+27,N9Q,LV sub site specific band 4,N
+27,NWQ,LV sub site specific band 4,N
+27,N5R,HV site specific no residual charge,N
+27,N6R,HV site specific no residual charge,N
+27,N7R,HV site specific no residual charge,N
+27,NXR,HV site specific no residual charge,N
+27,N5S,HV site specific Band 1,N
+27,N6S,HV site specific Band 1,N
+27,N7S,HV site specific Band 1,N
+27,NXS,HV site specific Band 1,N
+27,N5T,HV site specific Band 2,N
+27,N6T,HV site specific Band 2,N
+27,N7T,HV site specific Band 2,N
+27,NXT,HV site specific Band 2,N
+27,N5U,HV site specific Band 3,N
+27,N6U,HV site specific Band 3,N
+27,N7U,HV site specific Band 3,N
+27,NXU,HV site specific Band 3,N
+27,N5V,HV site specific Band 4,N
+27,N6V,HV site specific Band 4,N
+27,N7V,HV site specific Band 4,N
+27,NXV,HV site specific Band 4,N
+27,485,Unmetered Supplies,N
+27,486,Unmetered Supplies,N
+27,487,Unmetered Supplies,N
+27,488,Unmetered Supplies,N
+27,NPD,Unmetered Supplies,N
+27,NQD,Unmetered Supplies,N
+27,NSD,Unmetered Supplies,N
+27,780,LV Generation Aggregated,N
+27,781,LV Generation Aggregated,N
+27,782,LV Generation Aggregated,N
+27,786,LV Generation Aggregated,N
+27,NPE,LV Generation Aggregated,N
+27,NQE,LV Generation Aggregated,N
+27,NSE,LV Generation Aggregated,N
+27,NBF,LV Sub Generation aggregated,N
+27,NCF,LV Sub Generation aggregated,N
+27,NDF,LV Sub Generation aggregated,N
+27,NQF,LV Sub Generation aggregated,N
+27,NSF,LV Sub Generation aggregated,N
+27,NAG,LV Generation site specific,N
+27,NBG,LV Generation site specific,N
+27,NCG,LV Generation site specific,N
+27,NDG,LV Generation site specific,N
+27,NPG,LV Generation site specific,N
+27,NQG,LV Generation site specific,N
+27,NSG,LV Generation site specific,N
+27,NAH,LV Generation site specific no RP,N
+27,NBH,LV Generation site specific no RP,N
+27,NCH,LV Generation site specific no RP,N
+27,NDH,LV Generation site specific no RP,N
+27,NPH,LV Generation site specific no RP,N
+27,NQH,LV Generation site specific no RP,N
+27,NSH,LV Generation site specific no RP,N
+27,NBJ,LV Sub Generation site specific,N
+27,NCJ,LV Sub Generation site specific,N
+27,NDJ,LV Sub Generation site specific,N
+27,NQJ,LV Sub Generation site specific,N
+27,NSJ,LV Sub Generation site specific,N
+27,NBK,LV Sub Generation site specific no RP,N
+27,NCK,LV Sub Generation site specific no RP,N
+27,NDK,LV Sub Generation site specific no RP,N
+27,NQK,LV Sub Generation site specific no RP,N
+27,NSK,LV Sub Generation site specific no RP,N
+27,NHL,HV Generation site specific,N
+27,NJL,HV Generation site specific,N
+27,NKL,HV Generation site specific,N
+27,NXL,HV Generation site specific,N
+27,NHM,HV Generation site specific no RP charge,N
+27,NJM,HV Generation site specific no RP charge,N
+27,NKM,HV Generation site specific no RP charge,N
+27,NXM,HV Generation site specific no RP charge,N
+27,170,Domestic Aggregated,P
+27,172,Domestic Aggregated,P
+27,175,Domestic Aggregated,P
+27,470,Domestic Aggregated,P
+27,171,Domestic Aggregated,P
+27,173,Domestic Aggregated,P
+27,176,Domestic Aggregated,P
+27,471,Domestic Aggregated,P
+27,PAB,Domestic Related,P
+27,PBB,Domestic Related,P
+27,PCB,Domestic Related,P
+27,PPB,Domestic Related,P
+27,PQB,Domestic Related,P
+27,P1A,Non domestic aggregated (no residual charge),P
+27,P2A,Non domestic aggregated (no residual charge),P
+27,P3A,Non domestic aggregated (no residual charge),P
+27,P4A,Non domestic aggregated (no residual charge),P
+27,P8A,Non domestic aggregated (no residual charge),P
+27,P9A,Non domestic aggregated (no residual charge),P
+27,P1B,Non domestic aggregated Band 1,P
+27,P2B,Non domestic aggregated Band 1,P
+27,P3B,Non domestic aggregated Band 1,P
+27,P4B,Non domestic aggregated Band 1,P
+27,P8B,Non domestic aggregated Band 1,P
+27,P9B,Non domestic aggregated Band 1,P
+27,P1C,Non domestic aggregated Band 2,P
+27,P2C,Non domestic aggregated Band 2,P
+27,P3C,Non domestic aggregated Band 2,P
+27,P4C,Non domestic aggregated Band 2,P
+27,P8C,Non domestic aggregated Band 2,P
+27,P9C,Non domestic aggregated Band 2,P
+27,P1D,Non domestic aggregated Band 3,P
+27,P2D,Non domestic aggregated Band 3,P
+27,P3D,Non domestic aggregated Band 3,P
+27,P4D,Non domestic aggregated Band 3,P
+27,P8D,Non domestic aggregated Band 3,P
+27,P9D,Non domestic aggregated Band 3,P
+27,P1E,Non domestic aggregated Band 4,P
+27,P2E,Non domestic aggregated Band 4,P
+27,P3E,Non domestic aggregated Band 4,P
+27,P4E,Non domestic aggregated Band 4,P
+27,P8E,Non domestic aggregated Band 4,P
+27,P9E,Non domestic aggregated Band 4,P
+27,PAC,Non Domestic related MPAN,P
+27,PBC,Non Domestic related MPAN,P
+27,PCC,Non Domestic related MPAN,P
+27,PDC,Non Domestic related MPAN,P
+27,PPC,Non Domestic related MPAN,P
+27,PQC,Non Domestic related MPAN,P
+27,P1F,LV site specific no residual charge,P
+27,P2F,LV site specific no residual charge,P
+27,P3F,LV site specific no residual charge,P
+27,P4F,LV site specific no residual charge,P
+27,P8F,LV site specific no residual charge,P
+27,P9F,LV site specific no residual charge,P
+27,P1G,LV site specific band 1,P
+27,P2G,LV site specific band 1,P
+27,P3G,LV site specific band 1,P
+27,P4G,LV site specific band 1,P
+27,P8G,LV site specific band 1,P
+27,P9G,LV site specific band 1,P
+27,P1H,LV site specific band 2,P
+27,P2H,LV site specific band 2,P
+27,P3H,LV site specific band 2,P
+27,P4H,LV site specific band 2,P
+27,P8H,LV site specific band 2,P
+27,P9H,LV site specific band 2,P
+27,P1J,LV site specific band 3,P
+27,P2J,LV site specific band 3,P
+27,P3J,LV site specific band 3,P
+27,P4J,LV site specific band 3,P
+27,P8J,LV site specific band 3,P
+27,P9J,LV site specific band 3,P
+27,P1K,LV site specific band 4,P
+27,P2K,LV site specific band 4,P
+27,P3K,LV site specific band 4,P
+27,P4K,LV site specific band 4,P
+27,P8K,LV site specific band 4,P
+27,P9K,LV site specific band 4,P
+27,P2L,LV sub site specific no residual charge,P
+27,P3L,LV sub site specific no residual charge,P
+27,P4L,LV sub site specific no residual charge,P
+27,P9L,LV sub site specific no residual charge,P
+27,P2M,LV sub site specific band 1,P
+27,P3M,LV sub site specific band 1,P
+27,P4M,LV sub site specific band 1,P
+27,P9M,LV sub site specific band 1,P
+27,P2N,LV sub site specific band 2,P
+27,P3N,LV sub site specific band 2,P
+27,P4N,LV sub site specific band 2,P
+27,P9N,LV sub site specific band 2,P
+27,P2P,LV sub site specific band 3,P
+27,P3P,LV sub site specific band 3,P
+27,P4P,LV sub site specific band 3,P
+27,P9P,LV sub site specific band 3,P
+27,P2Q,LV sub site specific band 4,P
+27,P3Q,LV sub site specific band 4,P
+27,P4Q,LV sub site specific band 4,P
+27,P9Q,LV sub site specific band 4,P
+27,P5R,HV site specific no residual charge,P
+27,P6R,HV site specific no residual charge,P
+27,P7R,HV site specific no residual charge,P
+27,P5S,HV site specific Band 1,P
+27,P6S,HV site specific Band 1,P
+27,P7S,HV site specific Band 1,P
+27,P5T,HV site specific Band 2,P
+27,P6T,HV site specific Band 2,P
+27,P7T,HV site specific Band 2,P
+27,P5U,HV site specific Band 3,P
+27,P6U,HV site specific Band 3,P
+27,P7U,HV site specific Band 3,P
+27,P5V,HV site specific Band 4,P
+27,P6V,HV site specific Band 4,P
+27,P7V,HV site specific Band 4,P
+27,475,Unmetered Supplies,P
+27,476,Unmetered Supplies,P
+27,477,Unmetered Supplies,P
+27,478,Unmetered Supplies,P
+27,PPD,Unmetered Supplies,P
+27,PQD,Unmetered Supplies,P
+27,770,LV Generation Aggregated,P
+27,771,LV Generation Aggregated,P
+27,772,LV Generation Aggregated,P
+27,776,LV Generation Aggregated,P
+27,PPE,LV Generation Aggregated,P
+27,PQE,LV Generation Aggregated,P
+27,PBF,LV Sub Generation aggregated,P
+27,PCF,LV Sub Generation aggregated,P
+27,PDF,LV Sub Generation aggregated,P
+27,PQF,LV Sub Generation aggregated,P
+27,PAG,LV Generation site specific,P
+27,PBG,LV Generation site specific,P
+27,PCG,LV Generation site specific,P
+27,PDG,LV Generation site specific,P
+27,PPG,LV Generation site specific,P
+27,PQG,LV Generation site specific,P
+27,PAH,LV Generation site specific no RP,P
+27,PBH,LV Generation site specific no RP,P
+27,PCH,LV Generation site specific no RP,P
+27,PDH,LV Generation site specific no RP,P
+27,PPH,LV Generation site specific no RP,P
+27,PQH,LV Generation site specific no RP,P
+27,PBJ,LV Sub Generation site specific,P
+27,PCJ,LV Sub Generation site specific,P
+27,PDJ,LV Sub Generation site specific,P
+27,PQJ,LV Sub Generation site specific,P
+27,PBK,LV Sub Generation site specific no RP,P
+27,PCK,LV Sub Generation site specific no RP,P
+27,PDK,LV Sub Generation site specific no RP,P
+27,PQK,LV Sub Generation site specific no RP,P
+27,PHL,HV Generation site specific,P
+27,PJL,HV Generation site specific,P
+27,PKL,HV Generation site specific,P
+27,PHM,HV Generation site specific no RP charge,P
+27,PJM,HV Generation site specific no RP charge,P
+27,PKM,HV Generation site specific no RP charge,P

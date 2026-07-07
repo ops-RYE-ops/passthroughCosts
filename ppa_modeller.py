@@ -30,11 +30,13 @@ COSTS MODELLED
 Fixed charges are annualised and expressed as equiv p/kWh on the EAC so
 they compare like-for-like with volumetric components.
 
-NEVER invents a rate: any missing rate/LLFC -> warning + NaN.
+NEVER invents a rate: any missing rate/LLFC -> warning + NaN. Sites on an
+Independent DNO (IDNO) are flagged BY NAME so their data can be sourced.
 ================================================================
 """
 
 import os
+import re
 import glob
 import csv
 import datetime as dt
@@ -127,6 +129,123 @@ def _to_float(v):
         return float(s)
     except ValueError:
         return np.nan
+
+
+# ----------------------------------------------------------------------
+# IDNO LLFC map (optional) — lets an IDNO flag name the tariff class + host
+# GSP resolved from the meter's LLFC, so you know exactly what to source.
+# ----------------------------------------------------------------------
+_IDNO_MAP_CACHE = None
+
+
+def load_idno_map():
+    """Return {(idno_id, llfc): {'band', 'gsp'}} from IDNO_LLFC_MAP_CSV, or {}
+    if the file is absent. Never guesses — absent file = no extra detail."""
+    global _IDNO_MAP_CACHE
+    if _IDNO_MAP_CACHE is not None:
+        return _IDNO_MAP_CACHE
+    table = {}
+    path = os.path.join(BASE_DIR, getattr(R, "IDNO_LLFC_MAP_CSV", "idno_llfc_map.csv"))
+    if os.path.exists(path):
+        with open(path, newline="") as f:
+            for row in csv.DictReader(f):
+                key = (str(row.get("idno_id", "")).strip(), _norm_llfc(row.get("llfc", "")))
+                table[key] = {"band": str(row.get("band", "")).strip(),
+                              "gsp": str(row.get("gsp", "")).strip()}
+    _IDNO_MAP_CACHE = table
+    return table
+
+
+def _idno_llfc_hint(dno_id, llfc):
+    """A short '(LLFC X = <tariff class>; host GSP Y)' string if the IDNO map
+    resolves this meter's LLFC; empty string otherwise."""
+    info = load_idno_map().get((str(dno_id).strip(), _norm_llfc(llfc)))
+    if not info:
+        return ""
+    bits = []
+    if info.get("band"):
+        bits.append(f"LLFC {llfc} = {info['band']}")
+    if info.get("gsp"):
+        bits.append(f"host GSP {info['gsp']}")
+    return (" (" + "; ".join(bits) + ")") if bits else ""
+
+
+# ----------------------------------------------------------------------
+# IDNO -> host DNO resolution (Relative Price Control pass-through)
+# An IDNO meter is priced on its HOST DNO's bands + tariff row: the host is
+# resolved from the site's GSP group, and the host tariff row is matched by
+# TARIFF CLASS (the IDNO's LLFC won't be a key in the host's rows, so we map
+# LLFC -> class via the IDNO LLFC map, then class -> host row by a normalised
+# class key). Assumes IDNO rates == host rates (conservative upper bound).
+# ----------------------------------------------------------------------
+def _norm_gsp(v):
+    s = str(v or "").strip().upper()
+    if not s:
+        return ""
+    return s if s.startswith("_") else "_" + s
+
+
+def _tariff_class_key(name):
+    """Canonical key for a DUoS tariff class, robust to wording differences
+    between the host statement ('LV Site Specific Band 1', 'Non-Domestic
+    Aggregated or CT Band 1') and the IDNO LLFC map ('LV site specific band 1',
+    'Non domestic aggregated Band 1'). Returns e.g. 'lv ss b1', 'lvsub ss b0'."""
+    s = re.sub(r"[^a-z0-9]+", " ", str(name).lower()).strip()
+    toks = set(s.split())
+    parts = []
+    if "sub" in toks and "lv" in toks:
+        parts.append("lvsub")
+    elif "hv" in toks:
+        parts.append("hv")
+    elif "lv" in toks:
+        parts.append("lv")
+    if "site" in toks and "specific" in toks:
+        parts.append("ss")
+    elif "aggregated" in toks or "aggregate" in toks:
+        parts.append("agg")
+    if "generation" in toks:
+        parts.append("gen")
+    if "domestic" in toks and "non" not in toks:
+        parts.append("dom")
+    if "unmetered" in toks:
+        parts.append("ums")
+    m = re.search(r"band\s*([1-4])", s)
+    if m:
+        parts.append("b" + m.group(1))
+    elif ("no" in toks and ("residual" in toks or "rp" in toks)):
+        parts.append("b0")
+    elif "with" in toks and "residual" in toks:
+        parts.append("br")
+    return " ".join(parts)
+
+
+_HOST_CLASS_INDEX = None
+
+
+def _host_class_index(tariffs):
+    """Build {(dno_id, class_key): tariff} so an IDNO class can be priced on the
+    host DNO's equivalent row by class, not by LLFC. Cached per tariffs table."""
+    global _HOST_CLASS_INDEX
+    if _HOST_CLASS_INDEX is not None:
+        return _HOST_CLASS_INDEX
+    idx = {}
+    for (dno_id, _llfc), t in tariffs.items():
+        key = _tariff_class_key(t.get("tariff_name", ""))
+        if key:
+            idx.setdefault((dno_id, key), t)  # first row per class wins
+    _HOST_CLASS_INDEX = idx
+    return idx
+
+
+def _resolve_idno_tariff(idno_id, llfc, host_dno, tariffs):
+    """Return the host DNO tariff row for an IDNO meter, matched by class via
+    the IDNO LLFC map. None if the LLFC isn't mapped or the class isn't on the
+    host — the caller then warns rather than guessing."""
+    info = load_idno_map().get((str(idno_id).strip(), _norm_llfc(llfc)))
+    if not info or not info.get("band"):
+        return None
+    key = _tariff_class_key(info["band"])
+    return _host_class_index(tariffs).get((host_dno, key)) if key else None
 
 
 _TNUOS_CACHE = None
@@ -314,14 +433,51 @@ def process_site_df(site_id, df_raw, meta, tariffs):
         _warn(f"[{site_id}] not in {R.SITES_CSV} — cannot resolve DNO/LLFC. Skipped.")
         return None
     dno_id, llfc = meta["dno_id"], meta["llfc"]
-    if dno_id not in R.BAND_WINDOWS:
-        _warn(f"[{site_id}] DNO '{dno_id}' has no band windows defined. Skipped.")
+
+    # ------------------------------------------------------------------
+    # Resolve the DNO used for BANDS + RATES. For a licensed GDNO this is just
+    # the site's DNO. For an Independent DNO (IDNO) we price on the HOST DNO,
+    # resolved from the site's GSP group (Relative Price Control pass-through:
+    # IDNO bands + rates == host's; verified exactly for ENC in _C). IDNOs may
+    # discount below host, so this is a conservative, transparent upper bound.
+    # ------------------------------------------------------------------
+    idno_name = getattr(R, "IDNO_NAMES", {}).get(dno_id)
+    band_dno = dno_id
+    host_dno = None
+    if idno_name:
+        host_dno = getattr(R, "GSP_TO_HOST_DNO", {}).get(_norm_gsp(meta.get("gsp_group")))
+        if not host_dno:
+            _warn(f"[{site_id}] DNO {dno_id} = {idno_name} (IDNO): GSP group "
+                  f"'{meta.get('gsp_group')}' doesn't map to a host DNO — set "
+                  f"gsp_group in {R.SITES_CSV}. Skipped.")
+            return None
+        band_dno = host_dno
+
+    if band_dno not in R.BAND_WINDOWS:
+        if idno_name:
+            _warn(f"[{site_id}] DNO {dno_id} = {idno_name} (IDNO) -> host DNO "
+                  f"{band_dno} has no band windows defined. Skipped.")
+        else:
+            _warn(f"[{site_id}] DNO '{dno_id}' has no band windows defined. Skipped.")
         return None
 
-    tariff = tariffs.get((dno_id, llfc))
+    # DUoS tariff: direct (DNO, LLFC) lookup; for an IDNO whose LLFC isn't in
+    # the host's rows, map LLFC -> class -> host row (by class).
+    tariff = tariffs.get((band_dno, llfc))
+    if tariff is None and idno_name:
+        tariff = _resolve_idno_tariff(dno_id, llfc, host_dno, tariffs)
+        if tariff is not None:
+            hint = _idno_llfc_hint(dno_id, llfc)
+            print(f"    ↳ IDNO {dno_id} ({idno_name}) priced on host DNO {host_dno} "
+                  f"[{R.DNO_NAMES.get(host_dno, host_dno)}]{hint} — RPC pass-through (est.)")
     if tariff is None:
-        _warn(f"[{site_id}] no DUoS tariff for (DNO {dno_id}, LLFC {llfc}) in "
-              f"{R.DUOS_TARIFFS_CSV}. Check the LLFC. DUoS reported as NaN.")
+        if idno_name:
+            _warn(f"[{site_id}] IDNO {dno_id} ({idno_name}), LLFC {llfc}: couldn't "
+                  f"map to a host DNO {host_dno} tariff class (check idno_llfc_map.csv). "
+                  f"DUoS reported as NaN.")
+        else:
+            _warn(f"[{site_id}] no DUoS tariff for (DNO {dno_id}, LLFC {llfc}) in "
+                  f"{R.DUOS_TARIFFS_CSV}. Check the LLFC. DUoS reported as NaN.")
         tariff = {"tariff_name": "(not found)", "Red": np.nan, "Amber": np.nan,
                   "Green": np.nan, "fixed_p_day": np.nan, "capacity_p_kva_day": np.nan}
 
@@ -333,7 +489,7 @@ def process_site_df(site_id, df_raw, meta, tariffs):
     df = df.rename(columns={"load": "load_kWh"})
     df["time_of_day"] = df["timestamp"].dt.hour + df["timestamp"].dt.minute / 60.0
     df["weekday"] = df["timestamp"].dt.weekday
-    df = assign_bands(df, R.BAND_WINDOWS[dno_id])
+    df = assign_bands(df, R.BAND_WINDOWS[band_dno])
 
     total_vol = df["load_kWh"].sum()
     unique_days = df["timestamp"].dt.date.nunique()
@@ -454,7 +610,11 @@ def process_site_df(site_id, df_raw, meta, tariffs):
         "organisation": meta.get("organisation", ""),
         "site_name": meta["site_name"],
         "dno_id": dno_id,
-        "dno_name": R.DNO_NAMES.get(dno_id, dno_id),
+        "dno_name": (f"{R.DNO_NAMES.get(host_dno, host_dno)} — via {idno_name} "
+                     f"[host pass-through]") if idno_name
+                    else R.DNO_NAMES.get(dno_id, dno_id),
+        "host_dno_id": host_dno if idno_name else dno_id,
+        "rate_basis": "IDNO→host pass-through (est.)" if idno_name else "DNO (direct)",
         "llfc": llfc,
         "tariff_name": tariff["tariff_name"],
         "agreed_capacity_kVA": kva,

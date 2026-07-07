@@ -13,15 +13,25 @@ the layouts vary; rates are structured and safe to auto-extract.)
 NO VALUE IS EVER INVENTED. Cells are read as-is; blanks stay blank.
 
 USAGE
+    # Full master statement (one sheet per DNO, titles start with the id):
     python extract_duos_tariffs.py "2026_27 DNO statement of charges (LC14).xlsx"
+
+    # A single-DNO workbook (e.g. one operator's own file). The DNO id is
+    # taken from the filename's leading digits ("21 - South Wales..." -> 21),
+    # or set it explicitly, and --append merges it into the existing table
+    # (replacing any rows already held for that DNO):
+    python extract_duos_tariffs.py "21 - South Wales DNO charges.xlsx" --append
+    python extract_duos_tariffs.py "southwales.xlsx" --dno-id 21 --append
+================================================================
 """
 
+import os
 import sys
 import re
 import csv
 import openpyxl
 
-# Column positions are identical across all 13 sheets (verified).
+# Column positions are identical across all DNO sheets (verified).
 COL = {
     "tariff_name": 1,
     "open_llfc": 2,
@@ -39,6 +49,11 @@ COL = {
 OUT_TARIFFS = "duos_tariffs.csv"
 OUT_BANDS = "band_blocks_dump.txt"
 
+FIELDS = ["dno_id", "llfc", "tariff_name", "open_llfc_raw", "pcs",
+          "red_p_kwh", "amber_p_kwh", "green_p_kwh",
+          "fixed_p_mpan_day", "capacity_p_kva_day",
+          "exceeded_cap_p_kva_day", "reactive_p_kvarh"]
+
 
 def find_header_row(ws):
     """Locate the row whose col-1 == 'Tariff name'."""
@@ -50,9 +65,18 @@ def find_header_row(ws):
 
 
 def dno_id_from_sheet(title):
-    """Sheet titles start with the MPAN distributor id, e.g. '12 - Greater...'."""
+    """Sheet titles in the master statement start with the MPAN distributor
+    id, e.g. '12 - Greater...'. Returns the 2-digit id, or None if the title
+    has no leading digits (e.g. a single-DNO workbook named by annex)."""
     m = re.match(r"\s*(\d{2})", title)
-    return m.group(1) if m else title.strip()[:2]
+    return m.group(1) if m else None
+
+
+def dno_id_from_filename(path):
+    """Fallback: leading digits of the filename ('21 - South Wales...' -> 21)."""
+    base = os.path.basename(path)
+    m = re.match(r"\s*(\d{2})", base)
+    return m.group(1) if m else None
 
 
 def expand_llfc_list(raw):
@@ -107,16 +131,23 @@ def num_or_blank(v):
         return ""  # leave non-numeric (e.g. notes) blank rather than guess
 
 
-def extract(path):
+def extract(path, dno_id_override=None):
     wb = openpyxl.load_workbook(path, data_only=True)
     rows = []
     band_dump = []
 
     for ws in wb.worksheets:
-        dno_id = dno_id_from_sheet(ws.title)
+        # Prefer the id embedded in the sheet title (master statement);
+        # fall back to the override (single-DNO workbook / --dno-id / filename).
+        dno_id = dno_id_from_sheet(ws.title) or dno_id_override
         hdr = find_header_row(ws)
         if hdr is None:
-            print(f"  ⚠️  {ws.title}: no 'Tariff name' header found — skipped.")
+            # Only note it if the sheet looked like it might hold tariffs.
+            continue
+        if dno_id is None:
+            print(f"  ⚠️  {ws.title}: has a tariff table but no DNO id could be "
+                  f"resolved (no leading digits in sheet title or filename, and "
+                  f"no --dno-id given) — skipped.")
             continue
 
         # --- dump the time-band block (everything above the header) ---
@@ -183,30 +214,62 @@ def extract(path):
     return rows, band_dump
 
 
-def main():
-    if len(sys.argv) < 2:
-        print('Usage: python extract_duos_tariffs.py "<statement.xlsx>"')
-        sys.exit(1)
-    path = sys.argv[1]
-    print(f"Extracting from: {path}")
-    rows, band_dump = extract(path)
+def _load_existing(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
 
-    fields = ["dno_id", "llfc", "tariff_name", "open_llfc_raw", "pcs",
-              "red_p_kwh", "amber_p_kwh", "green_p_kwh",
-              "fixed_p_mpan_day", "capacity_p_kva_day",
-              "exceeded_cap_p_kva_day", "reactive_p_kvarh"]
+
+def main():
+    args = [a for a in sys.argv[1:]]
+    if not args:
+        print('Usage: python extract_duos_tariffs.py "<statement.xlsx>" '
+              '[--dno-id NN] [--append]')
+        sys.exit(1)
+
+    append = "--append" in args
+    args = [a for a in args if a != "--append"]
+
+    dno_id_override = None
+    if "--dno-id" in args:
+        i = args.index("--dno-id")
+        dno_id_override = args[i + 1]
+        del args[i:i + 2]
+
+    path = args[0]
+    if dno_id_override is None:
+        dno_id_override = dno_id_from_filename(path)
+
+    print(f"Extracting from: {path}"
+          + (f"  (DNO id fallback: {dno_id_override})" if dno_id_override else ""))
+    rows, band_dump = extract(path, dno_id_override=dno_id_override)
+    new_dnos = sorted({r["dno_id"] for r in rows})
+
+    if append:
+        existing = _load_existing(OUT_TARIFFS)
+        kept = [r for r in existing if r.get("dno_id") not in set(new_dnos)]
+        replaced = len(existing) - len(kept)
+        rows = kept + rows
+        if replaced:
+            print(f"  --append: replaced {replaced} existing row(s) for DNO(s) "
+                  f"{', '.join(new_dnos)}")
+        else:
+            print(f"  --append: added DNO(s) {', '.join(new_dnos)} to existing table")
+
     with open(OUT_TARIFFS, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(rows)
 
-    with open(OUT_BANDS, "w") as f:
+    # band dump: append when merging so we don't lose other DNOs' block text
+    with open(OUT_BANDS, "a" if append else "w") as f:
         f.write("\n".join(band_dump))
 
-    dnos = sorted({r["dno_id"] for r in rows})
-    print(f"  Wrote {len(rows)} tariff-LLFC rows across {len(dnos)} DNOs -> {OUT_TARIFFS}")
-    print(f"  DNOs: {', '.join(dnos)}")
-    print(f"  Band-block text dumped -> {OUT_BANDS} (review before trusting band windows)")
+    all_dnos = sorted({r["dno_id"] for r in rows})
+    print(f"  Wrote {len(rows)} tariff-LLFC rows across {len(all_dnos)} DNOs -> {OUT_TARIFFS}")
+    print(f"  DNOs: {', '.join(all_dnos)}")
+    print(f"  Band-block text -> {OUT_BANDS} (review before trusting band windows)")
 
 
 if __name__ == "__main__":

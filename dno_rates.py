@@ -6,6 +6,9 @@ Holds everything that isn't a per-site fact:
                     transcribed from the 2026/27 LC14 Statement of Charges.
   - GB_COMPONENTS : GB-wide non-commodity charges (levies, TNUoS, BSUoS,
                     CM, AAHEDC), each tagged fixed vs volumetric.
+  - IDNO_NAMES    : MPAN distributor ids for Independent DNOs — so a site on
+                    an IDNO is flagged BY NAME (source that operator's data)
+                    instead of silently skipped.
   - COMMODITY_BASE_PENCE : the PPA wholesale block.
 
 DUoS RATES are NOT hardcoded here. They live in duos_tariffs.csv (one row
@@ -76,6 +79,13 @@ BAND_WINDOWS = {
         "weekday": {"Red": [(16.5, 19.5)], "Amber": [(7.0, 16.5), (19.5, 22.0)]},
         "weekend": {"Amber": [(9.5, 21.5)]},
     },
+    "21": {  # South Wales (NGED) — from the 2026/27 statement, Annex 1.
+        # Weekday (Mon–Fri incl. Bank Holidays, All Year):
+        #   Red 17:00–19:30; Amber 07:30–17:00 & 19:30–22:00; Green otherwise.
+        # Weekend (All Year): Amber 12:00–13:00 & 16:00–21:00; Green otherwise.
+        "weekday": {"Red": [(17.0, 19.5)], "Amber": [(7.5, 17.0), (19.5, 22.0)]},
+        "weekend": {"Amber": [(12.0, 13.0), (16.0, 21.0)]},
+    },
     "22": {  # South West England (NGED) — weekend Amber
         "weekday": {"Red": [(17.0, 19.0)], "Amber": [(7.5, 17.0), (19.0, 21.5)]},
         "weekend": {"Amber": [(16.5, 19.5)]},
@@ -84,7 +94,6 @@ BAND_WINDOWS = {
         "weekday": {"Red": [(16.0, 19.5)], "Amber": [(8.0, 16.0), (19.5, 22.0)]},
         "weekend": {},
     },
-    # 21 (South Wales) intentionally omitted — no customers there.
 }
 
 # Human-readable DNO names (for output only)
@@ -94,8 +103,69 @@ DNO_NAMES = {
     "14": "West Midlands (NGED)",      "15": "North East (NPg)",
     "16": "North West (ENWL)",         "17": "North Scotland (SSEN)",
     "18": "South Scotland (SPEN)",     "19": "South East (UKPN)",
-    "20": "Southern (SSEN)",           "22": "South West (NGED)",
-    "23": "Yorkshire (NPg)",
+    "20": "Southern (SSEN)",           "21": "South Wales (NGED)",
+    "22": "South West (NGED)",         "23": "Yorkshire (NPg)",
+}
+
+
+# ----------------------------------------------------------------------
+# INDEPENDENT DNOs (IDNOs)  —  MPAN distributor ids 24+.
+# These are not licensed GDNO regions, so they have no band windows or DUoS
+# rows here. An IDNO operates under a Relative Price Control: its charges are
+# benchmarked to (and capped relative to) the host GDNO for the area. We do
+# NOT proxy or guess — instead the engine flags a site on an IDNO BY NAME so
+# you can source that operator's own charging statement and load it via:
+#   python extract_duos_tariffs.py "<file>.xlsx" --dno-id <id> --append
+# then add its band windows above once confirmed from the statement text.
+#
+# Source: Elexon / MPAN distributor id list. Extend as new IDNOs are licensed.
+# ----------------------------------------------------------------------
+IDNO_NAMES = {
+    "24": "Independent Power Networks Ltd",
+    "25": "ESP Electricity",
+    "26": "Energetics Electricity Ltd",
+    "27": "The Electricity Network Company Ltd (ENC)",
+    "29": "Harlaxton Energy Networks",
+    "30": "Leep Electricity Networks Ltd",
+    "31": "UK Power Distribution Ltd",
+    "32": "Energy Assets Networks Limited",
+    "33": "Eclipse Power Networks Limited",
+    "34": "mua Electricity",
+    "35": "Fulcrum Electricity Assets Ltd",
+    "36": "Vattenfall Networks Ltd",
+    "37": "Forbury Assets Limited",
+    "38": "Indigo Power Limited",
+}
+
+# An IDNO LLFC -> tariff-class + host-GSP mapping (one row per (idno_id, llfc)).
+# Used to resolve an IDNO meter's LLFC to a tariff class, which is then priced
+# on the host DNO's equivalent row (see GSP_TO_HOST_DNO). Built from an
+# operator's published LLFC mapping (e.g. ENC/GTC). Missing file -> the engine
+# can't class-resolve an IDNO meter and warns rather than guessing.
+IDNO_LLFC_MAP_CSV = "idno_llfc_map.csv"
+
+# GSP group -> host GDNO (MPAN distributor id). An IDNO site is priced on its
+# HOST DNO's bands + rates, resolved from the site's GSP group. This is the
+# Relative Price Control "pass-through" assumption: verified exactly for ENC in
+# _C (bands and rates identical to London/UKPN 12). IDNOs may discount below
+# host, so host rates are a conservative (slightly high) upper bound — kept as
+# a transparent estimate rather than under-quoting.
+#   Standard Elexon GSP group -> PES/GDNO region:
+GSP_TO_HOST_DNO = {
+    "_A": "10",   # Eastern (UKPN EPN)
+    "_B": "11",   # East Midlands (NGED)
+    "_C": "12",   # London (UKPN LPN)
+    "_D": "13",   # Merseyside & N Wales / MANWEB (SPEN)
+    "_E": "14",   # West Midlands (NGED)
+    "_F": "15",   # North East (NPg)
+    "_G": "16",   # North West (ENWL)
+    "_H": "20",   # Southern (SSEN)
+    "_J": "19",   # South East / SEEBOARD (UKPN SPN)
+    "_K": "21",   # South Wales (NGED)
+    "_L": "18",   # South Scotland (SPEN)
+    "_M": "23",   # Yorkshire (NPg)
+    "_N": "22",   # South West (NGED)
+    "_P": "17",   # North Scotland (SSEN)
 }
 
 
