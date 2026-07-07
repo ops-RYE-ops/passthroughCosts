@@ -19,9 +19,8 @@ import streamlit as st
 import dno_rates as R
 from ppa_modeller import (
     load_duos_tariffs, process_site_df, build_tariff_structures,
-    suitability_hint, _norm_llfc, _to_float,
+    profile_shape_note, _norm_llfc, _to_float,
 )
-
 
 # ----------------------------------------------------------------------
 # Register header normalisation
@@ -157,11 +156,6 @@ else:
         sites_df = pd.DataFrame(columns=["site_id", "site_name", "postcode",
                                          "dno_id", "llfc", "agreed_capacity_kVA"])
 
-# Normalise headers so Retool/ECOES-style labels ("Site ID", "Dno ID",
-# "Agreed capacity k va", …) map onto the engine's canonical keys before
-# anything downstream reads them.
-sites_df = _canon_sites_columns(sites_df)
-
 sites_df = st.data_editor(sites_df, num_rows="dynamic", use_container_width=True,
                           key="sites_editor")
 
@@ -183,6 +177,8 @@ def _meta_lookup(df):
         }
     return out
 
+# Normalise Retool/ECOES-style headers onto canonical keys before lookup.
+sites_df = _canon_sites_columns(sites_df)
 sites = _meta_lookup(sites_df)
 
 # ----------------------------------------------------------------------
@@ -260,17 +256,19 @@ for site_id, df_raw in site_inputs:
         "organisation": res.get("organisation", ""),
         "site_id": res["site_id"], "site_name": res["site_name"],
         "dno": res["dno_id"], "llfc": res["llfc"], "tariff": res["tariff_name"],
+        "days": res["days_analysed"],
         "eac_kWh": round(res["eac_kWh"], 0),
+        "est_unit_p_kWh": round(res["base_unit_rate_p_kWh"], 2),
+        "est_annual_cost_£": round(res["est_annual_cost_gbp"], 0),
         "red_%": round(res["red_pct"], 1), "amber_%": round(res["amber_pct"], 1),
         "green_%": round(res["green_pct"], 1),
-        "base_unit_p_kWh": round(res["base_unit_rate_p_kWh"], 2),
         "fixed_Flat": round(t["fixed"]["Flat"], 2),
         "two_Peak": round(t["two_rate"]["Peak"], 2),
         "two_Off": round(t["two_rate"]["Off-peak"], 2),
         "tri_Red": round(t["tri_rate"]["Red"], 2),
         "tri_Amber": round(t["tri_rate"]["Amber"], 2),
         "tri_Green": round(t["tri_rate"]["Green"], 2),
-        "suggested": suitability_hint(res),
+        "profile": profile_shape_note(res),
     })
 
 if warnings_log:
@@ -310,39 +308,26 @@ BAND_COLORS = {"Red": "#ee0000", "Amber": "#f5a623", "Green": "#0cce6b"}
 
 for tab, res in zip(tabs[:-1], results):
     with tab:
+        eac = res["eac_kWh"]
+        est_unit = res["base_unit_rate_p_kWh"]
+        est_annual = res["est_annual_cost_gbp"]
+
+        # ---- Headline KPIs: days analysed first, then EAC, est unit rate,
+        #      estimated ANNUAL cost (5-yr term stays internal — annual is the
+        #      figure stakeholders compare on) ----
         c1, c2, c3, c4 = st.columns(4)
-        c1.metric("EAC", f"{res['eac_kWh']:,.0f} kWh")
-        c2.metric("Base unit rate", f"{res['base_unit_rate_p_kWh']:.2f} p/kWh")
-        c3.metric("Blended DUoS", f"{res['duos_blended_p_kWh']:.2f} p/kWh")
-        c4.metric("Days analysed", f"{res['days_analysed']}")
+        c1.metric("Days analysed", f"{res['days_analysed']}")
+        c2.metric("EAC", f"{eac:,.0f} kWh")
+        c3.metric("Est. unit rate", f"{est_unit:.2f} p/kWh")
+        c4.metric("Est. annual cost",
+                  ("—" if pd.isna(est_annual) else f"£{est_annual:,.0f}"))
 
         st.markdown(f"<span class='rye-label'>DNO {res['dno_id']} · {res['dno_name']} · "
                     f"LLFC {res['llfc']} · {res['tariff_name']}</span>",
                     unsafe_allow_html=True)
         st.write("")
 
-        left, right = st.columns([1, 1])
-        with left:
-            st.markdown("**Volume by band**")
-            band_df = pd.DataFrame({
-                "Band": ["Red", "Amber", "Green"],
-                "%": [res["red_pct"], res["amber_pct"], res["green_pct"]],
-            })
-            st.bar_chart(band_df.set_index("Band"), color="#0070f3", height=220)
-        with right:
-            st.markdown("**Suggested intra-PPA structure**")
-            st.markdown(f"<div class='rye-card'>{suitability_hint(res)}</div>",
-                        unsafe_allow_html=True)
-            t = build_tariff_structures(res)
-            comp = pd.DataFrame({
-                "Structure": ["Fixed (flat)", "Two-rate peak", "Two-rate off",
-                              "Tri Red", "Tri Amber", "Tri Green"],
-                "p/kWh": [t["fixed"]["Flat"], t["two_rate"]["Peak"], t["two_rate"]["Off-peak"],
-                          t["tri_rate"]["Red"], t["tri_rate"]["Amber"], t["tri_rate"]["Green"]],
-            })
-            st.dataframe(comp, use_container_width=True, hide_index=True)
-
-        # ---- Full cost-stack breakdown (every line -> bottom line) ----
+        # ---- Cost breakdown — moved up: the detail is the headline story ----
         st.markdown("**Cost breakdown — how the unit rate is built**")
         stack = res.get("cost_stack", [])
         stack_df = pd.DataFrame([{
@@ -361,6 +346,69 @@ for tab, res in zip(tabs[:-1], results):
                     f"<b>{s['component']}</b><br>"
                     f"<span style='color:#a1a1a1;font-size:12px'>{s['what']}</span>",
                     unsafe_allow_html=True)
+
+        st.write("")
+        left, right = st.columns([1, 1])
+        with left:
+            st.markdown("**Volume by band**")
+            band_df = pd.DataFrame({
+                "Band": ["Red", "Amber", "Green"],
+                "%": [res["red_pct"], res["amber_pct"], res["green_pct"]],
+            })
+            st.bar_chart(band_df.set_index("Band"), color="#0070f3", height=220)
+            st.markdown(f"<span class='rye-label'>Load-shape note</span>",
+                        unsafe_allow_html=True)
+            st.markdown(f"<div class='rye-card'>{profile_shape_note(res)}</div>",
+                        unsafe_allow_html=True)
+
+        with right:
+            # ---- Benchmark: true cost per structure vs the supplier's quote ----
+            st.markdown("**Non-commodity benchmark — true cost vs supplier quote**")
+            st.caption("All structures recover the SAME true cost on this profile — "
+                       "they're one cost re-expressed, not options to pick the cheapest. "
+                       "Enter the supplier's quoted rate per structure to reveal the "
+                       "implied premium (their margin + shape-risk).")
+            t = build_tariff_structures(res)
+            # per-structure annual volume for the £/yr premium
+            rp, ap, gp = res["red_pct"], res["amber_pct"], res["green_pct"]
+            rows_spec = [
+                ("Fixed (flat)",     t["fixed"]["Flat"],        eac),
+                ("Two-rate peak",    t["two_rate"]["Peak"],     (rp + ap) / 100.0 * eac),
+                ("Two-rate off-peak", t["two_rate"]["Off-peak"], gp / 100.0 * eac),
+                ("Tri Red",          t["tri_rate"]["Red"],      rp / 100.0 * eac),
+                ("Tri Amber",        t["tri_rate"]["Amber"],    ap / 100.0 * eac),
+                ("Tri Green",        t["tri_rate"]["Green"],    gp / 100.0 * eac),
+            ]
+            bench_in = pd.DataFrame({
+                "Structure": [r[0] for r in rows_spec],
+                "True cost p/kWh": [round(r[1], 2) for r in rows_spec],
+                "Supplier quote p/kWh": [None] * len(rows_spec),
+            })
+            edited = st.data_editor(
+                bench_in,
+                hide_index=True, use_container_width=True,
+                disabled=["Structure", "True cost p/kWh"],
+                column_config={
+                    "Supplier quote p/kWh": st.column_config.NumberColumn(
+                        format="%.2f", help="Enter the supplier's quoted rate for this line"),
+                },
+                key=f"bench_{res['site_id']}",
+            )
+            vols = pd.Series([r[2] for r in rows_spec])
+            quote = pd.to_numeric(edited["Supplier quote p/kWh"], errors="coerce")
+            premium_p = quote - edited["True cost p/kWh"]
+            out = pd.DataFrame({
+                "Structure": edited["Structure"],
+                "True p/kWh": edited["True cost p/kWh"],
+                "Quote p/kWh": quote.round(2),
+                "Premium p/kWh": premium_p.round(2),
+                "Premium £/yr": (premium_p * vols / 100.0).round(0),
+            })
+            st.dataframe(out, use_container_width=True, hide_index=True)
+            if quote.notna().any():
+                st.caption("A wider premium on Fixed than on passthrough is normal — "
+                           "that gap is the price of certainty the supplier is charging "
+                           "for taking your shape/volume risk.")
 
         # downloads for client-report handoff
         st.markdown("**Export**")

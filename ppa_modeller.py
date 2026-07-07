@@ -649,6 +649,7 @@ def process_site_df(site_id, df_raw, meta, tariffs):
         "total_noncomm_inc_fixed_p_kWh": total_noncomm,
         "commodity_base_p_kWh": R.COMMODITY_BASE_PENCE,
         "base_unit_rate_p_kWh": base_unit_rate,
+        "est_annual_cost_gbp": (base_unit_rate * eac / 100.0) if (eac and not np.isnan(base_unit_rate)) else np.nan,
         "cm_estimated": cm_estimated,
         "cost_stack": cost_stack,
         "_band_vol": band_vol,
@@ -687,28 +688,30 @@ def build_tariff_structures(res):
             "two_rate": two_rate, "fixed": fixed}
 
 
-def suitability_hint(res):
-    """Recommend an intra-PPA NON-COMMODITY tariff structure for this site,
-    naming the structure and the reason from the site's load shape."""
-    red, green = res["red_pct"], res["green_pct"]
-    peak = (res["red_pct"] + res["amber_pct"]) if not np.isnan(red) else np.nan
+def profile_shape_note(res):
+    """Neutral, non-prescriptive description of the site's load shape from the
+    HH data. Deliberately does NOT recommend a tariff structure: on the
+    observed profile all four structures recover the same true non-commodity
+    cost, so the structure choice is a certainty-vs-exposure decision (and a
+    question of the supplier's premium per structure), not a saving. Use the
+    benchmark table + supplier quote for that."""
+    red = res["red_pct"]
+    amber = res["amber_pct"]
+    green = res["green_pct"]
     if np.isnan(red):
         return "n/a — rates incomplete for this site"
     if red < 3 and green > 70:
-        return (f"Recommend FIXED (single flat non-comm rate) — flat, off-peak-heavy "
-                f"profile ({green:.0f}% Green, {red:.0f}% Red); little to gain from a "
-                f"time-banded split and lowest shape risk.")
-    if red > 12:
-        return (f"Recommend TRI-RATE (Red/Amber/Green pass-through) — peaky profile "
-                f"({red:.0f}% Red); banding rewards shifting load out of expensive peak "
-                f"periods. Fixed would over-charge this site.")
-    if green > 55:
-        return (f"Recommend TWO-RATE (peak vs off-peak non-comm) — strong off-peak skew "
-                f"({green:.0f}% Green) but no extreme peak ({red:.0f}% Red); a peak/off-peak "
-                f"split captures the saving without tri-rate complexity.")
-    return (f"Recommend TWO-RATE (peak vs off-peak non-comm) — balanced profile "
-            f"({red:.0f}% Red / {res['amber_pct']:.0f}% Amber / {green:.0f}% Green); "
-            f"a peak/off-peak split fits better than flat, with tri-rate adding little.")
+        shape = "Flat / off-peak-heavy"
+    elif red > 12:
+        shape = "Peaky (high Red-band share)"
+    elif green > 55:
+        shape = "Off-peak skewed"
+    else:
+        shape = "Balanced"
+    return (f"{shape} — {red:.0f}% Red / {amber:.0f}% Amber / {green:.0f}% Green. "
+            f"All structures recover the same true non-commodity cost on this "
+            f"profile; the choice is certainty vs exposure and the supplier's "
+            f"premium per structure — not a saving.")
 
 
 # ----------------------------------------------------------------------
@@ -747,23 +750,25 @@ def main():
             "dno": res["dno_id"], "llfc": res["llfc"],
             "tariff": res["tariff_name"],
             "eac_kWh": round(res["eac_kWh"], 0),
+            "est_annual_cost_gbp": round(res["est_annual_cost_gbp"], 0),
             "red_%": round(res["red_pct"], 1), "amber_%": round(res["amber_pct"], 1),
             "green_%": round(res["green_pct"], 1),
-            "base_unit_p_kWh": round(res["base_unit_rate_p_kWh"], 2),
+            "est_unit_p_kWh": round(res["base_unit_rate_p_kWh"], 2),
             "fixed_Flat": round(t["fixed"]["Flat"], 2),
             "two_Peak": round(t["two_rate"]["Peak"], 2),
             "two_Off": round(t["two_rate"]["Off-peak"], 2),
             "tri_Red": round(t["tri_rate"]["Red"], 2),
             "tri_Amber": round(t["tri_rate"]["Amber"], 2),
             "tri_Green": round(t["tri_rate"]["Green"], 2),
-            "suggested": suitability_hint(res),
+            "profile": profile_shape_note(res),
         })
         print(f"  DNO {res['dno_id']} {res['dno_name']} | LLFC {res['llfc']} "
               f"| {res['tariff_name']}")
         print(f"  EAC {res['eac_kWh']:,.0f} kWh  R/A/G "
               f"{res['red_pct']:.0f}/{res['amber_pct']:.0f}/{res['green_pct']:.0f}%  "
-              f"base {res['base_unit_rate_p_kWh']:.2f} p/kWh")
-        print(f"  → {rows[-1]['suggested']}")
+              f"est {res['base_unit_rate_p_kWh']:.2f} p/kWh  "
+              f"(£{res['est_annual_cost_gbp']:,.0f}/yr)")
+        print(f"  → {rows[-1]['profile']}")
 
     if rows:
         port = pd.DataFrame(rows)
