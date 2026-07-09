@@ -427,5 +427,18 @@ with tabs[-1]:
     st.dataframe(port, use_container_width=True, hide_index=True)
     st.download_button("⬇ Portfolio comparison CSV", port.to_csv(index=False),
                        "portfolio_comparison.csv", "text/csv", key="port_dl")
-    st.caption("Hand this CSV (or a site summary) to Claude/Gemini to draft a "
-               "client-facing report from verified figures.")
+
+    # Weekday average load profiles (48 slots + band) for the client dashboard.
+    prof_rows = []
+    for res in results:
+        for pr in res.get("_profile48", []):
+            prof_rows.append({"organisation": res.get("organisation", ""),
+                              "site_id": res["site_id"], "site_name": res["site_name"],
+                              "slot": pr["slot"], "hhmm": pr["hhmm"],
+                              "avg_weekday_kwh": pr["avg_weekday_kwh"], "band": pr["band"]})
+    if prof_rows:
+        st.download_button("⬇ Load profiles CSV (for client dashboard)",
+                           pd.DataFrame(prof_rows).to_csv(index=False),
+                           "portfolio_profiles.csv", "text/csv", key="prof_dl")
+    st.caption("Hand these CSVs to the Client Dashboard Builder (or Claude/Gemini) "
+               "to draft a client-facing report from verified figures.")

@@ -610,6 +610,27 @@ def process_site_df(site_id, df_raw, meta, tariffs):
     df["DUoS_rate_p_kWh"] = df["DUoS_Band"].map(band_rate)
     df["DUoS_cost_pence"] = df["load_kWh"] * df["DUoS_rate_p_kWh"]
 
+    # --- weekday average load profile: 48 half-hour slots + DUoS band per slot.
+    # Weekday only (Red/Amber apply on weekdays) — a representative trading day
+    # the client can read their shape against. Band is taken from the assigned
+    # DUoS_Band (which is set from dno_rates.py windows), so the export carries
+    # the banding with it — the dashboard needs no rate knowledge of its own.
+    wd = df[df["weekday"] < 5]
+    slot = (wd["time_of_day"] * 2).round().astype(int).clip(lower=0, upper=47)
+    prof_kwh = wd["load_kWh"].groupby(slot).mean().reindex(range(48))
+    prof_band = wd["DUoS_Band"].groupby(slot).agg(
+        lambda s: s.mode().iat[0] if not s.mode().empty else "Green").reindex(range(48))
+    profile48 = []
+    for i in range(48):
+        k = prof_kwh.iloc[i]
+        b = prof_band.iloc[i]
+        profile48.append({
+            "slot": i,
+            "hhmm": f"{i // 2:02d}:{'30' if i % 2 else '00'}",
+            "avg_weekday_kwh": (None if pd.isna(k) else round(float(k), 3)),
+            "band": b if isinstance(b, str) else "Green",
+        })
+
     return {
         "site_id": site_id,
         "organisation": meta.get("organisation", ""),
@@ -657,6 +678,7 @@ def process_site_df(site_id, df_raw, meta, tariffs):
         "_total_vol": total_vol,
         "_gb_vol_rate": np.nansum([gb_vol_rate, cm_equiv_p_kwh, tnuos_equiv_p_kwh]),
         "_fixed_equiv": fixed_equiv_p_kwh,
+        "_profile48": profile48,
         "_detail": df[["timestamp", "load_kWh", "DUoS_Band",
                        "DUoS_rate_p_kWh", "DUoS_cost_pence"]],
     }
@@ -735,11 +757,17 @@ def main():
     print("=" * 64)
 
     rows = []
+    prof_rows = []
     for fp in files:
         res = process_site(fp, sites, tariffs)
         if res is None:
             continue
         res["_detail"].to_csv(os.path.join(OUT_DIR, f"{res['site_id']}_detail.csv"), index=False)
+        for pr in res.get("_profile48", []):
+            prof_rows.append({"organisation": res.get("organisation", ""),
+                              "site_id": res["site_id"], "site_name": res["site_name"],
+                              "slot": pr["slot"], "hhmm": pr["hhmm"],
+                              "avg_weekday_kwh": pr["avg_weekday_kwh"], "band": pr["band"]})
         pd.DataFrame([{k: v for k, v in res.items() if not k.startswith("_")}]).to_csv(
             os.path.join(OUT_DIR, f"{res['site_id']}_summary.csv"), index=False)
 
@@ -773,6 +801,9 @@ def main():
     if rows:
         port = pd.DataFrame(rows)
         port.to_csv(os.path.join(OUT_DIR, "portfolio_comparison.csv"), index=False)
+        if prof_rows:
+            pd.DataFrame(prof_rows).to_csv(
+                os.path.join(OUT_DIR, "portfolio_profiles.csv"), index=False)
         print("\n" + "=" * 64 + "\nPORTFOLIO COMPARISON\n" + "=" * 64)
         print(port.to_string(index=False))
         print(f"\nOutputs -> {OUT_DIR}")
