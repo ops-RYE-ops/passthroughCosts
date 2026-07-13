@@ -4,7 +4,8 @@ extract_tnuos.py  —  TNUoS rate extractor (LC14 TNUoS workbook)
 Extracts the three things the engine needs, verbatim, into CSVs:
 
   tnuos_locational.csv   zone, zone_name, hh_demand_gbp_per_kw
-  tnuos_residual.csv     tcr_band, gbp_per_site_per_annum
+  tnuos_residual.csv     tcr_band, gbp_per_site_per_day, gbp_per_site_per_annum
+                         (NESO publishes £/site/DAY; per_annum = per_day × 365)
   tnuos_band_map.csv     duos_tariff_name -> tcr_band (or 'n/a' marker)
 
 NO VALUE IS INVENTED — cells read as-is.
@@ -111,18 +112,25 @@ def extract(path):
             "hh_demand_gbp_per_kw": ws.cell(r, 3).value,
         })
 
-    # --- residual £/site/annum by TCR band ---
+    # --- residual by TCR band ---
+    # NESO publishes the TCR banded demand residual as £/site/DAY (levied per
+    # meter, per day, all year). The engine charges an ANNUAL figure, so we
+    # write BOTH: the raw daily cell and the annualised value (× 365). Writing
+    # the daily value straight into gbp_per_site_per_annum was a 365× under-count.
     ws = wb[SHEET_RES]
     res = []
     for r in range(2, ws.max_row + 1):
         band = ws.cell(r, 1).value
-        val = ws.cell(r, 2).value
+        val = ws.cell(r, 2).value   # £/site/DAY as published by NESO
         if band is None:
             continue
+        per_day = None if val is None else float(val)
+        per_annum = None if per_day is None else per_day * 365.0
         res.append({
             "tcr_band": _norm_band(band),
             "tcr_band_raw": str(band).strip(),
-            "gbp_per_site_per_annum": val,
+            "gbp_per_site_per_day": per_day,
+            "gbp_per_site_per_annum": per_annum,
         })
 
     # --- DUoS tariff name -> TCR band mapping ---
@@ -168,7 +176,8 @@ def main():
     loc, res, mp = extract(path)
 
     _write("tnuos_locational.csv", loc, ["zone", "zone_name", "hh_demand_gbp_per_kw"])
-    _write("tnuos_residual.csv", res, ["tcr_band", "tcr_band_raw", "gbp_per_site_per_annum"])
+    _write("tnuos_residual.csv", res,
+           ["tcr_band", "tcr_band_raw", "gbp_per_site_per_day", "gbp_per_site_per_annum"])
     _write("tnuos_band_map.csv", mp,
            ["duos_tariff_name", "tcr_band", "tcr_band_raw", "non_final_demand"])
 
