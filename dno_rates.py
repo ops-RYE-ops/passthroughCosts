@@ -179,12 +179,21 @@ GSP_TO_HOST_DNO = {
 # None = not yet entered; the engine warns and reports NaN rather than guess.
 # ----------------------------------------------------------------------
 GB_COMPONENTS = {
-    # Government levies — flat volumetric p/kWh
-    "Renewables Ob. (RO)": {"rate": 2.55,   "basis": "flat_volumetric"},
-    "CfD Levy":            {"rate": 1.12,   "basis": "flat_volumetric"},
-    "FiT & Others":        {"rate": 2.09,   "basis": "flat_volumetric"},
-    # AAHEDC 2026/27 forecast tariff
-    "AAHEDC":              {"rate": 0.0442, "basis": "flat_volumetric"},
+    # Government levies — flat volumetric p/kWh.
+    # Recalibrated Jul-2026 to Octopus's itemised PPA levy stack (verified ~identical
+    # across 5 real quotes). The old "FiT & Others" 2.09 catch-all is now split into
+    # its real constituents, and the Nuclear RAB levy (Sizewell C, live Dec-2025) added.
+    "Renewables Ob. (RO)": {"rate": 2.87,   "basis": "flat_volumetric"},  # was 2.55; net of ROC recycle
+    "CfD Levy":            {"rate": 0.95,   "basis": "flat_volumetric"},  # was 1.12
+    # --- constituents of the former "FiT & Others" 2.09 bucket ---
+    "FiT":                 {"rate": 0.85,   "basis": "flat_volumetric"},
+    "EII support":         {"rate": 0.19,   "basis": "flat_volumetric"},  # Energy-Intensive Industries exemption recovery
+    "BICS":                {"rate": 0.18,   "basis": "flat_volumetric"},  # British Industry Supercharger
+    "Elexon / BSC":        {"rate": 0.018,  "basis": "flat_volumetric"},
+    # Nuclear Regulated Asset Base levy — Sizewell C funding, new from Dec-2025
+    "Nuclear RAB":         {"rate": 0.41,   "basis": "flat_volumetric"},
+    # AAHEDC 2026/27 (quote-verified)
+    "AAHEDC":              {"rate": 0.046,  "basis": "flat_volumetric"},
 }
 
 # BSUoS — seasonal volumetric (p/kWh). 2026/27 final-draft rates.
