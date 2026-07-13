@@ -180,9 +180,10 @@ GSP_TO_HOST_DNO = {
 # ----------------------------------------------------------------------
 GB_COMPONENTS = {
     # Government levies — flat volumetric p/kWh.
-    # Recalibrated Jul-2026 to Octopus's itemised PPA levy stack (verified ~identical
-    # across 5 real quotes). The old "FiT & Others" 2.09 catch-all is now split into
-    # its real constituents, and the Nuclear RAB levy (Sizewell C, live Dec-2025) added.
+    # Sourced Jul-2026 from published 2026/27 rates (Ofgem/BEIS/LCCC itemisation);
+    # corroborated by 5 real Octopus quotes (verified ~identical), not calibrated to them.
+    # The old "FiT & Others" 2.09 catch-all is now split into its real constituents,
+    # and the Nuclear RAB levy (Sizewell C, live Dec-2025) added.
     "Renewables Ob. (RO)": {"rate": 2.87,   "basis": "flat_volumetric"},  # was 2.55; net of ROC recycle
     "CfD Levy":            {"rate": 0.95,   "basis": "flat_volumetric"},  # was 1.12
     # --- constituents of the former "FiT & Others" 2.09 bucket ---
@@ -209,17 +210,26 @@ BSUOS_CONFIG = {
 # Capacity Market — NOT a flat rate.
 #   CM_charge (£) = peak_consumption_MWh × WAF × levy_rate_£_per_MWh
 # Peak window = weekdays 16:00–19:00, 1 Nov – end Feb (see CM_PEAK_WINDOW).
-# WAF (Gross Demand Weighting Factor) ~1.01–1.02. Levy rate is supplier-quoted
-# and set per modelling run (sidebar / override below).
+# WAF (Gross Demand Weighting Factor) ~1.01–1.02.
+#
+# Levy rate is DERIVED from published EMRS figures, not supplier-quoted:
+#   rate (£/MWh of peak demand) = Total Annual Capacity Payments
+#                                 ÷ Total Gross Demand for Periods of High Demand
+# (EMRS "Key Figures for Payments"; formula per EMRS G15 §7, Fig.3 — the monthly
+#  weighting factors sum to 100% over the DY, so the annual charge on a site's
+#  full peak-window MWh needs the ~1.01 gross-up WAF only, NOT a monthly factor.)
 CM_CONFIG = {
-    # ESTIMATED default so CM always shows out-of-the-box. The exact rate is
-    # supplier-quoted and depends on EMRS's winter-peak demand forecast, so
-    # treat this as an estimate and override with the client's real quote.
-    # Basis: 2026/27 delivery year auctions (T-4 £63/kW/yr + T-1 £5/kW/yr);
-    # recovered against forecast peak demand, the effective pass-through to a
-    # consumer's peak-window MWh lands roughly £45–60/MWh. ~£50 used here.
-    "levy_rate_per_mwh": 50.0,   # £/MWh of peak-window consumption (ESTIMATE)
-    "estimated": True,           # flag so outputs can mark CM as estimated
+    # DY2026/27 figures are not yet published — §9 (Total Annual Capacity Payments)
+    # and §12 (Total Gross Demand, high-demand periods) are blank in the 2026/27
+    # Key Figures doc, first populated ~end-July 2026 with provisional schedules.
+    # INTERIM: use the latest fully-published DY (2025/26 revised, Rev17):
+    #   £1,892,071,536.46 / 10,666,580.16 MWh = £177.4/MWh.
+    # (Provisional-basis alternative = £163.6/MWh.) Keep estimated=True until the
+    # 2026/27 provisional lands, then set the DY2026/27 rate and estimated=False.
+    # NB DY2026/27 capacity was largely procured in the high-clearing T-4 2022
+    # auction (£63,000/MW), so the 2026/27 rate may come in above £177.
+    "levy_rate_per_mwh": 177.4,  # £/MWh of peak-window consumption (EMRS 2025/26 revised; interim proxy)
+    "estimated": True,           # True: 2025/26 basis used as 2026/27 proxy — mark CM as estimated
     "waf": 1.01,                 # Gross Demand Weighting Factor (~1.01–1.02)
 }
 CM_PEAK_WINDOW = {
