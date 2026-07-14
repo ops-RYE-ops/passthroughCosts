@@ -318,10 +318,14 @@ def assign_bands(df, band_windows):
 # Capacity Market — peak-window charge
 #   CM (£) = peak_consumption_MWh × WAF × levy_rate_£/MWh
 #   peak window = weekdays 16:00–19:00, Nov–Feb (CM_PEAK_WINDOW)
-# Expressed back as an equiv p/kWh on TOTAL annual volume so it slots into
-# the unit-rate stack alongside the other volumetric components.
+# The £ charge is ALREADY a full-year figure: the peak window occurs once a
+# year and is captured in full by any dataset spanning Nov–Feb. So it must be
+# expressed as an equiv p/kWh on the ANNUALISED volume (EAC), NOT on the
+# observed-period total_vol — otherwise partial-year HH data (e.g. Oct–May)
+# inflates CM by eac/total_vol (~365/days_observed) once the stack re-scales
+# it by EAC. It slots into the unit-rate stack alongside volumetric components.
 # ----------------------------------------------------------------------
-def compute_capacity_market(df, total_vol, site_id):
+def compute_capacity_market(df, eac, site_id):
     cfg = R.CM_CONFIG
     win = R.CM_PEAK_WINDOW
     levy = cfg.get("levy_rate_per_mwh")
@@ -341,13 +345,13 @@ def compute_capacity_market(df, total_vol, site_id):
               f"peak consumption observed = 0. CM will understate. Use a full year.")
 
     if levy is None:
-        _warn(f"[{site_id}] CM levy rate not set (supplier-quoted) — CM excluded.")
+        _warn(f"[{site_id}] CM levy rate not set — CM excluded.")
         return {"peak_kwh": peak_kwh, "cm_charge_gbp": np.nan, "cm_equiv_p_kwh": np.nan}
 
     peak_mwh = peak_kwh / 1000.0
-    cm_charge_gbp = peak_mwh * waf * levy           # £
-    # equiv p/kWh on total volume:  £ -> pence (×100) / kWh
-    cm_equiv_p_kwh = (cm_charge_gbp * 100.0) / total_vol if total_vol else np.nan
+    cm_charge_gbp = peak_mwh * waf * levy           # £ (full-year)
+    # equiv p/kWh on ANNUALISED volume (EAC):  £ -> pence (×100) / kWh
+    cm_equiv_p_kwh = (cm_charge_gbp * 100.0) / eac if eac else np.nan
     return {"peak_kwh": peak_kwh, "cm_charge_gbp": cm_charge_gbp,
             "cm_equiv_p_kwh": cm_equiv_p_kwh}
 
@@ -535,8 +539,8 @@ def process_site_df(site_id, df_raw, meta, tariffs):
     # total flat-ish volumetric GB rate (levies + blended BSUoS)
     gb_vol_rate = np.nansum([gb_flat_rate, bsuos_blended_p_kwh])
 
-    # --- Capacity Market: peak-window calc, expressed as equiv p/kWh ---
-    cm = compute_capacity_market(df, total_vol, site_id)
+    # --- Capacity Market: peak-window calc, expressed as equiv p/kWh on EAC ---
+    cm = compute_capacity_market(df, eac, site_id)
     cm_equiv_p_kwh = cm["cm_equiv_p_kwh"]
 
     # --- Fixed daily: DUoS fixed + DUoS capacity*kVA (+ TNUoS when enabled) ---
@@ -592,7 +596,8 @@ def process_site_df(site_id, df_raw, meta, tariffs):
          "Balancing Services Use of System — cost of keeping the grid balanced; seasonal (summer/winter)."),
         ("Capacity Market" + (" (estimated)" if cm_estimated else ""), cm_equiv_p_kwh,
          "Funds firm capacity. Charged on peak-window use (weekday 16–19, Nov–Feb) × levy. "
-         "Levy is supplier-quoted, so this is an estimate."),
+         "Levy derived from published EMRS figures; interim rate uses the latest fully-published "
+         "delivery year until the current-year figures publish, hence marked estimated."),
         ("TNUoS residual", tn_res["residual_p_kwh"],
          "Transmission network fixed charge by TCR band (derived from your DUoS tariff)."),
         ("TNUoS locational", tn_res["locational_p_kwh"],
