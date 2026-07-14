@@ -108,8 +108,10 @@ with st.sidebar:
         "Commodity baseload (p/kWh)", value=float(R.COMMODITY_BASE_PENCE), step=0.25)
 
     st.markdown("**Flat levies (p/kWh)**")
-    for name in ["Renewables Ob. (RO)", "CfD Levy", "FiT & Others", "AAHEDC"]:
-        comp = R.GB_COMPONENTS[name]
+    # Iterate the actual GB_COMPONENTS keys so the sidebar never drifts from the
+    # rate table (the levy stack was split from a "FiT & Others" catch-all into
+    # its real constituents — a hardcoded name list broke on that change).
+    for name, comp in R.GB_COMPONENTS.items():
         cur = 0.0 if comp["rate"] is None else float(comp["rate"])
         comp["rate"] = st.number_input(name, value=cur, step=0.01, key=f"gb_{name}",
                                        format="%.4f")
@@ -123,9 +125,9 @@ with st.sidebar:
         step=0.01, format="%.4f")
 
     st.markdown("**Capacity Market** (estimated)")
-    st.caption("CM = peak (wkday 16–19, Nov–Feb) × WAF × levy. Levy is "
-               "supplier-quoted; the default is an estimate — override with the "
-               "client's real quote when you have it.")
+    st.caption("CM = peak (wkday 16–19, Nov–Feb) × WAF × levy. Levy is derived "
+               "from published EMRS figures; the interim default uses the latest "
+               "fully-published delivery year until 2026/27 publishes (~end Jul).")
     _cm_default = float(R.CM_CONFIG.get("levy_rate_per_mwh") or 0.0)
     cm_levy = st.number_input("CM levy rate (£/MWh, estimated)",
                               value=_cm_default, step=1.0)
