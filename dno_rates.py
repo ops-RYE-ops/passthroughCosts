@@ -261,8 +261,10 @@ TNUOS_CONFIG = {
 # differently). The engine loads it at runtime; if the file is missing, the
 # locational charge is excluded with a warning (never guessed).
 
-# The core PPA wholesale block (p/kWh). Set per modelling run.
-COMMODITY_BASE_PENCE = 7.50
+# The core PPA wholesale block (p/kWh). This is RYE's FIXED sleeved PPA commodity
+# price — locked for the 5-year term, not a spot or forward reference. Overridable
+# per run in the app sidebar.
+COMMODITY_BASE_PENCE = 7.5550
 
 # Path to the extracted DUoS rate table (produced by extract_duos_tariffs.py)
 DUOS_TARIFFS_CSV = "duos_tariffs.csv"
